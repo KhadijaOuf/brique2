@@ -1,0 +1,66 @@
+{
+  "projet": "ILIACode — Brique 2 (Quantification GPTQ Manuelle & Serveur vLLM)",
+  "environnement": "kaggle",
+  "modele": {
+    "model_in_jour1": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "model_in_swap_b1": "votre-user/iliacode-moteur-darija",
+    "model_in_actif": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "model_out_dir": "/kaggle/working/moteur_darija_gptq",
+    "lora_iliacode_path": "/kaggle/input/iliacode-lora/lora_iliacode",
+    "lora_module_name": "iliacode",
+    "use_lora": false
+  },
+  "calibration": {
+    "depot_dir": null,
+    "tailles_a_tester": [128, 192, 256],
+    "taille_defaut": 128,
+    "max_seq_len": 1024,
+    "min_chars": 64,
+    "seed": 42,
+    "extensions_incluses": [".py", ".md", ".txt", ".json", ".jsonl"],
+    "dossiers_exclus": ["deploiement", ".git", "__pycache__", ".venv", "node_modules", "data_index"],
+    "masquer_secrets": true
+  },
+  "gptq": {
+    "bits": 4,
+    "group_sizes_a_tester": [-1, 256, 128, 64, 32],
+    "group_size_defaut": 128,
+    "desc_act": false,
+    "sym": true,
+    "true_sequential": true,
+    "damp_percent": 0.01,
+    "batch_size": 1,
+    "selection_optimale": {
+      "max_ppl_degradation_pct": 2.0,
+      "max_vram_go": 6.5,
+      "require_vllm_compatible": true,
+      "group_sizes_vllm_marlin": [-1, 32, 64, 128]
+    }
+  },
+  "perplexite": {
+    "eval_corpus_path": null,
+    "max_length": 2048,
+    "stride": 512,
+    "rapport_json": "/kaggle/working/rapport_perplexite_gptq.json",
+    "rapport_md": "/kaggle/working/rapport_perplexite_gptq.md"
+  },
+  "vllm": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "quantization": "gptq",
+    "dtype": "half",
+    "max_model_len": 8192,
+    "gpu_memory_utilization": 0.9,
+    "block_size": 16,
+    "max_num_seqs": 32,
+    "enable_prefix_caching": true,
+    "tensor_parallel_size": 1,
+    "served_model_name": "moteur_darija_gptq"
+  },
+  "benchmark": {
+    "nb_requetes_paralleles": 30,
+    "max_tokens": 200,
+    "timeout_sec": 120.0,
+    "rapport_json": "/kaggle/working/rapport_bench_30req.json"
+  }
+}

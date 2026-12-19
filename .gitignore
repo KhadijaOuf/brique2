@@ -1,0 +1,20 @@
+# Environnement & caches Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (ne jamais commiter !)
+.env
+
+# Poids de modeles & artefacts lourds (souverainete)
+*.safetensors
+*.bin
+*.npz
+*.pt
+brique1_nlp/moteur_darija/
+brique1_nlp/lora_iliacode/
+brique2_serving/moteur_darija_gptq/
+brique2_serving/outputs/
+brique2_serving/tmp_experiments/
+cloudflared

@@ -1,0 +1,16 @@
+# Dependances GPU pour Kaggle (Brique 2 : GPTQ Manuel + Comparaison Perplexite + vLLM)
+# Note Kaggle : PyTorch + CUDA sont deja pre-installes sur les instances GPU Kaggle (T4 x2 / P100).
+# Installer avec : pip install -q --no-build-isolation -r requirements_kaggle.txt (ou selon la cellule du notebook).
+
+transformers>=4.46.0,<5.0.0
+accelerate>=0.34.0
+peft>=0.13.0
+datasets>=3.0.0
+gptqmodel>=1.7.0
+vllm>=0.6.4
+httpx>=0.27.0
+python-dotenv>=1.0.1
+scipy>=1.11.0
+tqdm>=4.66.0
+pytest>=8.0.0
+huggingface-hub>=0.25.0
