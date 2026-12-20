@@ -1,130 +1,101 @@
-# Choix du Moteur LLM — Grille de Décision en 7 Étapes (GenAI S1, S2 & S3)
+# Choix du Moteur — Projet ILIACode (Brique 2 : `brique2_serving/`)
 
-> **Projet :** ILIACode (ENSA Fès — Filière ILIA)  
-> **Brique 2 (`brique2_serving/`) — Étudiant 2.3**  
-> **Moteur retenu :** **`Qwen/Qwen2.5-Coder-7B-Instruct`** (puis `moteur_darija/` compressé manuellement en **GPTQ INT4**)
+## Contexte & Pourquoi ne pas entraîner de zéro
+Un moteur entraîné uniquement sur un dépôt interne ($D \approx 3 \times 10^5$ tokens) ne maîtrise ni l'écosystème Python ni nos langues (perplexité de 578,8 en français et 189,1 en darija). Pré-entraîner de zéro un modèle de classe 7B ($N = 7{,}61 \times 10^9$) sur $D = 2{,}35 \times 10^{13}$ tokens coûterait :
+$$C \approx 6 N D \approx 1{,}1 \times 10^{24} \text{ FLOPs} \quad (\approx 340 \text{ années sur 1 GPU})$$
 
----
-
-## Synthèse Exécutive
-
-Le choix du moteur de base pour ILIACode doit répondre simultanément à **quatre exigences** :
-1. **Exceller en génération et débogage Python / `pytest`** tout en comprenant le **français, l'anglais et la darija/arabizi**.
-2. **Tenir confortablement en VRAM GPU** sur la cible de référence du cours (**NVIDIA L4 24 Go**) comme sur notre environnement d'expérimentation (**Kaggle GPU T4 x2 — 2 × 15 Go**).
-3. **Garantir la souveraineté totale** : poids ouverts sous licence permissive **Apache 2.0**, inférence auto-hébergée via **vLLM** sans appel API externe.
-4. **Permettre la quantification manuelle GPTQ INT4** (calibrée sur nos propres données internes) et le chargement dynamique de notre adaptateur **LoRA `iliacode`**.
+Nous retenons donc la voie des **poids ouverts (*open weights*)** hébergés sur notre propre GPU (souveraineté totale : aucune donnée ne quitte l'infrastructure), sélectionnés via la **grille en 7 étapes** où chaque filtre est tranché par un chiffre vérifiable.
 
 ---
 
-## Grille de Justification en 7 Étapes (GenAI S1)
+## Étape 1 — Mémoire ($N \le N_{\max}$)
+* **GPU cible :** NVIDIA L4 ($G = 24\text{ Go}$ ; $24{,}2\text{ Go}$ en base 10 / $22{,}5\text{ Gio}$).
+* **Format publié (BF16 / FP16) :** $b = 2$ octets par paramètre ($M_{\text{poids}} = bN$).
+* **Cache KV par token (GQA, $L=28$, $n_{kv}=4$, $d_{\text{tête}}=128$) :**
+  $$m_{\text{token}} = 2 \times L \times n_{kv} \times d_{\text{tête}} \times b = 2 \times 28 \times 4 \times 128 \times 2 = 57\,344\text{ octets} \approx 56\text{ Ko/token}$$
+* **Cache prévu ($M_{\text{cache}}$) :** 4 demandes de 8 192 tokens ($32\,768\text{ tokens} \times 56\text{ Ko}$) $\approx 1{,}88\text{ Go}$.
+* **Part fixe ($M_{\text{fixe}}$) :** runtime CUDA et activations $\approx 1{,}5\text{ Go}$.
+* **Taille maximale admissible en BF16 :**
+  $$N_{\max} = \frac{G - M_{\text{cache}} - M_{\text{fixe}}}{b} = \frac{24 - 1{,}88 - 1{,}5}{2} \approx 10{,}3\text{ Mds de paramètres}$$
 
-### Étape 1 — Contrainte Mémoire GPU (L4 24 Go & Kaggle T4 x2)
-
-| Paramètre architectural (`Qwen2.5-Coder-7B-Instruct`) | Valeur exacte |
-| :--- | :--- |
-| Nombre total de paramètres $N$ | $N \approx 7{,}61 \times 10^9$ (6,53 Mds linéaires + 1,09 Md embeddings $E, U$) |
-| Architecture Transformer | $L = 28$ couches, $d = 3\,584$, $h = 28$ têtes, $n_{kv} = 4$ (**GQA**, $d_h = 128$) |
-| Vocabulaire étendu (Brique 1) | $|V| = 152\,064$ ($151\,665$ d'origine $+ 399$ fusions BPE darija $\approx +5{,}7\text{ Mo}$) |
-| Poids en **FP16** (2 octets/param.) | **15,2 Go** |
-| Poids en **GPTQ INT4** (`bits=4, group_size=128`) | **5,5 Go** ($3{,}4\text{ Go}$ linéaires INT4 $+ 2{,}1\text{ Go}$ embeddings $E/U$ FP16) |
-| Adaptateur **LoRA `iliacode`** ($r=8$ sur $W_Q, W_V$) | **5,0 Mo** ($2{,}52 \times 10^6$ paramètres — négligeable) |
-| Coût Cache KV par token (grâce à GQA $n_{kv}=4$) | $M_{\text{token}} = 28 \times 2 \times 4 \times 128 \times 2 = \mathbf{57{,}3\text{ Ko / token}}$ (÷7 vs MHA) |
-
-- **Sur NVIDIA L4 (24,2 Go, `--gpu-memory-utilization 0.9` = 21,7 Go alloués) :**
-  - En FP16 : $21{,}7 - 15{,}2 - 1{,}0 = \mathbf{5{,}5\text{ Go}}$ de Cache KV ($\approx 96\,000$ tokens, seulement 11 conversations pleines à 8 192t).
-  - En **GPTQ INT4 manuel** : $21{,}7 - 5{,}5 - 1{,}1 = \mathbf{15{,}1\text{ Go}}$ de Cache KV (**×2,75 d'espace libre**, soit **$263\,323$ tokens**, **16 457 pages** de 16 tokens, **32 conversations pleines à 8 192t** ou **84 requêtes réalistes** de ~3 100t).
-- **Sur Kaggle GPU T4 x2 (2 × 15 Go = 30 Go total, CC 7.5) :**
-  - L'évaluation FP16 de référence (15,2 Go) et la calibration GPTQ s'exécutent via `device_map="auto"` sur les deux T4 (30 Go) en `float16`.
-  - Le modèle compressé **GPTQ INT4 (5,5 Go)** tient largement sur **un seul GPU T4 (15 Go)** avec plus de **7 Go de Cache KV libre**, ou sur les 2 T4 en parallèle.
+**Verdict Étape 1 :** Classe retenue **7 à 10 Mds** (tout modèle au-dessus, ex. Codestral 22B, est éliminé). La compression manuelle **GPTQ INT4** (Brique 2) réduira ensuite les poids de $15{,}2\text{ Go}$ à $\approx 5{,}5\text{ Go}$ pour libérer $15{,}1\text{ Go}$ de Cache KV.
 
 ---
 
-### Étape 2 — Disponibilité sur le Hub & Écosystème Outillage
+## Étape 2 — Trouver (Filtres Hugging Face Hub)
+Filtres appliqués sur `huggingface.co/models` :
+1. **Tâche :** `Text Generation` (décodeur autorégressif).
+2. **Paramètres :** `6B` à `10B` (sous $N_{\max} \approx 10{,}3\text{ Mds}$).
+3. **Bibliothèque :** `Transformers` (format `Safetensors`).
+4. **Licences :** libres (`apache-2.0`, `mit`).
+5. **Spécialité :** mot-clé `coder`.
+6. **Origine :** dépôts officiels des laboratoires uniquement (exclusion des copies quantifiées ou affinages tiers : GGUF, Unsloth, TheBloke, etc.).
 
-- Modèle officiel `Qwen/Qwen2.5-Coder-7B-Instruct` disponible publiquement sur Hugging Face (`safetensors`), sans formulaire d'accès restreint (*non-gated*).
-- Support natif de première classe dans toute notre chaîne technique :
-  - `transformers` + `peft` (extension BPE +399 et LoRA `darija` / `iliacode` en Brique 1),
-  - `gptqmodel` (quantification manuelle INT4 par GPTQ avec balayage de `group_size` et tailles de calibration `128 / 192 / 256`),
-  - `vLLM` (`--quantization gptq`, `--enable-lora`, `--enable-prefix-caching`, `guided_json` pour la boucle ReAct Brique 4).
-
----
-
-### Étape 3 — Licence & Souveraineté
-
-- **Licence : Apache 2.0** (l'une des licences open-source les plus permissives).
-- Autorise librement l'adaptation métier (extension de vocabulaire darija, LoRA interne, quantification GPTQ sur corpus privé), le déploiement en entreprise et la redistribution interne **sans clause restrictive de seuil d'utilisateurs** (contrairement aux licences communautaires Llama) ni envoi de code vers une API cloud tierce.
-- L'accès au serveur vLLM distant est protégé par clé secrète (`--api-key "$CLE_ILIACODE"`, rejet HTTP 401 systématique sans clé).
+**Candidats survivants :** `Qwen/Qwen2.5-Coder-7B` et `01-ai/Yi-Coder-9B`.
 
 ---
 
-### Étape 4 — Calibration Chinchilla ($D \ge 20N$)
+## Étape 3 — Licence (4 questions entreprise)
+Vérification directe dans le fichier `LICENSE` de chaque dépôt (taille par taille, jamais par famille) :
 
-La loi d'échelle de Chinchilla (Hoffmann et al., 2022) fixe le seuil minimal d'entraînement optimal à $D \ge 20N$ tokens pour un modèle de $N$ paramètres :
-
-- Pour $N = 7{,}61 \times 10^9$ paramètres :
-  $$D_{\text{Chinchilla min}} = 20 \times 7{,}61 \times 10^9 = 152{,}2 \times 10^9 \text{ tokens } (\approx 152\text{ Mds})$$
-- **Volume réel d'entraînement de `Qwen2.5-Coder-7B` :** **$5{,}5 \times 10^{12}$ tokens** (code source, textes techniques, données synthétiques et multilingues), soit :
-  $$\frac{D}{N} = \frac{5{,}5 \times 10^{12}}{7{,}61 \times 10^9} \approx \mathbf{723\,N} \quad (\text{soit } \mathbf{36\times} \text{ le seuil minimal Chinchilla !})$$
-
-**Conséquence directe pour la Brique 2 (GenAI S3) :** un modèle fortement sur-entraîné (*over-trained*) au-delà de Chinchilla concentre beaucoup d'information dans chaque poids, ce qui rend la **calibration GPTQ sur nos propres données internes** (tests sur 128, 192 et 256 extraits + recherche du `group_size` optimal) essentielle pour éviter toute dégradation de perplexité sur notre domaine (code Python + FR + Darija).
-
----
-
-### Étape 5 — Qualité & Adéquation au Cahier des Charges ILIACode
-
-- **Code & tests unitaires :** `Qwen2.5-Coder-7B-Instruct` domine sa catégorie 7B–8B sur les benchmarks standards (*HumanEval+*, *MBPP+*, *LiveCodeBench*, *MultiPL-E* Python) et suit rigoureusement les schémas JSON structurés (`guided_json` pour l'Agent ReAct).
-- **Multilingue (FR / EN / Arabe-Darija) :** contrairement aux modèles purement anglophones de code, la famille Qwen2.5 dispose d'un large vocabulaire multilingue (151 665 tokens natifs, étendu à 152 064 en Brique 1), facilitant la compréhension de tickets mixtes FR/EN/Darija-Arabizi.
-- **Fenêtre de contexte :** 128k tokens natifs, bornée proprement à **`--max-model-len 8192`** dans vLLM pour couvrir le budget complet d'une requête ILIACode ($\approx 3\,100$ tokens en moyenne : Prompt Système fixe + Canari 350t + Résumé mémoire asynchrone 250t + Passages RAG 1 000t + Historique 550t + Trace ReAct 600t + Réponse 350t).
+| Critère entreprise | `Qwen2.5-Coder-7B` (`apache-2.0`) | `Yi-Coder-9B` (`apache-2.0`) | `Qwen2.5-Coder-3B` (`qwen-research`) |
+| :--- | :---: | :---: | :---: |
+| Usage commercial | Oui | Oui | **Non (éliminé)** |
+| Modification (LoRA / GPTQ) | Oui | Oui | Restreint |
+| Redistribution | Oui | Oui | Non |
+| Obligations tenables | Oui (mention licence) | Oui (mention licence) | Non |
 
 ---
 
-### Étape 6 — Tableau Comparatif & Décision
+## Étape 4 — Savoir (Règle de Chinchilla $D \ge 20N$)
+Un modèle ayant lu moins de $20$ tokens/paramètre est sous-entraîné (Hoffmann et al., 2022). Au-delà, un fort ratio $D/N$ permet d'atteindre une qualité élevée avec un modèle plus petit, donc moins coûteux en VRAM ($2N$) et en calcul ($2N$ FLOPs/token) à l'inférence :
+* **`Qwen2.5-Coder-7B` :** $18\text{ T}$ (Qwen2.5) $+ 5{,}5\text{ T}$ (code) $= 23{,}5\text{ T}$ tokens pour $N = 7{,}61\text{ Mds} \Rightarrow \mathbf{D/N \approx 3\,092}$ tokens/paramètre.
+* **`Yi-Coder-9B` :** $D \approx 6{,}3\text{ T}$ tokens pour $N = 8{,}8\text{ Mds} \Rightarrow D/N \approx 716$ tokens/paramètre.
 
-| Critère | **Qwen2.5-Coder-7B-Instruct** | CodeLlama-7B-Instruct | Llama-3.1-8B-Instruct | Qwen2.5-Coder-14B-Instruct |
-| :--- | :---: | :---: | :---: | :---: |
-| **Paramètres $N$** | **7,61 B** | 6,74 B | 8,03 B | 14,7 B |
-| **Poids FP16 / GPTQ INT4** | **15,2 Go / 5,5 Go** | 13,5 Go / 4,8 Go | 16,1 Go / 5,7 Go | 29,4 Go / ~9,5 Go |
-| **Tient en FP16 + KV sur L4 (24 Go)** | **Oui** (et large en INT4) | Oui | Juste | **Non** (FP16 > 24 Go) |
-| **Tient sur 1 GPU Kaggle T4 (15 Go) en INT4** | **Oui (~5,5 Go)** | Oui | Oui | Trop juste pour KV |
-| **Licence** | **Apache 2.0** | Llama 2 Community | Llama 3.1 Community | Apache 2.0 |
-| **Ratio Chinchilla ($D/N$)** | **~723 N (5,5T tok)** | ~370 N (2,5T tok) | ~1 860 N (15T tok) | ~374 N (5,5T tok) |
-| **Attention GQA ($n_{kv}$)** | **Oui ($n_{kv}=4$, ÷7 KV)** | Non (MHA, KV ×7) | Oui ($n_{kv}=8$) | Oui ($n_{kv}=8$) |
-| **Qualité Code Python + JSON** | **Excellent (SOTA 7B)** | Daté | Bon (généraliste) | Excellent |
-| **Multilingue FR / Darija** | **Très bon** | Faible | Bon | Très bon |
-| **Décision** | **RETENU** | Écarté | Écarté (licence + généraliste) | Écarté (VRAM/latence) |
+Les deux passent largement le seuil $D \ge 20N$, avec un net avantage de densité d'apprentissage pour `Qwen2.5-Coder-7B`.
 
 ---
 
-### Étape 7 — Adoption, Quantification Manuelle & Dimensionnement vLLM
+## Étape 5 — Qualité (Protocole égal & Bits par Caractère)
+Comparaison **base contre base**, même protocole (Yu et al., 2024), avec incertitude statistique $\sigma_{\text{écart}} = \sqrt{\sigma_1^2 + \sigma_2^2}$ :
 
-#### 1. Protocole expérimental GPTQ INT4 Manuel (Étudiant 2.1 — sur Kaggle)
-- **Interdiction respectée :** aucun modèle AWQ pré-quantifié n'est téléchargé depuis Hugging Face. La quantification est exécutée manuellement via `brique2_serving/quantize_gptq.py` (`gptqmodel`, `bits=4`, `desc_act=False`, `sym=True`).
-- **Balayage des tailles de calibration :** `128`, `192` et `256` extraits internes (nettoyés par `masquer_secrets` de Brique 5, dossiers confidentiels exclus).
-- **Balayage du `group_size` des poids :** `-1` (*toute la ligne / per-channel*), `256`, `128`, `64` et `32` poids par groupe, avec mesure systématique de la **perplexité avant (FP16) vs après (GPTQ INT4)** et sélection automatique du `group_size` optimal (compromis $\Delta\text{PPL}\%$, VRAM et compatibilité vLLM/Marlin).
+| Modèle (base) | $N$ | $D/N$ | HumanEval (`pass@1`) | HumanEval+ | MBPP (`pass@1`) | MBPP+ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Yi-Coder-9B` | 8,8 Mds | $\approx 716$ | 53,7 % | 46,3 % | 78,3 % | 64,6 % |
+| **`Qwen2.5-Coder-7B`** | **7,61 Mds** | **3 092** | **61,6 %** | **53,0 %** | **76,9 %** | **62,9 %** |
 
-#### 2. Commande `vllm serve` justifiée par le calcul (GenAI S2)
-```bash
-vllm serve ./moteur_darija_gptq \
-  --quantization gptq \
-  --dtype half \
-  --enable-lora --lora-modules iliacode=./lora_iliacode \
-  --max-model-len 8192 \
-  --gpu-memory-utilization 0.9 \
-  --block-size 16 \
-  --max-num-seqs 32 \
-  --enable-prefix-caching \
-  --host 127.0.0.1 --port 8000 \
-  --api-key "$CLE_ILIACODE"
-```
+* **HumanEval ($n=164$, $\sigma_{\text{écart}} \approx 5{,}4\text{ pts}$) :** avance de $+7{,}9\text{ pts}$ ($1{,}5\,\sigma_{\text{écart}}$) pour `Qwen2.5-Coder-7B`.
+* **MBPP ($n=378$, $\sigma_{\text{écart}} \approx 3{,}0\text{ pts}$) :** écart de $1{,}4\text{ pt}$ ($0{,}5\,\sigma_{\text{écart}}$) $\rightarrow$ égalité statistique.
+* **Validation interne en Bits par Caractère (BPC, indépendante du tokeniseur) :**
+  * Code : **0,3 BPC** ($6\times$ mieux que le modèle NLP 4 à 1,8)
+  * Anglais : **0,6 BPC** ($3\times$ mieux)
+  * Français : **0,8 BPC** ($3\times$ mieux)
+  * Darija : **1,7 BPC** (faible gain natif $\rightarrow$ justifie l'extension de vocabulaire $+399$ fusions BPE de la Brique 1).
 
-| Option vLLM | Valeur | Justification mathématique (L4 24 Go & Kaggle T4) |
-| :--- | :---: | :--- |
-| `--quantization gptq` | INT4 | Poids $15{,}2 \to \mathbf{5{,}5\text{ Go}}$, libère **15,1 Go** de Cache KV sur L4 et accélère le décodage $\approx 2\times$. |
-| `--dtype half` | FP16 | Indispensable sur **Kaggle Tesla T4 (CC 7.5)** qui ne supporte pas nativement `bfloat16`. |
-| `--enable-lora` | `iliacode` | Adaptateur métier séparé ($r=8$, $\approx 5\text{ Mo}$), surcoût VRAM négligeable. |
-| `--max-model-len` | `8192` | Couvre largement le budget requête ILIACode ($\approx 3\,100\text{ t}$ moy., 32 conv. pleines sur L4). |
-| `--gpu-memory-utilization` | `0.9` | Alloue 90 % de la VRAM tout en préservant la marge CUDA/activations. |
-| `--block-size` | `16` | *PagedAttention* : perte interne maximale bornée à $15 \times 57{,}3\text{ Ko} \approx \mathbf{0{,}86\text{ Mo}}$ par requête. |
-| `--max-num-seqs` | `32` | *Continuous Batching* : sert **23 utilisateurs + 9 résumés mémoire** en parallèle à $\approx 30\text{ tok/s}$ ($\approx 950\text{ tok/s}$ global sur L4). |
-| `--enable-prefix-caching` | activé | Réutilise instantanément le Cache KV du Prompt Système fixe + tours ReAct précédents. |
-| `--api-key` | `$CLE_ILIACODE` | Bloque tout accès non autorisé (HTTP 401) derrière le tunnel `cloudflared`. |
+---
+
+## Étape 6 — Décider (Tableau récapitulatif)
+
+| Candidat | Taille ($N$) | Licence | Savoir ($D/N$) | HumanEval | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `Codestral 22B` | 22,2 Mds | Non commerciale | Non publié | — | Écarté (taille $> N_{\max}$) |
+| `Qwen2.5-Coder-3B` | 3,09 Mds | `qwen-research` | 7 605 | — | Écarté (licence) |
+| `Yi-Coder-9B` | 8,8 Mds | `apache-2.0` | $\approx 716$ | 53,7 % | Classé 2e |
+| **`Qwen2.5-Coder-7B`** | **7,61 Mds** | **`apache-2.0`** | **3 092** | **61,6 %** | **Retenu** |
+| `Qwen2.5-Coder-1.5B` | 1,54 Mds | `apache-2.0` | 15 260 | Témoin | Témoin ($\times 5$ plus petit) |
+
+**Décision :** Nous retenons **`Qwen/Qwen2.5-Coder-7B-Instruct`** (variante conversationnelle/outils de `Qwen2.5-Coder-7B`) comme moteur de démarrage en phase parallèle (J1–J13), avant le **Swap en 1 ligne** vers `moteur_darija/` + `lora_iliacode/` livrés par la Brique 1. Il est plus léger de $1{,}2\text{ Md}$ que `Yi-Coder-9B`, possède le meilleur $D/N$, mène sur HumanEval et supporte nativement le français, l'anglais et l'arabe.
+
+---
+
+## Étape 7 — Adopter (Vérification `config.json` & mesures)
+Paramètres vérifiés dans `config.json` :
+* `hidden_size` ($d$) = `3584` | `num_hidden_layers` ($L$) = `28` | `vocab_size` ($|V|$) = `152064`
+* `num_attention_heads` ($h$) = `28` ($d_h = 128$) | `num_key_value_heads` ($n_{kv}$) = `4` (GQA)
+* `intermediate_size` = `18944` | `max_position_embeddings` = `32768` | `rope_theta` = `1000000`
+* `tie_word_embeddings` = `false` (tables $E$ et $U$ distinctes) | `torch_dtype` = `bfloat16`
+
+**Contrôles à consigner après chargement sur Colab L4 :**
+* Nombre de paramètres comptés : `7 615 616 512` (~7,61 Mds)
+* VRAM poids FP16 mesurée : `~15,2 Go` (puis `~5,5 Go` après GPTQ INT4 dans `compare_perplexity.py`)
+* Perplexité / BPC avant vs après GPTQ : `[À compléter après exécution de compare_perplexity.py]`
