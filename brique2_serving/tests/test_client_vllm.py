@@ -78,11 +78,12 @@ def test_formulaire_format_et_guided_json(tmp_path: Path) -> None:
     assert payload_simple["messages"] == msgs
     assert payload_simple["temperature"] == pytest.approx(0.2)
     assert payload_simple["top_p"] == pytest.approx(0.95)
-    assert "guided_json" not in payload_simple
+    assert "response_format" not in payload_simple
 
     payload_json = formulaire(msgs, type_demande="agent_outil", schema_json=schema_agent)
     assert payload_json["temperature"] == pytest.approx(0.1)
-    assert payload_json["guided_json"] == schema_agent
+    assert payload_json["response_format"]["type"] == "json_schema"
+    assert payload_json["response_format"]["json_schema"]["schema"] == schema_agent
 
 
 def test_formulaire_type_demande_inconnu() -> None:
@@ -281,7 +282,7 @@ def test_fichiers_config_et_notebooks_valides() -> None:
     assert -1 in cfg["gptq"]["group_sizes_a_tester"]
     assert 128 in cfg["gptq"]["group_sizes_a_tester"]
 
-    for nb_name in ("launch_vllm.ipynb", "kaggle_gptq_experiments.ipynb"):
+    for nb_name in ("launch_vllm.ipynb", "launch_vllm_kaggle.ipynb", "kaggle_gptq_experiments.ipynb"):
         nb_path = ROOT_DIR / "brique2_serving" / nb_name
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         assert nb["nbformat"] == 4

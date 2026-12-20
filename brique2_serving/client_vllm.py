@@ -76,6 +76,7 @@ def formulaire(
     temperature: Optional[float] = None,
     top_p: Optional[float] = None,
     reglages_path: Optional[Union[str, Path]] = None,
+    schema_name: str = "iliacode_schema",
 ) -> Dict[str, Any]:
     """Construit le payload JSON compatible OpenAI/vLLM pour `/v1/chat/completions`.
 
@@ -87,7 +88,9 @@ def formulaire(
         L'une des 4 cles de `brique1_nlp/reglages.json` :
         `"fonction"`, `"tests"`, `"explication"`, `"agent_outil"`.
     schema_json:
-        JSON Schema optionnel pour activer la sortie JSON forcee (`guided_json` de vLLM).
+        JSON Schema optionnel pour activer la sortie JSON forcee via `response_format`
+        (`type: "json_schema"` — standard OpenAI et vLLM moderne, remplace `guided_json`
+        deprecie dans vLLM >= 0.12).
     """
     if not messages:
         raise ValueError("`messages` ne peut pas etre vide.")
@@ -109,7 +112,13 @@ def formulaire(
     }
 
     if schema_json is not None:
-        payload["guided_json"] = schema_json
+        payload["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema_name,
+                "schema": schema_json,
+            },
+        }
 
     return payload
 
