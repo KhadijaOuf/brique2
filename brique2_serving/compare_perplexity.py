@@ -132,6 +132,9 @@ def charger_corpus_evaluation(
         extraits = collecter_extraits_depot(
             depot_dir=chemin,
             masquer_secrets_actif=masquer_secrets_actif,
+            decoupage_semantique=True,
+            filtrer_injections_prompt=True,
+            normaliser_darija_arabizi=True,
         )
         par_cat: Dict[str, List[str]] = {}
         for item in extraits:

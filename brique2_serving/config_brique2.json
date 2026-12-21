@@ -16,7 +16,12 @@
     "taille_defaut": 128,
     "max_seq_len": 1024,
     "min_chars": 64,
+    "eval_ratio": 0.18,
     "seed": 42,
+    "decoupage_semantique": true,
+    "filtrer_injections_prompt": true,
+    "normaliser_darija_arabizi": true,
+    "ratio_json_brut": 0.30,
     "extensions_incluses": [".py", ".md", ".txt", ".json", ".jsonl"],
     "dossiers_exclus": ["deploiement", ".git", "__pycache__", ".venv", "node_modules", "data_index"],
     "masquer_secrets": true
