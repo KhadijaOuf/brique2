@@ -29,6 +29,7 @@ from brique2_serving.calibration_data import (
     SourceType,
     construire_jeux_calibration,
     preparer_donnees_calibration,
+    preparer_splits_calibration_et_eval,
 )
 from brique2_serving.compare_perplexity import (
     EvalSourceType,
@@ -555,13 +556,14 @@ def explorer_group_sizes(
 
 def executer_pipeline_complet_gptq(
     source_calibration: SourceType,
-    eval_source: EvalSourceType,
+    eval_source: Optional[EvalSourceType] = None,
     model_in: str = MODEL_IN,
     final_output_dir: Optional[Union[str, Path]] = None,
     tailles_calibration: Iterable[int] = CALIBRATION_SIZES,
     group_sizes: Sequence[int] = GROUP_SIZES_DEFAUT,
     group_size_ref_calib: int = 128,
     max_seq_len: int = 1024,
+    eval_ratio: float = 0.18,
     seed: int = 42,
     hf_token: Optional[str] = None,
     rapports_dir: Optional[Union[str, Path]] = None,
@@ -569,6 +571,9 @@ def executer_pipeline_complet_gptq(
     """Orchestre le pipeline experimental complet Brique 2 sur Kaggle :
 
     1. Construit les jeux de calibration imbriques (128, 192, 256) assainis sans secrets.
+       Si `eval_source` est None ou identique a `source_calibration`, applique un split
+       hold-out strictement disjoint (`preparer_splits_calibration_et_eval`) pour eviter
+       toute fuite entre calibration GPTQ et evaluation de perplexite.
     2. Evalue le modele FP16 de reference (VRAM + Perplexite).
     3. Phase A : compare 128 vs 192 vs 256 extraits de calibration -> `n_calib_opt`.
     4. Phase B : compare `group_size` (-1 toute la ligne, 256, 128, 64, 32) -> `group_size_opt`.
@@ -583,18 +588,46 @@ def executer_pipeline_complet_gptq(
     rep_dir.mkdir(parents=True, exist_ok=True)
 
     tokenizer = AutoTokenizer.from_pretrained(model_in, trust_remote_code=True, token=token)
-    jeux_calib = construire_jeux_calibration(
-        source=source_calibration,
-        tailles=tailles_calibration,
-        tokenizer=tokenizer,
-        max_seq_len=max_seq_len,
-        seed=seed,
-        save_dir=rep_dir / "calibration_splits",
-    )
+
+    meme_source = False
+    if eval_source is None:
+        meme_source = True
+    elif isinstance(source_calibration, (str, Path)) and isinstance(eval_source, (str, Path)):
+        try:
+            meme_source = Path(source_calibration).resolve() == Path(eval_source).resolve()
+        except Exception:
+            meme_source = str(source_calibration) == str(eval_source)
+
+    eval_source_effectif: EvalSourceType
+    if meme_source:
+        logger.info(
+            "Split hold-out strictement disjoint active (eval_ratio=%.2f) pour eviter toute fuite calib/eval.",
+            eval_ratio,
+        )
+        jeux_calib, eval_source_effectif, _ = preparer_splits_calibration_et_eval(
+            source=source_calibration,
+            tailles=tailles_calibration,
+            eval_ratio=eval_ratio,
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            seed=seed,
+            save_dir=rep_dir / "calibration_splits",
+        )
+    else:
+        assert eval_source is not None
+        eval_source_effectif = eval_source
+        jeux_calib = construire_jeux_calibration(
+            source=source_calibration,
+            tailles=tailles_calibration,
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            seed=seed,
+            save_dir=rep_dir / "calibration_splits",
+        )
 
     ref_fp16 = evaluer_modele_fp16(
         model_in=model_in,
-        eval_source=eval_source,
+        eval_source=eval_source_effectif,
         hf_token=token,
     )
 
@@ -602,7 +635,7 @@ def executer_pipeline_complet_gptq(
     res_calib = explorer_tailles_calibration(
         model_in=model_in,
         calibration_datasets=jeux_calib,
-        eval_source=eval_source,
+        eval_source=eval_source_effectif,
         ref_fp16=ref_fp16,
         group_size=group_size_ref_calib,
         cleanup_models=True,
@@ -614,7 +647,7 @@ def executer_pipeline_complet_gptq(
     res_gs = explorer_group_sizes(
         model_in=model_in,
         calibration_dataset=jeux_calib[n_calib_opt],
-        eval_source=eval_source,
+        eval_source=eval_source_effectif,
         ref_fp16=ref_fp16,
         group_sizes=group_sizes,
         cleanup_models=True,
@@ -632,7 +665,7 @@ def executer_pipeline_complet_gptq(
     )
     eval_final = evaluer_modele_gptq(
         model_gptq_dir=out_final,
-        eval_source=eval_source,
+        eval_source=eval_source_effectif,
         group_size=gs_opt,
         n_calibration=n_calib_opt,
     )
@@ -676,9 +709,10 @@ def _cli() -> None:
     parser.add_argument("--n-calib", type=int, default=128)
     parser.add_argument("--group-size", type=int, default=128)
     parser.add_argument("--max-seq-len", type=int, default=1024)
+    parser.add_argument("--eval-ratio", type=float, default=0.18, help="Part hold-out disjoint si --eval-source est omis")
     args = parser.parse_args()
 
-    eval_src = args.eval_source or args.depot_dir
+    meme_source = args.eval_source is None or Path(args.eval_source).resolve() == Path(args.depot_dir).resolve()
     if args.mode == "single":
         from transformers import AutoTokenizer
 
@@ -700,24 +734,50 @@ def _cli() -> None:
         from transformers import AutoTokenizer
 
         tok = AutoTokenizer.from_pretrained(args.model_in, trust_remote_code=True, token=HF_TOKEN or None)
-        jeux = construire_jeux_calibration(args.depot_dir, tailles=args.calib_sizes, tokenizer=tok, max_seq_len=args.max_seq_len)
-        res = explorer_tailles_calibration(args.model_in, jeux, eval_src, group_size=args.group_size)
+        if meme_source:
+            jeux, eval_eff, _ = preparer_splits_calibration_et_eval(
+                args.depot_dir,
+                tailles=args.calib_sizes,
+                eval_ratio=args.eval_ratio,
+                tokenizer=tok,
+                max_seq_len=args.max_seq_len,
+            )
+        else:
+            eval_eff = args.eval_source
+            jeux = construire_jeux_calibration(
+                args.depot_dir, tailles=args.calib_sizes, tokenizer=tok, max_seq_len=args.max_seq_len
+            )
+        res = explorer_tailles_calibration(args.model_in, jeux, eval_eff, group_size=args.group_size)
         print(generer_rapport_markdown(res))
     elif args.mode == "sweep-group":
         from transformers import AutoTokenizer
 
         tok = AutoTokenizer.from_pretrained(args.model_in, trust_remote_code=True, token=HF_TOKEN or None)
-        calib = preparer_donnees_calibration(args.depot_dir, n_samples=args.n_calib, tokenizer=tok, max_seq_len=args.max_seq_len)
-        res = explorer_group_sizes(args.model_in, calib, eval_src, group_sizes=args.group_sizes)
+        if meme_source:
+            jeux, eval_eff, _ = preparer_splits_calibration_et_eval(
+                args.depot_dir,
+                tailles=(args.n_calib,),
+                eval_ratio=args.eval_ratio,
+                tokenizer=tok,
+                max_seq_len=args.max_seq_len,
+            )
+            calib = jeux[args.n_calib]
+        else:
+            eval_eff = args.eval_source
+            calib = preparer_donnees_calibration(
+                args.depot_dir, n_samples=args.n_calib, tokenizer=tok, max_seq_len=args.max_seq_len
+            )
+        res = explorer_group_sizes(args.model_in, calib, eval_eff, group_sizes=args.group_sizes)
         print(generer_rapport_markdown(res))
     else:
         res = executer_pipeline_complet_gptq(
             source_calibration=args.depot_dir,
-            eval_source=eval_src,
+            eval_source=args.eval_source,
             model_in=args.model_in,
             final_output_dir=args.output_dir,
             tailles_calibration=args.calib_sizes,
             group_sizes=args.group_sizes,
+            eval_ratio=args.eval_ratio,
         )
         print(generer_rapport_markdown(res))
 
