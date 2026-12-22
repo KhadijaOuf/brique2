@@ -2,7 +2,7 @@
 
 Ce dossier contient l'ensemble des modules Python, notebooks Kaggle, fichiers de configuration et tests `pytest` de la **Brique 2 : Quantification GPTQ Manuelle & Serveur vLLM**.
 
-> **Principe clé respecté :** aucune donnée métier de `depot_entreprise/` n'est codée en dur. Toutes les fonctions de calibration (`calibration_data.py`), de quantification (`quantize_gptq.py`) et de comparaison de perplexité (`compare_perplexity.py`) prennent la source de données en paramètre (`depot_dir`, `source`, `eval_source`) afin d'être branchées directement dès que la **Brique 3** livre `brique3_rag/depot_entreprise/`.
+> **Architecture 3 voies stricte (Anti-Data-Leakage) :** les jeux définitifs de calibration GPTQ (`128 ⊂ 192 ⊂ 256`, assainis sans secrets ni `deploiement/`) sont figés et vérifiés SHA-256 dans `brique2_serving/calibration_datasets_gptq/`, tandis que la validation (`validation_ppl.json`), le test final (`test_ppl.json`, `test_pass_at_1.jsonl`) et le benchmark vLLM (`bench_prompts_30.json`) sont fournis séparément dans `brique2_serving/eval_datasets_gptq/` avec **0 chevauchement SHA-256**. Toutes les fonctions restent paramétrées (`depot_dir`, `source`, `eval_source`) pour permettre une régénération complète depuis `depot_entreprise/` si besoin.
 
 ---
 
@@ -10,7 +10,9 @@ Ce dossier contient l'ensemble des modules Python, notebooks Kaggle, fichiers de
 
 | Fichier | Rôle (Guide Brique 2) |
 | :--- | :--- |
-| `brique2_serving/calibration_data.py` | Fonctions paramétrées pour construire les jeux de calibration imbriqués **`128 ⊂ 192 ⊂ 256`**, exclusion de `deploiement/`, dédoublonnage et nettoyage par `masquer_secrets` (B5). |
+| `brique2_serving/calibration_data.py` | Pipeline paramétré de calibration GPTQ (`128 ⊂ 192 ⊂ 256`), chargeur de splits figés avec contrôle SHA-256 + anti-fuite, hook `preprocess_fn` (B1), exclusion de `deploiement/`, masquage idempotent des secrets (B5) et CLI `--export`/`--verify`. |
+| `brique2_serving/calibration_datasets_gptq/` | Splits définitifs figés (`calibration_128.jsonl`, `calibration_192.jsonl`, `calibration_256.jsonl`), manifeste SHA-256 (`calibration_splits_manifest.json`) et documentation complète (`README.md`). |
+| `brique2_serving/eval_datasets_gptq/` | Jeux indépendants d'évaluation (`validation_ppl.json`, `test_ppl.json`, `test_pass_at_1.jsonl`, `bench_prompts_30.json`) + manifeste SHA-256 (0 chevauchement avec la calibration). |
 | `brique2_serving/quantize_gptq.py` | Quantification **INT4 manuelle par GPTQ** (`gptqmodel`), balayage **`128 / 192 / 256`** + balayage **`group_size`** (`-1` toute la ligne, `256`, `128`, `64`, `32`), sélection automatique du `group_size` optimal, **Swap en 1 ligne** (`MODEL_IN`). |
 | `brique2_serving/compare_perplexity.py` | Calcul exact de la perplexité (fenêtre glissante strided), empreinte VRAM & disque **avant (FP16)** vs **après (GPTQ INT4)**, export JSON & tableau Markdown. |
 | `brique2_serving/kaggle_gptq_experiments.ipynb` | Notebook **Kaggle GPU T4 x2** exécutant tout le protocole expérimental (FP16 → 128/192/256 → `group_size` optimal → sauvegarde `moteur_darija_gptq/`). |
@@ -28,10 +30,10 @@ Ce dossier contient l'ensemble des modules Python, notebooks Kaggle, fichiers de
 ## 2. Exécution sur Kaggle (Recommandation : `GPU T4 x2` + `Internet ON`)
 
 1. **Secrets Kaggle** (`Add-ons → Secrets`) : ajouter `CLE_ILIACODE` (et `HF_TOKEN` si vous utilisez un dépôt Hugging Face privé pour `moteur_darija/`).
-2. **Dès que B3 livre `depot_entreprise/`** : uploader le dossier comme *Kaggle Dataset* (ex. `/kaggle/input/depot-entreprise`) ou cloner le repo GitHub.
+2. **Splits calibration & évaluation prêts à l'emploi** : `brique2_serving/calibration_datasets_gptq/` (`128 ⊂ 192 ⊂ 256`) et `brique2_serving/eval_datasets_gptq/` (`validation_ppl.json`, `test_ppl.json`) sont déjà versionnés et vérifiés SHA-256 dans le dépôt (pas besoin de monter `depot_entreprise/` sauf pour régénérer).
 3. **Lancer `kaggle_gptq_experiments.ipynb`** :
-   - Renseigner `DEPOT_DIR = "/kaggle/input/depot-entreprise"` (et `EVAL_SOURCE` si vous avez un jeu figé séparé).
-   - Exécuter toutes les cellules : le notebook compare FP16 vs GPTQ INT4 sur `128 / 192 / 256` puis sur `group_size ∈ {-1, 256, 128, 64, 32}`, nettoie `/kaggle/tmp` entre chaque run (pour respecter la limite 20 Go de `/kaggle/working`), et sauvegarde uniquement le modèle optimal dans `/kaggle/working/moteur_darija_gptq/`.
+   - Les chemins par défaut pointent directement vers `brique2_serving/calibration_datasets_gptq/` (calibration) et `brique2_serving/eval_datasets_gptq/validation_ppl.json` (validation séparée).
+   - Exécuter toutes les cellules : le notebook vérifie les empreintes SHA-256 et la disjonction anti-fuite, compare FP16 vs GPTQ INT4 sur `128 / 192 / 256` puis sur `group_size ∈ {-1, 256, 128, 64, 32}`, nettoie `/kaggle/tmp` entre chaque run (pour respecter la limite 20 Go de `/kaggle/working`), et sauvegarde uniquement le modèle optimal dans `/kaggle/working/moteur_darija_gptq/`.
 4. **Lancer `launch_vllm.ipynb`** :
    - Jour 1 (avant B1) : laisser `MODE_GPTQ_FINAL = False` (sert `Qwen/Qwen2.5-Coder-7B-Instruct` en TP=2 sur T4 x2 pour débloquer B4/B5/B6).
    - Après B1 + 2.1 : passer `MODE_GPTQ_FINAL = True` → sert `moteur_darija_gptq/` + `lora_iliacode/` et affiche l'URL `https://xxxx.trycloudflare.com/v1` à mettre dans `.env`.

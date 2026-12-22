@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import shutil
 import time
 from pathlib import Path
@@ -26,10 +27,16 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 from brique2_serving.calibration_data import (
     CALIBRATION_SIZES,
+    DEFAULT_CALIBRATION_DIR,
+    DEFAULT_EVAL_DATASETS_DIR,
+    PreprocessFn,
     SourceType,
+    _est_dossier_splits_figes,
     construire_jeux_calibration,
     preparer_donnees_calibration,
     preparer_splits_calibration_et_eval,
+    verifier_disjonction_calibration_eval,
+    verifier_integrite_splits_calibration,
 )
 from brique2_serving.compare_perplexity import (
     EvalSourceType,
@@ -286,12 +293,23 @@ def quantifier_modele_gptq(
     try:
         from gptqmodel import GPTQModel  # type: ignore
 
-        model = GPTQModel.load(
-            model_in,
-            quantize_config=quant_config,
-            trust_remote_code=True,
-            token=token,
-        )
+        # GPTQModel 7.x transmet les kwargs inconnus (dont `token=None`) au constructeur
+        # du modele natif (`Qwen2ForCausalLM.__init__`). On passe donc le jeton via HF_TOKEN.
+        ancien_hf_token = os.environ.get("HF_TOKEN")
+        if token:
+            os.environ["HF_TOKEN"] = str(token)
+        try:
+            model = GPTQModel.load(
+                model_in,
+                quantize_config=quant_config,
+                trust_remote_code=True,
+            )
+        finally:
+            if token:
+                if ancien_hf_token is None:
+                    os.environ.pop("HF_TOKEN", None)
+                else:
+                    os.environ["HF_TOKEN"] = ancien_hf_token
         model.quantize(list(calibration_dataset), batch_size=batch_size)
         model.save(str(out_path))
         tokenizer.save_pretrained(str(out_path))
@@ -555,7 +573,7 @@ def explorer_group_sizes(
 
 
 def executer_pipeline_complet_gptq(
-    source_calibration: SourceType,
+    source_calibration: Optional[SourceType] = None,
     eval_source: Optional[EvalSourceType] = None,
     model_in: str = MODEL_IN,
     final_output_dir: Optional[Union[str, Path]] = None,
@@ -567,13 +585,15 @@ def executer_pipeline_complet_gptq(
     seed: int = 42,
     hf_token: Optional[str] = None,
     rapports_dir: Optional[Union[str, Path]] = None,
+    preprocess_fn: Optional[PreprocessFn] = None,
 ) -> Dict[str, Any]:
     """Orchestre le pipeline experimental complet Brique 2 sur Kaggle :
 
-    1. Construit les jeux de calibration imbriques (128, 192, 256) assainis sans secrets.
-       Si `eval_source` est None ou identique a `source_calibration`, applique un split
-       hold-out strictement disjoint (`preparer_splits_calibration_et_eval`) pour eviter
-       toute fuite entre calibration GPTQ et evaluation de perplexite.
+    1. Charge les jeux de calibration definitifs figes (`brique2_serving/calibration_datasets_gptq/`,
+       `128 ⊂ 192 ⊂ 256`, controles SHA-256) ou les construit depuis `source_calibration`.
+       Par defaut, `eval_source` pointe vers le jeu de validation separe
+       `brique2_serving/eval_datasets_gptq/validation_ppl.json` (0 chevauchement verifie).
+       Si un depot brut est passe sans `eval_source` distinct, un split hold-out disjoint est applique en repli.
     2. Evalue le modele FP16 de reference (VRAM + Perplexite).
     3. Phase A : compare 128 vs 192 vs 256 extraits de calibration -> `n_calib_opt`.
     4. Phase B : compare `group_size` (-1 toute la ligne, 256, 128, 64, 32) -> `group_size_opt`.
@@ -587,16 +607,23 @@ def executer_pipeline_complet_gptq(
     rep_dir = Path(rapports_dir) if rapports_dir else WORK_DIR
     rep_dir.mkdir(parents=True, exist_ok=True)
 
+    source_calib_eff: SourceType = source_calibration if source_calibration is not None else DEFAULT_CALIBRATION_DIR
+    default_val_path = DEFAULT_EVAL_DATASETS_DIR / "validation_ppl.json"
+    eval_source_arg = eval_source
+    if eval_source_arg is None and default_val_path.is_file():
+        eval_source_arg = default_val_path
+        logger.info("Corpus de validation separe detecte et selectionne par defaut : %s", default_val_path)
+
     tokenizer = AutoTokenizer.from_pretrained(model_in, trust_remote_code=True, token=token)
 
     meme_source = False
-    if eval_source is None:
+    if eval_source_arg is None:
         meme_source = True
-    elif isinstance(source_calibration, (str, Path)) and isinstance(eval_source, (str, Path)):
+    elif isinstance(source_calib_eff, (str, Path)) and isinstance(eval_source_arg, (str, Path)):
         try:
-            meme_source = Path(source_calibration).resolve() == Path(eval_source).resolve()
+            meme_source = Path(source_calib_eff).resolve() == Path(eval_source_arg).resolve()
         except Exception:
-            meme_source = str(source_calibration) == str(eval_source)
+            meme_source = str(source_calib_eff) == str(eval_source_arg)
 
     eval_source_effectif: EvalSourceType
     if meme_source:
@@ -605,7 +632,7 @@ def executer_pipeline_complet_gptq(
             eval_ratio,
         )
         jeux_calib, eval_source_effectif, _ = preparer_splits_calibration_et_eval(
-            source=source_calibration,
+            source=source_calib_eff,
             tailles=tailles_calibration,
             eval_ratio=eval_ratio,
             tokenizer=tokenizer,
@@ -614,15 +641,31 @@ def executer_pipeline_complet_gptq(
             save_dir=rep_dir / "calibration_splits",
         )
     else:
-        assert eval_source is not None
-        eval_source_effectif = eval_source
+        assert eval_source_arg is not None
+        eval_source_effectif = eval_source_arg
+        # Garde-fou anti-fuite a l'execution entre calibration et eval_source separe
+        if isinstance(source_calib_eff, (str, Path)) and _est_dossier_splits_figes(source_calib_eff):
+            verifier_integrite_splits_calibration(
+                calib_dir=source_calib_eff,
+                eval_datasets_dir=DEFAULT_EVAL_DATASETS_DIR if DEFAULT_EVAL_DATASETS_DIR.is_dir() else None,
+                tailles=tailles_calibration,
+            )
+            textes_calib_ref = construire_jeux_calibration(
+                source=source_calib_eff,
+                tailles=(max(int(t) for t in tailles_calibration),),
+                format_sortie="text",
+                verifier_sha256=False,
+            )[max(int(t) for t in tailles_calibration)]
+            verifier_disjonction_calibration_eval(textes_calib_ref, eval_source_effectif)  # type: ignore[arg-type]
+
         jeux_calib = construire_jeux_calibration(
-            source=source_calibration,
+            source=source_calib_eff,
             tailles=tailles_calibration,
             tokenizer=tokenizer,
             max_seq_len=max_seq_len,
             seed=seed,
             save_dir=rep_dir / "calibration_splits",
+            preprocess_fn=preprocess_fn,
         )
 
     ref_fp16 = evaluer_modele_fp16(
@@ -691,12 +734,25 @@ def executer_pipeline_complet_gptq(
 
 
 def _cli() -> None:
+    default_calib = str(DEFAULT_CALIBRATION_DIR) if DEFAULT_CALIBRATION_DIR.is_dir() else None
+    default_val_file = DEFAULT_EVAL_DATASETS_DIR / "validation_ppl.json"
+    default_eval = str(default_val_file) if default_val_file.is_file() else None
+
     parser = argparse.ArgumentParser(
         description="Quantification GPTQ INT4 manuelle & comparaison perplexite (ILIACode Brique 2)"
     )
     parser.add_argument("--model-in", default=MODEL_IN, help="Modele FP16 source (HF ou dossier B1)")
-    parser.add_argument("--depot-dir", required=True, help="Chemin du depot B3 ou fichier corpus calibration")
-    parser.add_argument("--eval-source", default=None, help="Chemin corpus d'evaluation fige (defaut: --depot-dir)")
+    parser.add_argument(
+        "--depot-dir",
+        default=default_calib,
+        required=(default_calib is None),
+        help="Dossier splits figes calibration_datasets_gptq/ (defaut) ou chemin du depot B3",
+    )
+    parser.add_argument(
+        "--eval-source",
+        default=default_eval,
+        help="Chemin corpus de validation separe (defaut: brique2_serving/eval_datasets_gptq/validation_ppl.json)",
+    )
     parser.add_argument("--output-dir", default=str(WORK_DIR / "moteur_darija_gptq"), help="Dossier sortie modele")
     parser.add_argument(
         "--mode",

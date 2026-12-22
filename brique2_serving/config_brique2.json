@@ -11,7 +11,10 @@
     "use_lora": false
   },
   "calibration": {
+    "splits_figes_dir": "brique2_serving/calibration_datasets_gptq",
+    "manifest_path": "brique2_serving/calibration_datasets_gptq/calibration_splits_manifest.json",
     "depot_dir": null,
+    "mode_eval_separe": true,
     "tailles_a_tester": [128, 192, 256],
     "taille_defaut": 128,
     "max_seq_len": 1024,
@@ -22,6 +25,15 @@
     "filtrer_injections_prompt": true,
     "normaliser_darija_arabizi": true,
     "ratio_json_brut": 0.30,
+    "poids_categories": {
+      "code": 0.19,
+      "tests": 0.06,
+      "docs": 0.12,
+      "tickets_fr": 0.17,
+      "tickets_en": 0.165,
+      "tickets_darija": 0.165,
+      "tickets_darija_ar": 0.13
+    },
     "extensions_incluses": [".py", ".md", ".txt", ".json", ".jsonl"],
     "dossiers_exclus": ["deploiement", ".git", "__pycache__", ".venv", "node_modules", "data_index"],
     "masquer_secrets": true
@@ -43,7 +55,9 @@
     }
   },
   "perplexite": {
-    "eval_corpus_path": null,
+    "eval_corpus_path": "brique2_serving/eval_datasets_gptq/validation_ppl.json",
+    "test_corpus_path": "brique2_serving/eval_datasets_gptq/test_ppl.json",
+    "pass_at_1_path": "brique2_serving/eval_datasets_gptq/test_pass_at_1.jsonl",
     "max_length": 2048,
     "stride": 512,
     "rapport_json": "/kaggle/working/rapport_perplexite_gptq.json",
@@ -63,6 +77,7 @@
     "served_model_name": "moteur_darija_gptq"
   },
   "benchmark": {
+    "prompts_path": "brique2_serving/eval_datasets_gptq/bench_prompts_30.json",
     "nb_requetes_paralleles": 30,
     "max_tokens": 200,
     "timeout_sec": 120.0,
