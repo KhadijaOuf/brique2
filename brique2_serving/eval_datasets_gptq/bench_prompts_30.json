@@ -1,0 +1,422 @@
+[
+  {
+    "id": "B01",
+    "type_demande": "fonction",
+    "langue": "fr",
+    "longueur": "courte",
+    "prompt": "Écris une fonction Python avec Decimal qui calcule la TVA marocaine (20%) et le TTC d'une liste de prix HT."
+  },
+  {
+    "id": "B02",
+    "type_demande": "fonction",
+    "langue": "en",
+    "longueur": "courte",
+    "prompt": "Write a Python function that validates a 24-digit Moroccan RIB using modulo 97."
+  },
+  {
+    "id": "B03",
+    "type_demande": "fonction",
+    "langue": "darija_arabizi",
+    "longueur": "courte",
+    "prompt": "Kteb fonction Python kat7seb 3adad layam lkhedma bin jouj dates bla weekend w bla layam l3otla."
+  },
+  {
+    "id": "B04",
+    "type_demande": "fonction",
+    "langue": "darija_ar",
+    "longueur": "courte",
+    "prompt": "كتب فونكسيون Python كاتحول رقم هاتف مغربي لصيغة +212XXXXXXXXX وكاترفض الأرقام الغالطة."
+  },
+  {
+    "id": "B05",
+    "type_demande": "fonction",
+    "langue": "fr",
+    "longueur": "moyenne",
+    "prompt": "Implémente une classe Python CacheLRU générique bornée avec méthodes get, put et hit_rate en utilisant OrderedDict."
+  },
+  {
+    "id": "B06",
+    "type_demande": "fonction",
+    "langue": "en",
+    "longueur": "moyenne",
+    "prompt": "Implement a deterministic Kahn topological sort in Python that raises ValueError with the cyclic nodes when a cycle exists."
+  },
+  {
+    "id": "B07",
+    "type_demande": "fonction",
+    "langue": "darija_arabizi",
+    "longueur": "moyenne",
+    "prompt": "Kteb fonction Python katalloui lstock mn bzzaf d les entrepots b tartib aqrab masafa w FIFO w katrajje3 reliquat."
+  },
+  {
+    "id": "B08",
+    "type_demande": "fonction",
+    "langue": "darija_ar",
+    "longueur": "moyenne",
+    "prompt": "كتب فونكسيون Python كاتقرا شروط RBAC حسب الدور والفرع وترجع واش المستخدم مسموح ليه يصادق على الفاكتورة."
+  },
+  {
+    "id": "B09",
+    "type_demande": "fonction",
+    "langue": "fr",
+    "longueur": "longue",
+    "prompt": "Corrige le bug de calcul de TVA après remise globale dans ce code Python et ajoute les validations d'entrée :\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B10",
+    "type_demande": "fonction",
+    "langue": "en",
+    "longueur": "longue",
+    "prompt": "Refactor this Python quotation calculator so TVA is computed proportionally after global discount with HALF_UP rounding:\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B11",
+    "type_demande": "explication",
+    "langue": "fr",
+    "longueur": "courte",
+    "prompt": "Explique clairement pourquoi on préfère Decimal à float pour les calculs comptables en Python."
+  },
+  {
+    "id": "B12",
+    "type_demande": "explication",
+    "langue": "en",
+    "longueur": "courte",
+    "prompt": "Explain the trade-off between group_size=128 and group_size=32 in 4-bit GPTQ quantization."
+  },
+  {
+    "id": "B13",
+    "type_demande": "explication",
+    "langue": "darija_arabizi",
+    "longueur": "courte",
+    "prompt": "Chra7 liya b darija chnahiya PagedAttention f vLLM w 3lach katnaqqes lVRAM."
+  },
+  {
+    "id": "B14",
+    "type_demande": "explication",
+    "langue": "darija_ar",
+    "longueur": "courte",
+    "prompt": "شرح ليا بالدارجة علاش sym=True أحسن من sym=False بالنسبة للنواة Marlin فـ vLLM."
+  },
+  {
+    "id": "B15",
+    "type_demande": "explication",
+    "langue": "fr",
+    "longueur": "moyenne",
+    "prompt": "Compare la pagination SQL OFFSET/LIMIT et la pagination par curseur opaque sur une table de 5 millions de factures."
+  },
+  {
+    "id": "B16",
+    "type_demande": "explication",
+    "langue": "en",
+    "longueur": "moyenne",
+    "prompt": "Explain how HMAC-SHA256 chained audit logs detect silent database tampering and why hmac.compare_digest is required."
+  },
+  {
+    "id": "B17",
+    "type_demande": "explication",
+    "langue": "darija_arabizi",
+    "longueur": "longue",
+    "prompt": "Chra7 liya chno lmoshkil f had lcode dyal devis w kifach nssal7oh bla mankhesro 7ta santim :\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B18",
+    "type_demande": "explication",
+    "langue": "darija_ar",
+    "longueur": "longue",
+    "prompt": "شرح ليا فين كاين الخطأ فحساب TVA فهاد الكود وكيفاش نصححوه باستعمال Decimal:\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B19",
+    "type_demande": "tests",
+    "langue": "fr",
+    "longueur": "moyenne",
+    "prompt": "Écris 5 tests pytest paramétrés pour une fonction qui vérifie le plafond d'une note d'avoir par rapport à la facture initiale."
+  },
+  {
+    "id": "B20",
+    "type_demande": "tests",
+    "langue": "en",
+    "longueur": "moyenne",
+    "prompt": "Write parameterized pytest unit tests covering edge cases for a webhook HMAC-SHA256 replay-window validator."
+  },
+  {
+    "id": "B21",
+    "type_demande": "tests",
+    "langue": "darija_arabizi",
+    "longueur": "moyenne",
+    "prompt": "Kteb des tests pytest li kayverifiw cas limites dyal calcul SLA b sa3at lkhedma (weekend, 3id, w waqt salib)."
+  },
+  {
+    "id": "B22",
+    "type_demande": "tests",
+    "langue": "darija_ar",
+    "longueur": "moyenne",
+    "prompt": "كتب تيستات pytest كاتختبر فونكسيون ديال تنظيف أثمنة CSV المغربية بحال 1 250,50 MAD والحالات الغالطة."
+  },
+  {
+    "id": "B23",
+    "type_demande": "tests",
+    "langue": "fr",
+    "longueur": "longue",
+    "prompt": "Génère une suite pytest complète (cas nominal, remise 0%, remise 100%, quantités négatives) pour ce code :\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B24",
+    "type_demande": "tests",
+    "langue": "en",
+    "longueur": "longue",
+    "prompt": "Generate pytest tests exposing the TVA discount bug and boundary rounding cases in this snippet:\n```python\nfrom dataclasses import dataclass\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom typing import List\n\n@dataclass\nclass LigneDevis:\n    sku: str\n    quantite: int\n    prix_ht: Decimal\n    taux_tva: Decimal\n\ndef calculer_devis(lignes: List[LigneDevis], remise_globale_pct: Decimal) -> dict:\n    ht = sum((Decimal(l.quantite) * l.prix_ht for l in lignes), Decimal(\"0.00\"))\n    remise = (ht * remise_globale_pct).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    ht_net = ht - remise\n    tva = sum(((Decimal(l.quantite) * l.prix_ht) * l.taux_tva for l in lignes), Decimal(\"0.00\"))\n    return {\"ht_brut\": ht, \"remise\": remise, \"ht_net\": ht_net, \"tva\": tva, \"ttc\": ht_net + tva}\n```"
+  },
+  {
+    "id": "B25",
+    "type_demande": "agent_outil",
+    "langue": "fr",
+    "longueur": "courte",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "Incident urgent en production : l'export FEC comptable rejette le lot mensuel avec un écart de 0,02 MAD. Classe cette demande en JSON."
+  },
+  {
+    "id": "B26",
+    "type_demande": "agent_outil",
+    "langue": "en",
+    "longueur": "courte",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "A supplier webhook failed signature validation after a 6-minute queue delay. Return the structured triage JSON."
+  },
+  {
+    "id": "B27",
+    "type_demande": "agent_outil",
+    "langue": "darija_arabizi",
+    "longueur": "courte",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "Lclient f Casa maqderch yvalidi lavoir hit lsysteme kaygolih plafond depasse wakha baqi solde. Sifat JSON dyal triage."
+  },
+  {
+    "id": "B28",
+    "type_demande": "agent_outil",
+    "langue": "darija_ar",
+    "longueur": "courte",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "كاين مشكل فالوحدة ديال الخلاص CNSS كايتحسب فوق السقف 6000 درهم. عطيني قرار التوجيه بصيغة JSON."
+  },
+  {
+    "id": "B29",
+    "type_demande": "agent_outil",
+    "langue": "fr",
+    "longueur": "moyenne",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "Le service d'allocation stock a alloué un lot périmé de l'entrepôt de Tanger malgré un stock sain disponible à Casablanca. Produis la fiche de routage JSON."
+  },
+  {
+    "id": "B30",
+    "type_demande": "agent_outil",
+    "langue": "en",
+    "longueur": "moyenne",
+    "schema_json": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "analyser",
+            "corriger",
+            "tester",
+            "escalader"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "priorite": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "resume": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "module",
+        "priorite",
+        "resume"
+      ]
+    },
+    "prompt": "Nightly HMAC audit verification flagged sequence #4182 on the payroll module. Return the structured escalation JSON."
+  }
+]
