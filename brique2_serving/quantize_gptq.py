@@ -291,6 +291,7 @@ def quantifier_modele_gptq(
     tokenizer = AutoTokenizer.from_pretrained(model_in, trust_remote_code=True, token=token)
 
     try:
+        import gptqmodel  # type: ignore
         from gptqmodel import GPTQModel  # type: ignore
 
         # GPTQModel 7.x transmet les kwargs inconnus (dont `token=None`) au constructeur
@@ -310,7 +311,17 @@ def quantifier_modele_gptq(
                     os.environ.pop("HF_TOKEN", None)
                 else:
                     os.environ["HF_TOKEN"] = ancien_hf_token
-        model.quantize(list(calibration_dataset), batch_size=batch_size)
+
+        calibration_config_cls = getattr(gptqmodel, "CalibrationConfig", None)
+        if calibration_config_cls is not None:
+            model.quantize(
+                calibration_config_cls(
+                    dataset=list(calibration_dataset),
+                    batch_size=batch_size,
+                )
+            )
+        else:
+            model.quantize(list(calibration_dataset), batch_size=batch_size)
         model.save(str(out_path))
         tokenizer.save_pretrained(str(out_path))
     except ImportError:
