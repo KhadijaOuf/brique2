@@ -1,143 +1,104 @@
-Pour une comparaison fiable, je recommande **un seul protocole en deux phases : balayage complet sur validation, puis évaluation finale des quatre gagnants sur un test tenu à l’écart**.
+# Protocole Expérimental GPTQ INT4 — ILIACode (Brique 2) — Version `smart27-v1.0`
 
-Ça permet de laisser chaque variante trouver ses propres réglages optimaux sans choisir ces réglages sur les données qui serviront à annoncer les résultats finaux.
+> **Mise à jour post-Smoke Test Kaggle GPU T4 x2 (22 décembre 2026)**
+> Le protocole initial de 60 configurations (`full60`) a été calibré expérimentalement par un **smoke test réel sur `2 × Tesla T4`**. Au vu des temps et quotas mesurés, le protocole retenu pour l'équipe est **`smart27` (27 configurations)**, réparties en **2 lots parallèles indépendants** (`exp1_exp2` et `exp3_exp4`) partageant **une seule configuration commune figée** (`brique2_serving/config_commune_smart27.json`).
 
-## Protocole recommandé
+---
 
-### 1. Séparer les données avant les expériences
+## 1. Justification chiffrée : pourquoi `smart27` au lieu de `full60` ?
 
-Prépare trois ensembles fixes, sans chevauchement :
+### Mesures réelles du Smoke Test (`Qwen/Qwen2.5-Coder-7B-Instruct`, Kaggle `2 × Tesla T4`)
 
-- **Calibration** : utilisée par GPTQ pour quantifier.
-- **Validation** : utilisée pour comparer les réglages et choisir le meilleur de chaque variante.
-- **Test final** : utilisé une seule fois, après avoir figé les quatre modèles retenus.
+| Élément mesuré | Valeur réelle | Conséquence méthodologique |
+| :--- | :---: | :--- |
+| GPU / VRAM totale | `2 × Tesla T4` (`31,28 Go`, `cc 7.5`) | `float16` obligatoire (`supports_bf16=False`, `supports_marlin=False` sur T4 ; Marlin actif sur L4 prod) |
+| Disque libre `/kaggle/working` | **`20,94 Go`** | **4 checkpoints × `5,2–5,5 GiB` ≈ `22,5–23,6 Go` > `20,94 Go`** : nettoyage `/tmp` par run obligatoire |
+| Baseline FP16 (éval PPL val) | **`4,0767`** en `82,9 s` (`1,38 min`) | Pic VRAM FP16 = `19,841 Go` (split sur 2 T4) |
+| Borne rapide prod (`da0_sym1_c128_gs128`) | **`18,93 min`** \| **`5,2 GiB`** | `9,1 GiB` libres sur 1 seul T4 (`14,6 GiB`) |
+| Borne lourde pire cas (`da1_sym0_c256_gs32`) | **`30,45 min`** \| **`5,5 GiB`** | `8,7 GiB` libres sur 1 seul T4 (`14,6 GiB`) |
 
-Garde la même répartition pour les quatre variantes. Pour la PPL, calcule un résultat global et des résultats séparés pour le code, le français, l’arabe, la darija en alphabet arabe et la darija/arabizi en alphabet latin.
+### Projection Kaggle comparée (`smart27` vs `full60`)
 
-### 2. Tester toutes les combinaisons sur la validation
+| Scénario | Configs | Total GPU (min / **moy** / max) | Sessions Kaggle (≤ 10h30) | % quota hebdo 1 compte (30 h) | Décision |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`smart27`** | **27** | `9,2 h` / **`11,8 h`** / `14,4 h` | **1 – 2 sessions** | **`39 %`** *(max `48 %`)* | **RETENU** |
+| `full60` | 60 | `20,4 h` / `26,2 h` / `32,0 h` | 3 sessions | `87 %` – `107 %` | Écarté (trop risqué sur 1 compte) |
 
-Teste la grille complète :
+---
 
-```text
-4 combinaisons de desc_act/sym
-× 3 tailles de calibration (128, 192, 256)
-× 5 group_size (-1, 256, 128, 64, 32)
-= 60 quantifications
+## 2. Les 4 expériences (`smart27` = 27 configurations) & répartition équipe
+
+### Configuration commune figée (`brique2_serving/config_commune_smart27.json`)
+- **Modèle source** : `Qwen/Qwen2.5-Coder-7B-Instruct` *(swap en 1 ligne vers `moteur_darija/` dès livraison Brique 1)*.
+- **Graine** : `seed = 42` | **Précision** : `bits = 4`, `true_sequential = True`, `damp_percent = 0.01`, `batch_size = 1`.
+- **Séparation stricte 3 voies (anti-data-leakage, SHA-256 vérifié)** :
+  1. **Calibration** : `depot_entreprise/` (Brique 3) uniquement, jeux imbriqués **`128 ⊂ 192 ⊂ 256`**, `max_seq_len = 1024`, secrets masqués.
+  2. **Validation** : `eval_datasets_gptq/validation_ppl.json` (**88 textes**, ~13 197 tokens, 5 catégories : `code`, `fr`, `en`, `darija_arabizi`, `darija_ar`).
+  3. **Test final (gelé)** : `eval_datasets_gptq/test_ppl.json` (**118 textes**, ~18 002 tokens) + `test_pass_at_1.jsonl` (**40 tâches exécutables**) + `bench_prompts_30.json` (**30 prompts vLLM**).
+
+### Décomposition des 4 expériences en 2 lots parallèles
+
+| Exp | Lot / Responsable | `desc_act` | `sym` | Plan de test | Nb configs | Marlin (L4) | Durée est. |
+| :---: | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
+| **E1** | **Lot 1 — Moi (Membre A)** | `False` | `True` | Grille complète `3 × 5` (`calib ∈ {128,192,256}` × `gs ∈ {-1,256,128,64,32}`) | **15** | `True` | ~5,25 h |
+| **E2** | **Lot 1 — Moi (Membre A)** | `True` | `True` | Ablation contrôlée (`calib = 192`, `gs ∈ {-1,128,64,32}`) | **4** | `True` | ~1,60 h |
+| **E3** | **Lot 2 — Amie (Membre B)** | `False` | `False` | Ablation contrôlée (`calib = 192`, `gs ∈ {-1,128,64,32}`) | **4** | `False` | ~1,50 h |
+| **E4** | **Lot 2 — Amie (Membre B)** | `True` | `False` | Ablation contrôlée (`calib = 192`, `gs ∈ {-1,128,64,32}`) | **4** | `False` | ~2,00 h |
+| **Total** | **2 notebooks parallèles** | — | — | **Grille `smart27` complète** | **27** | — | **~10,35 h** *(en ~6,8 h muraux en parallèle !)* |
+
+*Logique de découpage* : le **Lot 1** couvre l'ensemble de la piste **`sym=True` (compatible Marlin)** ; le **Lot 2** couvre l'ensemble de la piste **`sym=False` (asymétrique, non-Marlin)**. Les deux membres peuvent exécuter leurs notebooks **en même temps**.
+
+---
+
+## 3. Correctifs de compatibilité intégrés nativement (`GPTQModel 7.15+` / Tesla T4)
+
+Aucun patch manuel n'est nécessaire dans les notebooks. `smart27_runner.py` applique automatiquement :
+1. **Suppression de `token=`** dans `GPTQModel.load(...)` (le jeton passe via `HF_TOKEN`).
+2. **Conversion `device_map="auto"` → `device="cuda:0"`** (compatibilité chargeur natif `GPTQModel 7.x`).
+3. **Encapsulation `CalibrationConfig(dataset=..., batch_size=...)`** dans `model.quantize(...)`.
+4. **Forçage automatique de `torch.float16`** sur GPU pre-Ampere (Tesla T4, `cc 7.5 < 8.0`) lors du rechargement pour l'évaluation PPL et le sanity check de génération (évite le crash `BFloat16 GEMM`).
+
+---
+
+## 4. Règle de sélection interne pré-enregistrée (avant lecture des résultats)
+
+Pour chacune des 4 expériences (`E1`, `E2`, `E3`, `E4`), on retient **un gagnant interne** selon :
+1. Compatibilité vLLM obligatoire (`compatible_vllm == True`).
+2. Dégradation de perplexité sur **Validation** bornée : **`Δ PPL ≤ +2,0 %`** par rapport à FP16.
+3. Empreinte mémoire bornée : **`taille_disque_go ≤ 6,5 Go`**.
+4. Minimisation du score de compromis :
+   $$\text{score} = \Delta\text{PPL (\%)} + 1{,}5 \times \max(0,\; \text{taille\_disque\_go} - 5{,}0)$$
+   *(Départage : plus faible `taille_disque_go`, puis `group_size` le plus grand / `-1`, puis `n_calibration` le plus petit.)*
+
+---
+
+## 5. Sauvegarde incrémentale, livrables & reprise
+
+Chaque notebook écrit de façon **atomique** (`*.tmp → os.replace`) après **chaque** configuration terminée :
+- **Lot 1 (`pack_exp1_exp2_moi.zip`)** : `resultats_exp1_exp2.json` + **`bilan_exp1_exp2.md`** + `splits_manifest.json`.
+- **Lot 2 (`pack_exp3_exp4_amie.zip`)** : `resultats_exp3_exp4.json` + **`bilan_exp3_exp4.md`** + `splits_manifest.json`.
+
+En cas d'interruption Kaggle, relancer la Cellule 5 reprend automatiquement là où le run s'est arrêté sans refaire les configurations déjà terminées.
+
+---
+
+## 6. Fusion, comparaison finale & test gelé
+
+Une fois les deux lots terminés :
+```python
+from brique2_serving.smart27_runner import fusionner_et_comparer_lots
+
+fusionner_et_comparer_lots(
+    json_exp1_exp2="resultats_exp1_exp2.json",
+    json_exp3_exp4="resultats_exp3_exp4.json",
+    output_json="resultats_smart27_fusionnes.json",
+    output_md="comparaison_finale_smart27.md",
+)
 ```
+Le script vérifie automatiquement l'égalité de `model_in`, de `seed`, et la cohérence de la baseline FP16 (écart ≤ `0,05`), puis génère le tableau comparatif complet des **27 configs** et des **4 gagnants internes**.
 
-Pour chaque quantification, mesure la PPL sur les corpus de **validation**, la mémoire du modèle et sa compatibilité avec vLLM. Les exemples de calibration doivent rester imbriqués et identiques entre variantes pour chaque taille. Chaque candidat doit repartir du modèle source original FP16.
-
-### 3. Choisir un gagnant interne pour chaque variante
-
-Définis la règle avant de regarder les résultats. Par exemple :
-
-1. Écarter les candidats incompatibles avec vLLM.
-2. Écarter ceux qui dépassent un seuil fixé de dégradation de PPL par rapport à FP16.
-3. Parmi les candidats restants, retenir celui qui offre le meilleur compromis mémoire/perplexité.
-
-Le seuil et la façon de départager les candidats doivent être écrits dans la configuration ou le rapport. Cela donne **un réglage optimal et un modèle final par combinaison `desc_act`/`sym`**.
-
-### 4. Évaluer les quatre modèles retenus sur le test final
-
-Une fois les réglages figés, mesure les quatre modèles finaux et FP16 sur le même jeu de test :
-
-- PPL globale et par catégorie;
-- pass@1, si tu as des tâches de code avec des tests exécutables;
-- pass@k seulement si tu génères plusieurs solutions par tâche;
-- VRAM/RAM, latence et débit pour Batch=1 et Batch=30.
-
-Pour un taux de réussite `p` sur `n` tâches, rapporte l’erreur-type `sqrt(p(1-p)/n)` et un intervalle de confiance. Le jeu pass@1/pass@k doit contenir des problèmes et leurs tests de correction; des questions sans vérification automatique ne suffisent pas.
-
-Ce protocole répond à la question pratique : **quel est le meilleur modèle final que chaque combinaison peut produire ?** La grille complète permet aussi de voir comment `desc_act` et `sym` se comportent selon les tailles de calibration et `group_size`, même si les quatre modèles finaux ont été optimisés séparément.
-
-Voici une version courte à ajouter à ta prompt :
-
-```text
-Utilise un seul protocole de comparaison avec séparation stricte calibration,
-validation et test final.
-
-Teste la grille complète de 60 configurations :
-4 combinaisons desc_act/sym × 3 tailles de calibration (128, 192, 256)
-× 5 group_size (-1, 256, 128, 64, 32).
-
-Toutes les variantes doivent employer les mêmes splits de calibration,
-validation et test, ainsi que la même graine. Chaque essai GPTQ doit repartir
-du modèle source FP16. Mesure sur validation la PPL par catégorie, la mémoire
-et la compatibilité vLLM pour chaque configuration.
-
-Avant de lancer les expériences, fixe une règle de sélection : compatibilité
-vLLM obligatoire, seuil maximal de dégradation de PPL, puis critère explicite
-pour départager les candidats admissibles. Sélectionne un réglage optimal
-indépendant pour chacune des quatre combinaisons desc_act/sym. Sauvegarde un
-checkpoint final et les métadonnées de chaque gagnant interne.
-
-Après sélection et gel des quatre checkpoints, évalue-les tous une seule fois
-sur le même jeu de test final, ainsi que le modèle FP16. Mesure PPL globale et
-par catégorie, VRAM/RAM, latence et débit batch 1/30. Ajoute pass@1/pass@k
-uniquement avec des tâches de code accompagnées de tests exécutables.
-
-Rapporte les résultats complets des 60 configurations et les métriques finales
-des quatre checkpoints. Ne choisis pas le gagnant global parmi les quatre
-variantes : laisse cette décision à l’utilisateur.
-```
-
-La limite à accepter est le coût : **60 quantifications**, puis les évaluations finales. C’est le prix de cette comparaison complète; il faudra donc vérifier que la session GPU et l’espace disque permettent de la mener sans perdre les résultats.
-
-Il faut demander de **sauvegarder chaque résultat au fur et à mesure de l’expérience**, pas seulement d’écrire le bilan à la fin. Ainsi, si une session GPU s’interrompt, les mesures déjà terminées restent disponibles.
-
-Je recommande :
-
-- **JSON comme archive complète**, avec les 60 configurations, leurs paramètres, leurs métriques, leur statut et les erreurs éventuelles.
-- **Markdown comme rapport lisible**, avec les tableaux de résultats, les quatre réglages retenus et les métriques finales.
-- Une sauvegarde incrémentale après chaque configuration terminée.
-- Des checkpoints temporaires supprimables après mesure, mais jamais les résultats associés.
-- Un fichier d’état permettant de reprendre les configurations non terminées.
-
-Tu peux ajouter ceci à ta prompt :
-
-```text
-## Sauvegarde et reprise des expériences
-
-Ne conserve pas les résultats uniquement en mémoire et n’attends pas la fin des
-60 quantifications pour les écrire.
-
-Après chaque configuration entièrement évaluée, ajoute immédiatement son
-résultat à un fichier JSON de résultats intermédiaires. Écris le fichier de
-façon sûre (écriture temporaire puis remplacement du fichier principal) pour
-réduire le risque de perdre ou corrompre les résultats si la session GPU s’arrête.
-
-Pour chaque configuration, sauvegarde au minimum :
-
-- son identifiant unique;
-- `desc_act`, `sym`, taille de calibration, `group_size` et graine;
-- le modèle source et les chemins des données utilisées;
-- PPL globale et PPL par catégorie;
-- VRAM, taille disque et durée de quantification/évaluation;
-- compatibilité vLLM/Marlin;
-- statut (`terminé`, `échec` ou `en attente`);
-- message d’erreur, le cas échéant;
-- chemin du checkpoint s’il est conservé.
-
-Au démarrage, le pipeline doit lire le fichier JSON existant et ignorer les
-configurations déjà terminées avec les mêmes paramètres. Il doit reprendre les
-configurations en attente ou échouées selon une option explicite, sans effacer
-les résultats réussis précédemment.
-
-Créer au minimum :
-
-- `resultats_experiences.json` : journal complet et cumulatif des expériences;
-- `bilan_experiences.md` : rapport lisible des 60 configurations, des quatre
-  réglages retenus et des métriques finales sur le jeu de test.
-
-Mettre à jour le rapport Markdown après chaque configuration terminée ou, au
-minimum, après chaque phase complète. À la fin, vérifier que le JSON contient
-toutes les configurations attendues et que le Markdown correspond aux données
-du JSON.
-
-Les résultats de mesure doivent être conservés même lorsque les checkpoints
-temporaires sont supprimés. Ne pas écraser les fichiers d’un run différent :
-utiliser un identifiant de run ou un horodatage dans le dossier de sortie, et
-indiquer cet identifiant dans les rapports.
-```
-
-Comme ça, les checkpoints temporaires peuvent être nettoyés pour libérer l’espace, tandis que les **mesures et bilans restent persistants et reprenables**.
+Enfin, **une seule fois** après gel des 4 gagnants :
+- Évaluation **PPL globale et par catégorie** (ou **bits par octet** si comparaison inter-tokeniseurs) sur `test_ppl.json`.
+- Évaluation fonctionnelle **`pass@1`** (`n = 40` tâches exécutables, erreur-type $\sqrt{p(1-p)/n}$, IC de Wilson 95 %, test apparié exact de McNemar).
+- Benchmark serveur **vLLM** (`bench_30req.py` sur `bench_prompts_30.json` : latence TTFT, ms/token, tokens/s en Batch=1 et Batch=30, `guided_json`).
+- La **décision finale du modèle de production** reste prise par l'équipe à partir de ces tableaux (en privilégiant `E1` si l'écart qualité avec `E2/E3/E4` est non significatif, car `E1` bénéficie de l'accélération Marlin sur L4).
