@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "categories_ppl": [
+    "code",
+    "fr",
+    "en",
+    "darija_arabizi",
+    "darija_ar"
+  ],
+  "independant_de_depot_entreprise": true,
+  "invariants_verifies": {
+    "ast_python_valide": true,
+    "disjonction_sha256_stricte": true,
+    "recouvrement_8gram_max": {
+      "depot_entreprise_vs_validation_ppl": {
+        "max_jaccard_8gram": 0.0111,
+        "paire": "A[654] vs B[2] (inter=3)"
+      },
+      "depot_entreprise_vs_test_ppl": {
+        "max_jaccard_8gram": 0.0114,
+        "paire": "A[654] vs B[7] (inter=3)"
+      },
+      "validation_ppl_vs_test_ppl": {
+        "max_jaccard_8gram": 0.0228,
+        "paire": "A[2] vs B[7] (inter=7)"
+      },
+      "depot_entreprise_vs_test_pass_at_1": {
+        "max_jaccard_8gram": 0.0,
+        "paire": "none"
+      }
+    },
+    "hygiene_zero_secret_zero_owasp": true,
+    "orthographe_darija_arabizi_propre": true,
+    "pass_at_1_reference_40_sur_40": true,
+    "pass_at_1_stub_negatif_0_sur_40": true
+  },
+  "validation_ppl": {
+    "nb_textes_total": 88,
+    "nb_tokens_est_qwen_total": 13197,
+    "par_categorie": {
+      "code": {
+        "nb_textes": 16,
+        "nb_chars": 20635,
+        "nb_tokens_est_qwen": 6253
+      },
+      "fr": {
+        "nb_textes": 18,
+        "nb_chars": 6773,
+        "nb_tokens_est_qwen": 1737
+      },
+      "en": {
+        "nb_textes": 18,
+        "nb_chars": 6230,
+        "nb_tokens_est_qwen": 1597
+      },
+      "darija_arabizi": {
+        "nb_textes": 18,
+        "nb_chars": 4463,
+        "nb_tokens_est_qwen": 1653
+      },
+      "darija_ar": {
+        "nb_textes": 18,
+        "nb_chars": 3914,
+        "nb_tokens_est_qwen": 1957
+      }
+    }
+  },
+  "test_ppl": {
+    "nb_textes_total": 118,
+    "nb_tokens_est_qwen_total": 18002,
+    "par_categorie": {
+      "code": {
+        "nb_textes": 22,
+        "nb_chars": 28931,
+        "nb_tokens_est_qwen": 8767
+      },
+      "fr": {
+        "nb_textes": 24,
+        "nb_chars": 9998,
+        "nb_tokens_est_qwen": 2564
+      },
+      "en": {
+        "nb_textes": 24,
+        "nb_chars": 7716,
+        "nb_tokens_est_qwen": 1978
+      },
+      "darija_arabizi": {
+        "nb_textes": 24,
+        "nb_chars": 5798,
+        "nb_tokens_est_qwen": 2147
+      },
+      "darija_ar": {
+        "nb_textes": 24,
+        "nb_chars": 5093,
+        "nb_tokens_est_qwen": 2546
+      }
+    }
+  },
+  "test_pass_at_1": {
+    "nb_taches": 40,
+    "par_langue": {
+      "fr": 10,
+      "en": 10,
+      "darija_arabizi": 10,
+      "darija_ar": 10
+    },
+    "par_difficulte": {
+      "facile": 12,
+      "moyen": 20,
+      "difficile": 8
+    },
+    "par_domaine": {
+      "erp_facturation": 9,
+      "parsing_validation": 7,
+      "securite_hygiene": 5,
+      "erp_tickets": 8,
+      "structures_algo": 11
+    }
+  },
+  "bench_prompts_30": {
+    "nb_prompts": 30,
+    "par_type": {
+      "fonction": 10,
+      "explication": 8,
+      "tests": 6,
+      "agent_outil": 6
+    },
+    "par_langue": {
+      "fr": 9,
+      "en": 9,
+      "darija_arabizi": 6,
+      "darija_ar": 6
+    }
+  },
+  "fichiers_sha256": {
+    "validation_ppl.json": "67ae7d9699f11f20d978212a58b6870f77cac3c33876412b927b35c2ef8cd10f",
+    "test_ppl.json": "7310709df40c32f861466fc524d81df29bc50a2545c69dc4f459edfc077e36d8",
+    "test_pass_at_1.jsonl": "97ac684cf763dbd51bceea46fce341df9e336599e6897492cee18022684b8c8f",
+    "bench_prompts_30.json": "472e7a2c081279f41218745908ce88b71bad8fd14054bdd5d049661e25670d4b"
+  }
+}
