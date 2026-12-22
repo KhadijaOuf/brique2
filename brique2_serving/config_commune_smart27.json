@@ -1,0 +1,121 @@
+{
+  "protocol_version": "smart27-v1.0",
+  "project": "ILIACode — Brique 2 (Quantification GPTQ INT4 & Serving vLLM)",
+  "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_in_swap_note": "Remplacer par le chemin local/HF de moteur_darija/ (Brique 1) lors du run final production.",
+  "seed": 42,
+  "bits": 4,
+  "true_sequential": true,
+  "damp_percent": 0.01,
+  "batch_size": 1,
+  "max_seq_len_calib": 1024,
+  "max_length_eval": 2048,
+  "stride_eval": 512,
+  "tailles_calibration": [128, 192, 256],
+  "group_sizes_grille_principale": [-1, 256, 128, 64, 32],
+  "group_sizes_ablation": [-1, 128, 64, 32],
+  "n_calib_ablation": 192,
+  "categories_ppl": ["code", "fr", "en", "darija_arabizi", "darija_ar"],
+  "eval_files": {
+    "validation_ppl": "eval_datasets_gptq/validation_ppl.json",
+    "test_ppl": "eval_datasets_gptq/test_ppl.json",
+    "test_pass_at_1": "eval_datasets_gptq/test_pass_at_1.jsonl",
+    "bench_prompts_30": "eval_datasets_gptq/bench_prompts_30.json",
+    "manifest": "eval_datasets_gptq/eval_splits_manifest.json"
+  },
+  "regle_selection_interne": {
+    "require_vllm_compatible": true,
+    "max_ppl_degradation_pct": 2.0,
+    "max_vram_go": 6.5,
+    "poids_memoire_go": 1.5,
+    "reference_taille_go": 5.0,
+    "formule_score": "delta_ppl_pct + 1.5 * max(0.0, taille_disque_go - 5.0)",
+    "ordre_departage": [
+      "score_compromis ASC",
+      "taille_disque_go ASC",
+      "group_size DESC",
+      "n_calibration ASC"
+    ]
+  },
+  "experiences": [
+    {
+      "exp_id": "E1",
+      "lot": "exp1_exp2",
+      "responsable": "Moi (Membre A)",
+      "label": "desc_act=False, sym=True (Cible Prod vLLM / Marlin)",
+      "desc_act": false,
+      "sym": true,
+      "type_grille": "complete_3x5",
+      "nb_configs": 15,
+      "compatible_marlin": true,
+      "duree_estimee_h": 5.25
+    },
+    {
+      "exp_id": "E2",
+      "lot": "exp1_exp2",
+      "responsable": "Moi (Membre A)",
+      "label": "desc_act=True, sym=True (Ablation activation order, Marlin OK)",
+      "desc_act": true,
+      "sym": true,
+      "type_grille": "ablation_calib192_4gs",
+      "nb_configs": 4,
+      "compatible_marlin": true,
+      "duree_estimee_h": 1.60
+    },
+    {
+      "exp_id": "E3",
+      "lot": "exp3_exp4",
+      "responsable": "Amie (Membre B)",
+      "label": "desc_act=False, sym=False (Ablation asymetrique sans act-order)",
+      "desc_act": false,
+      "sym": false,
+      "type_grille": "ablation_calib192_4gs",
+      "nb_configs": 4,
+      "compatible_marlin": false,
+      "duree_estimee_h": 1.50
+    },
+    {
+      "exp_id": "E4",
+      "lot": "exp3_exp4",
+      "responsable": "Amie (Membre B)",
+      "label": "desc_act=True, sym=False (Ablation pire cas asymetrique + act-order)",
+      "desc_act": true,
+      "sym": false,
+      "type_grille": "ablation_calib192_4gs",
+      "nb_configs": 4,
+      "compatible_marlin": false,
+      "duree_estimee_h": 2.00
+    }
+  ],
+  "lots": {
+    "exp1_exp2": {
+      "owner": "Moi (Membre A)",
+      "piste": "sym=True (Compatible acceleration Marlin en prod L4)",
+      "nb_configs": 19,
+      "output_json": "resultats_exp1_exp2.json",
+      "output_md": "bilan_exp1_exp2.md",
+      "run_id": "smart27_exp1_exp2_v1"
+    },
+    "exp3_exp4": {
+      "owner": "Amie (Membre B)",
+      "piste": "sym=False (Asymetrique, non-Marlin)",
+      "nb_configs": 8,
+      "output_json": "resultats_exp3_exp4.json",
+      "output_md": "bilan_exp3_exp4.md",
+      "run_id": "smart27_exp3_exp4_v1"
+    }
+  },
+  "smoke_test_reference_kaggle_t4x2": {
+    "gpu": "2x Tesla T4 (31.28 Go VRAM totale, cc 7.5)",
+    "disque_libre_go": 20.94,
+    "fp16_ppl_val_depot": 4.0767,
+    "fp16_eval_sec": 82.9,
+    "fp16_vram_pic_go": 19.841,
+    "borne_rapide_min": 18.93,
+    "borne_rapide_gib": 5.2,
+    "borne_lourde_min": 30.45,
+    "borne_lourde_gib": 5.5,
+    "projection_smart27_moy_h": 11.8,
+    "projection_full60_moy_h": 26.2
+  }
+}

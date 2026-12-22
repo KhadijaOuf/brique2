@@ -320,7 +320,7 @@ def evaluer_modele_fp16(
     )
     model = AutoModelForCausalLM.from_pretrained(
         model_in,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
         device_map=device_map,
         trust_remote_code=True,
         token=hf_token or None,
@@ -380,17 +380,29 @@ def evaluer_modele_gptq(
     tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
 
     # Utilise GPTQModel en priorite, avec repli AutoModelForCausalLM
+    import torch
+
+    is_pre_ampere = torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] < 8
     try:
         from gptqmodel import GPTQModel  # type: ignore
 
-        model = GPTQModel.load(model_path, device_map=device_map, trust_remote_code=True)
+        try:
+            model = GPTQModel.load(model_path, device="cuda:0" if device_map == "auto" else device_map, trust_remote_code=True)
+        except TypeError:
+            model = GPTQModel.load(model_path, device_map=device_map, trust_remote_code=True)
+        if is_pre_ampere:
+            for mod in (model, getattr(model, "model", None)):
+                if mod is not None and hasattr(mod, "to"):
+                    try:
+                        mod.to(torch.float16)
+                    except Exception:
+                        pass
     except Exception:
-        import torch
         from transformers import AutoModelForCausalLM
 
         model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            torch_dtype=torch.float16,
+            dtype=torch.float16,
             device_map=device_map,
             trust_remote_code=True,
         )
