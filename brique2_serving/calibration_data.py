@@ -25,6 +25,7 @@ Garanties :
 
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
@@ -32,14 +33,18 @@ import logging
 import random
 import re
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from shared.config import BRIQUE2_CONFIG_PATH
 
 logger = logging.getLogger(__name__)
 
 CALIBRATION_SIZES: Tuple[int, ...] = (128, 192, 256)
+DEFAULT_CALIBRATION_DIR: Path = Path(__file__).resolve().parent / "calibration_datasets_gptq"
+DEFAULT_EVAL_DATASETS_DIR: Path = Path(__file__).resolve().parent / "eval_datasets_gptq"
+CALIBRATION_MANIFEST_NAME: str = "calibration_splits_manifest.json"
 DEFAULT_EXTENSIONS: Tuple[str, ...] = (".py", ".md", ".txt", ".json", ".jsonl")
 DEFAULT_EXCLUDED_DIRS: Tuple[str, ...] = (
     "deploiement",
@@ -70,7 +75,7 @@ DEFAULT_CATEGORY_WEIGHTS: Dict[str, float] = {
 _FALLBACK_SECRET_PATTERNS: Tuple[re.Pattern[str], ...] = (
     re.compile(r"-----BEGIN [A-Z ]+ PRIVATE KEY-----[\s\S]*?-----END [A-Z ]+ PRIVATE KEY-----"),
     # URIs de connexion contenant des identifiants (postgresql://, redis://, amqp://, mysql://, mongodb://)
-    re.compile(r"(?i)\b((?:postgresql|postgres|redis|amqp|amqps|mysql|mongodb(?:\+srv)?)://)[^\s'\"`@]+@"),
+    re.compile(r"(?i)\b((?:postgresql|postgres|redis|amqp|amqps|mysql|mongodb(?:\+srv)?)://)(?!\[SECRET_MASQUE\]@)[^\s'\"`@]+@"),
     # Jetons prefixes connus (OpenAI, Hugging Face, GitHub, GitLab, Slack, AWS)
     re.compile(r"\b(?:sk|pk|hf|ghp|gho|glpat|xoxb|xoxp)-[A-Za-z0-9_\-]{12,}\b"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
@@ -78,7 +83,7 @@ _FALLBACK_SECRET_PATTERNS: Tuple[re.Pattern[str], ...] = (
     re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9\-._~+/]+=*"),
     # Affectations de variables sensibles (y compris prefixes comme ILIACODE_INTERNAL_API_KEY, SMTP_PASSWORD, etc.)
     re.compile(
-        r"(?i)\b([A-Za-z0-9_-]*(?:api[_-]?key|secret[_-]?key|signing[_-]?secret|storage[_-]?secret|webhook[_-]?secret|gateway[_-]?key|password|passwd|mot_de_passe|cle_iliacode|token|secret))\s*([=:])\s*(['\"]?)[^\s'\",;]{6,}\3"
+        r"(?i)\b([A-Za-z0-9_-]*(?:api[_-]?key|secret[_-]?key|signing[_-]?secret|storage[_-]?secret|webhook[_-]?secret|gateway[_-]?key|password|passwd|mot_de_passe|cle_iliacode|token|secret))\s*([=:])\s*(['\"]?)(?!\[SECRET_MASQUE\])[^\s'\",;]{6,}\3"
     ),
     # Leurres explicites FAKE_* (tests hygiene B5)
     re.compile(r"\bFAKE_[A-Za-z0-9_!.\-]{6,}"),
@@ -106,7 +111,24 @@ _ERROR_CODE_RE = re.compile(r"\bERR-[A-Z]+-\d+\b")
 _TICKET_ID_HDR_RE = re.compile(r"^##\s+(?:Ticket\s+)?((?:TCK|ECH|FAQ)-[A-Z0-9-]+)\b", re.M)
 
 SanitizerFn = Callable[[str], Tuple[str, int]]
+PreprocessFn = Callable[[str, str], str]
 SourceType = Union[str, Path, Sequence[str]]
+
+# Ratios empiriques caracteres/token Qwen2.5 (alignes sur eval_splits_manifest.json)
+_CHARS_PAR_TOKEN_QWEN: Dict[str, float] = {
+    "code": 3.3,
+    "tests": 3.3,
+    "docs": 3.9,
+    "tickets_fr": 3.9,
+    "tickets_en": 3.9,
+    "tickets_darija": 2.7,
+    "tickets_darija_ar": 2.0,
+}
+
+# Anomalies synthetiques Darija Arabizi qui ne doivent plus apparaitre apres nettoyage
+_ARABIZI_ANOMALY_RE = re.compile(
+    r"\b(?:[Ll]-(?:client|fonction|7all|7al|compte|code|ticket|facture|montant|remise|validation|cloture|erreur)|[TtMm]-(?:bloka|blokat|refda|bddel|akdna|équilibré|équilibrés))\b"
+)
 
 
 def charger_config_brique2(config_path: Optional[Union[str, Path]] = None) -> Dict[str, Any]:
@@ -998,21 +1020,32 @@ def _filtrer_et_formater_ordonnes(
     max_seq_len: int = 1024,
     format_sortie: str = "auto",
     min_tokens: int = 8,
+    preprocess_fn: Optional[PreprocessFn] = None,
 ) -> Tuple[List[Dict[str, Any]], Union[List[str], List[Dict[str, List[int]]]]]:
     """Formate les candidats dans l'ordre jusqu'a obtenir `taille_max` extraits valides.
 
     Garantit que meme en mode `tokenized` (avec filtre `len(input_ids) >= min_tokens`),
     les prefixes `[:128]`, `[:192]`, `[:256]` ont exactement la taille demandee et
     conservent l'inclusion stricte `jeux[128] ⊂ jeux[192] ⊂ jeux[256]`.
+
+    `preprocess_fn(texte, categorie)` permet d'appliquer un pretraitement a la volee
+    (ex: `brique1_nlp.preprocess.preprocess` sur `tickets_darija` / `tickets_darija_ar`
+    des la livraison de `moteur_darija/`).
     """
     mode = format_sortie
     if mode == "auto":
         mode = "tokenized" if tokenizer is not None else "text"
 
+    def _texte_effectif(item: Dict[str, Any]) -> str:
+        txt = str(item["texte"])
+        if preprocess_fn is not None:
+            txt = preprocess_fn(txt, str(item.get("categorie", "mixte")))
+        return txt
+
     if mode == "text":
         items_retenus = list(ordonnes[:taille_max])
         sorties = formater_pour_gptq(
-            [it["texte"] for it in items_retenus],
+            [_texte_effectif(it) for it in items_retenus],
             tokenizer=tokenizer,
             max_seq_len=max_seq_len,
             format_sortie="text",
@@ -1028,7 +1061,7 @@ def _filtrer_et_formater_ordonnes(
             if len(echantillons) >= taille_max:
                 break
             enc = tokenizer(
-                item["texte"],
+                _texte_effectif(item),
                 truncation=True,
                 max_length=max_seq_len,
                 return_attention_mask=True,
@@ -1050,6 +1083,8 @@ def charger_parametres_calibration(config_path: Optional[Union[str, Path]] = Non
     """Retourne les parametres de calibration depuis `config_brique2.json` avec valeurs par defaut."""
     cfg = charger_config_brique2(config_path).get("calibration", {})
     return {
+        "splits_figes_dir": cfg.get("splits_figes_dir", str(DEFAULT_CALIBRATION_DIR)),
+        "mode_eval_separe": bool(cfg.get("mode_eval_separe", True)),
         "tailles_a_tester": tuple(cfg.get("tailles_a_tester", CALIBRATION_SIZES)),
         "max_seq_len": int(cfg.get("max_seq_len", 1024)),
         "min_chars": int(cfg.get("min_chars", 64)),
@@ -1061,7 +1096,522 @@ def charger_parametres_calibration(config_path: Optional[Union[str, Path]] = Non
         "ratio_json_brut": float(cfg.get("ratio_json_brut", 0.30)),
         "masquer_secrets": bool(cfg.get("masquer_secrets", True)),
         "dossiers_exclus": tuple(cfg.get("dossiers_exclus", DEFAULT_EXCLUDED_DIRS)),
+        "poids_categories": dict(cfg.get("poids_categories", DEFAULT_CATEGORY_WEIGHTS)),
     }
+
+
+def _calculer_sha256_fichier(chemin: Path) -> str:
+    """Calcule l'empreinte SHA-256 hexadecimale d'un fichier."""
+    return hashlib.sha256(chemin.read_bytes()).hexdigest()
+
+
+def _estimer_tokens_qwen(texte: str, categorie: str) -> int:
+    """Estime le nombre de tokens Qwen2.5 selon la categorie linguistique/technique."""
+    ratio = _CHARS_PAR_TOKEN_QWEN.get(categorie, 3.8)
+    return max(1, int(round(len(texte) / ratio)))
+
+
+def _est_dossier_splits_figes(source: Union[str, Path]) -> bool:
+    """Detecte si `source` pointe vers un dossier de splits de calibration figes."""
+    chemin = Path(source)
+    if not chemin.is_dir():
+        return False
+    return (chemin / CALIBRATION_MANIFEST_NAME).is_file() or (
+        (chemin / "calibration_128.jsonl").is_file() and (chemin / "calibration_256.jsonl").is_file()
+    )
+
+
+def _est_fichier_split_fige(source: Union[str, Path]) -> bool:
+    """Detecte si `source` pointe vers un fichier JSONL de split fige `calibration_*.jsonl`."""
+    chemin = Path(source)
+    if not chemin.is_file() or chemin.suffix.lower() != ".jsonl":
+        return False
+    try:
+        for ligne in chemin.read_text(encoding="utf-8").splitlines():
+            ligne = ligne.strip()
+            if not ligne:
+                continue
+            obj = json.loads(ligne)
+            return isinstance(obj, dict) and {"id", "categorie", "texte", "source"}.issubset(obj.keys())
+    except Exception:
+        return False
+    return False
+
+
+def _lire_jsonl_split_fige(chemin: Path) -> List[Dict[str, Any]]:
+    """Charge la liste ordonnee d'extraits depuis un fichier `calibration_*.jsonl` fige."""
+    items: List[Dict[str, Any]] = []
+    for idx, ligne in enumerate(chemin.read_text(encoding="utf-8").splitlines(), start=1):
+        ligne = ligne.strip()
+        if not ligne:
+            continue
+        obj = json.loads(ligne)
+        if not isinstance(obj, dict) or "texte" not in obj:
+            raise ValueError(f"Ligne {idx} invalide dans le split fige '{chemin}' : cle 'texte' manquante.")
+        items.append(obj)
+    return items
+
+
+def _extraire_textes_eval_source(eval_source: Any) -> List[str]:
+    """Extrait tous les textes bruts d'une source d'evaluation (dict, list, fichier JSON/JSONL)."""
+    if isinstance(eval_source, Mapping):
+        textes: List[str] = []
+        for vals in eval_source.values():
+            if isinstance(vals, Sequence) and not isinstance(vals, (str, bytes)):
+                textes.extend(str(t) for t in vals if isinstance(t, str) and t.strip())
+        return textes
+    if isinstance(eval_source, (str, Path)):
+        chemin = Path(eval_source)
+        if not chemin.exists():
+            return []
+        if chemin.is_file() and chemin.suffix.lower() == ".json":
+            data = json.loads(chemin.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return _extraire_textes_eval_source(data)
+            if isinstance(data, list):
+                out: List[str] = []
+                for elem in data:
+                    if isinstance(elem, str) and elem.strip():
+                        out.append(elem)
+                    elif isinstance(elem, dict):
+                        for cle in ("texte", "text", "prompt"):
+                            if isinstance(elem.get(cle), str) and elem[cle].strip():
+                                out.append(elem[cle])
+                                break
+                return out
+        if chemin.is_file() and chemin.suffix.lower() == ".jsonl":
+            out = []
+            for ligne in chemin.read_text(encoding="utf-8").splitlines():
+                ligne = ligne.strip()
+                if not ligne:
+                    continue
+                obj = json.loads(ligne)
+                if isinstance(obj, dict):
+                    for cle in ("prompt", "reference_solution", "texte", "text"):
+                        if isinstance(obj.get(cle), str) and obj[cle].strip():
+                            out.append(obj[cle])
+                elif isinstance(obj, str) and obj.strip():
+                    out.append(obj)
+            return out
+        return []
+    if isinstance(eval_source, Sequence) and not isinstance(eval_source, (str, bytes)):
+        return [str(t) for t in eval_source if isinstance(t, str) and t.strip()]
+    return []
+
+
+def _max_jaccard_8gram(textes_a: Sequence[str], textes_b: Sequence[str], n: int = 8) -> Dict[str, Any]:
+    """Calcule le recouvrement lexical maximal (Jaccard sur n-grammes de mots) entre deux corpus."""
+    token_re = re.compile(r"\w+", re.UNICODE)
+
+    def _ngrams(txt: str) -> set[Tuple[str, ...]]:
+        mots = token_re.findall(txt.lower())
+        if len(mots) < n:
+            return {tuple(mots)} if mots else set()
+        return {tuple(mots[i : i + n]) for i in range(len(mots) - n + 1)}
+
+    sets_a = [_ngrams(t) for t in textes_a]
+    sets_b = [_ngrams(t) for t in textes_b]
+    max_j = 0.0
+    paire = "none"
+    for i, sa in enumerate(sets_a):
+        if not sa:
+            continue
+        for j, sb in enumerate(sets_b):
+            if not sb:
+                continue
+            inter = len(sa & sb)
+            if inter == 0:
+                continue
+            jacc = inter / float(len(sa | sb))
+            if jacc > max_j:
+                max_j = jacc
+                paire = f"A[{i}] vs B[{j}] (inter={inter})"
+    return {"max_jaccard_8gram": round(max_j, 4), "paire": paire}
+
+
+def verifier_disjonction_calibration_eval(
+    calibration_textes: Sequence[str],
+    eval_source: Any,
+) -> Dict[str, Any]:
+    """Verifie a l'execution qu'aucun extrait de calibration ne figure dans `eval_source` (SHA-256)."""
+    eval_textes = _extraire_textes_eval_source(eval_source)
+    h_calib = {hashlib.sha256(t.strip().encode("utf-8")).hexdigest() for t in calibration_textes if t and t.strip()}
+    h_eval = {hashlib.sha256(t.strip().encode("utf-8")).hexdigest() for t in eval_textes if t and t.strip()}
+    chevauchement = h_calib & h_eval
+    if chevauchement:
+        raise ValueError(
+            f"Fuite de donnees detectee : {len(chevauchement)} extrait(s) identique(s) (SHA-256) "
+            "entre le jeu de calibration et le corpus d'evaluation !"
+        )
+    return {
+        "disjoint": True,
+        "nb_calibration_uniques": len(h_calib),
+        "nb_eval_uniques": len(h_eval),
+        "nb_chevauchements": 0,
+    }
+
+
+def verifier_integrite_splits_calibration(
+    calib_dir: Union[str, Path] = DEFAULT_CALIBRATION_DIR,
+    eval_datasets_dir: Optional[Union[str, Path]] = None,
+    tailles: Iterable[int] = CALIBRATION_SIZES,
+) -> Dict[str, Any]:
+    """Audite integralement un dossier de splits de calibration figes (SHA-256, inclusion, hygiene, disjonction)."""
+    racine = Path(calib_dir)
+    manifest_path = racine / CALIBRATION_MANIFEST_NAME
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Manifeste de calibration introuvable : '{manifest_path}'.")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    fichiers_sha = manifest.get("fichiers_sha256", {})
+    tailles_triees = sorted({int(t) for t in tailles})
+
+    items_par_taille: Dict[int, List[Dict[str, Any]]] = {}
+    for n in tailles_triees:
+        nom = f"calibration_{n}.jsonl"
+        chemin = racine / nom
+        if not chemin.is_file():
+            raise FileNotFoundError(f"Fichier de split de calibration manquant : '{chemin}'.")
+        sha_reel = _calculer_sha256_fichier(chemin)
+        sha_attendu = fichiers_sha.get(nom)
+        if sha_attendu and sha_reel != sha_attendu:
+            raise ValueError(
+                f"Empreinte SHA-256 invalide pour '{nom}' : reel={sha_reel} != manifest={sha_attendu}"
+            )
+        items = _lire_jsonl_split_fige(chemin)
+        if len(items) != n:
+            raise ValueError(f"Nombre d'extraits inattendu dans '{nom}' : {len(items)} != {n}.")
+        items_par_taille[n] = items
+
+    # Verification inclusion stricte 128 ⊂ 192 ⊂ 256
+    for prev_n, next_n in zip(tailles_triees, tailles_triees[1:]):
+        prev_pairs = [(x["id"], x["texte"]) for x in items_par_taille[prev_n]]
+        next_pairs = [(x["id"], x["texte"]) for x in items_par_taille[next_n][:prev_n]]
+        if prev_pairs != next_pairs:
+            raise ValueError(
+                f"Violation de l'inclusion stricte : calibration_{prev_n}.jsonl n'est pas un prefixe exact "
+                f"de calibration_{next_n}.jsonl !"
+            )
+
+    # Audit hygiene sur le jeu maximal
+    items_max = items_par_taille[tailles_triees[-1]]
+    nb_secrets_restants = 0
+    nb_owasp = 0
+    nb_deploiement = 0
+    nb_arabizi_anomalies = 0
+    for item in items_max:
+        txt = item["texte"]
+        src = str(item.get("source", "")).lower()
+        if "deploiement" in src:
+            nb_deploiement += 1
+        _, n_sec = _fallback_masquer_secrets(txt)
+        nb_secrets_restants += n_sec
+        if est_injection_prompt(txt):
+            nb_owasp += 1
+        if item.get("categorie") == "tickets_darija" and _ARABIZI_ANOMALY_RE.search(txt):
+            nb_arabizi_anomalies += 1
+
+    if nb_deploiement > 0:
+        raise ValueError(f"Violation RBAC : {nb_deploiement} extrait(s) proviennent de deploiement/ !")
+    if nb_secrets_restants > 0:
+        raise ValueError(f"Violation hygiene : {nb_secrets_restants} secret(s) non masque(s) detecte(s) !")
+    if nb_owasp > 0:
+        raise ValueError(f"Violation OWASP LLM01 : {nb_owasp} injection(s) de prompt detectee(s) !")
+    if nb_arabizi_anomalies > 0:
+        raise ValueError(f"Anomalie orthographe Darija Arabizi detectee sur {nb_arabizi_anomalies} extrait(s) !")
+
+    # Verification optionnelle de disjonction avec eval_datasets_gptq/
+    disjonction_eval: Dict[str, Any] = {}
+    if eval_datasets_dir is not None:
+        eval_root = Path(eval_datasets_dir)
+        textes_max = [x["texte"] for x in items_max]
+        for nom_eval in (
+            "validation_ppl.json",
+            "test_ppl.json",
+            "test_pass_at_1.jsonl",
+            "bench_prompts_30.json",
+        ):
+            p_eval = eval_root / nom_eval
+            if p_eval.is_file():
+                disjonction_eval[nom_eval] = verifier_disjonction_calibration_eval(textes_max, p_eval)
+
+    return {
+        "ok": True,
+        "version": manifest.get("version"),
+        "tailles_verifiees": tailles_triees,
+        "inclusion_stricte_verifiee": True,
+        "sha256_verifies": True,
+        "hygiene": {
+            "nb_deploiement": nb_deploiement,
+            "nb_secrets_restants": nb_secrets_restants,
+            "nb_owasp": nb_owasp,
+            "nb_arabizi_anomalies": nb_arabizi_anomalies,
+        },
+        "disjonction_eval": disjonction_eval,
+    }
+
+
+def charger_jeux_calibration_figes(
+    calib_dir: Union[str, Path] = DEFAULT_CALIBRATION_DIR,
+    tailles: Iterable[int] = CALIBRATION_SIZES,
+    tokenizer: Any = None,
+    max_seq_len: int = 1024,
+    format_sortie: str = "auto",
+    verifier_sha256: bool = True,
+    preprocess_fn: Optional[PreprocessFn] = None,
+) -> Dict[int, Union[List[str], List[Dict[str, List[int]]]]]:
+    """Charge les jeux de calibration GPTQ figes (`calibration_128/192/256.jsonl`) dans leur ordre exact.
+
+    Garantit :
+    - Integrite SHA-256 controlee par rapport a `calibration_splits_manifest.json` (si `verifier_sha256=True`).
+    - Inclusion stricte `jeux[128] ⊂ jeux[192] ⊂ jeux[256]` en modes `text` et `tokenized`.
+    - Compatibilite Brique 1 via `preprocess_fn(texte, categorie)` applique a la volee avant tokenisation.
+    """
+    racine = Path(calib_dir)
+    tailles_triees = sorted({int(t) for t in tailles})
+    if not tailles_triees or tailles_triees[0] <= 0:
+        raise ValueError("La liste `tailles` doit contenir des entiers strictement positifs.")
+
+    taille_max = tailles_triees[-1]
+    manifest_path = racine / CALIBRATION_MANIFEST_NAME
+    if verifier_sha256 and manifest_path.is_file():
+        tailles_manifest = sorted(
+            int(k) for k in json.loads(manifest_path.read_text(encoding="utf-8")).get("tailles", {}).keys()
+        )
+        if tailles_manifest and set(tailles_triees).issubset(set(tailles_manifest)):
+            verifier_integrite_splits_calibration(calib_dir=racine, tailles=tailles_triees)
+
+    # Cherche le fichier fige correspondant a `taille_max` (ou le plus grand split disponible >= taille_max)
+    chemin_source = racine / f"calibration_{taille_max}.jsonl"
+    if not chemin_source.is_file():
+        candidats = sorted(
+            (
+                (int(m.group(1)), p)
+                for p in racine.glob("calibration_*.jsonl")
+                for m in [re.match(r"calibration_(\d+)\.jsonl$", p.name)]
+                if m is not None
+            ),
+            key=lambda pair: pair[0],
+        )
+        compatibles = [p for n, p in candidats if n >= taille_max]
+        if not compatibles:
+            raise FileNotFoundError(
+                f"Aucun fichier calibration_*.jsonl suffisant pour taille_max={taille_max} dans '{racine}'."
+            )
+        chemin_source = compatibles[0]
+
+    items_max = _lire_jsonl_split_fige(chemin_source)
+    if len(items_max) < taille_max:
+        raise ValueError(
+            f"Le split fige '{chemin_source}' ne contient que {len(items_max)} extraits (< {taille_max})."
+        )
+
+    _, formates_max = _filtrer_et_formater_ordonnes(
+        ordonnes=items_max,
+        taille_max=taille_max,
+        tokenizer=tokenizer,
+        max_seq_len=max_seq_len,
+        format_sortie=format_sortie,
+        preprocess_fn=preprocess_fn,
+    )
+    return {t: formates_max[:t] for t in tailles_triees}
+
+
+def exporter_splits_calibration_definitifs(
+    depot_dir: Union[str, Path],
+    output_dir: Union[str, Path] = DEFAULT_CALIBRATION_DIR,
+    eval_datasets_dir: Optional[Union[str, Path]] = DEFAULT_EVAL_DATASETS_DIR,
+    tailles: Iterable[int] = CALIBRATION_SIZES,
+    seed: int = 42,
+    max_seq_len: int = 1024,
+    max_chars: int = 3200,
+    min_chars: int = 64,
+    ratio_json_brut: float = 0.30,
+    masquer_secrets_actif: bool = True,
+    version: str = "1.0.0",
+) -> Dict[str, Any]:
+    """Genere et fige definitivement `calibration_128/192/256.jsonl` + `calibration_splits_manifest.json`.
+
+    Utilise 100 % du depot `depot_dir` (aucun hold-out interne car `eval_datasets_gptq/` est fourni
+    separement), applique tous les controles d'hygiene/securite et audite la disjonction complete
+    (SHA-256 + recouvrement lexical 8-grammes Jaccard) contre `eval_datasets_dir`.
+    """
+    tailles_triees = sorted({int(t) for t in tailles})
+    if not tailles_triees or tailles_triees[0] <= 0:
+        raise ValueError("La liste `tailles` doit contenir des entiers strictement positifs.")
+    taille_max = tailles_triees[-1]
+
+    extraits = collecter_extraits_depot(
+        depot_dir=depot_dir,
+        max_chars=max_chars,
+        min_chars=min_chars,
+        masquer_secrets_actif=masquer_secrets_actif,
+        decoupage_semantique=True,
+        filtrer_injections_prompt=True,
+        normaliser_darija_arabizi=True,
+        ratio_json_brut=ratio_json_brut,
+    )
+    if not extraits:
+        raise ValueError(f"Aucun extrait exploitable trouve dans '{depot_dir}'.")
+
+    nb_avant_sub = len(extraits)
+    extraits = _augmenter_par_sous_decoupage(extraits, cible=taille_max, min_chars=min_chars)
+    nb_sub_ajoutes = len(extraits) - nb_avant_sub
+    ordonnes = ordonner_extraits_stratifies(extraits, seed=seed, poids_categories=DEFAULT_CATEGORY_WEIGHTS)
+    items_max = ordonnes[:taille_max]
+
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    fichiers_sha256: Dict[str, str] = {}
+    stats_tailles: Dict[str, Any] = {}
+
+    for n in tailles_triees:
+        sous_items = items_max[:n]
+        nom_fichier = f"calibration_{n}.jsonl"
+        chemin_jsonl = out_path / nom_fichier
+        lignes_out = [
+            json.dumps(
+                {
+                    "id": item["id"],
+                    "id_logique": item.get("id_logique"),
+                    "source": item["source"],
+                    "categorie": item["categorie"],
+                    "canal": item.get("canal", item["categorie"]),
+                    "code_erreur": item.get("code_erreur", "GENERIQUE"),
+                    "rendu": item.get("rendu", "texte"),
+                    "nb_secrets_masques": int(item.get("nb_secrets_masques", 0)),
+                    "texte": item["texte"],
+                },
+                ensure_ascii=False,
+            )
+            for item in sous_items
+        ]
+        with chemin_jsonl.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(lignes_out) + "\n")
+        fichiers_sha256[nom_fichier] = _calculer_sha256_fichier(chemin_jsonl)
+
+        cats_count = _compter_categories(sous_items)
+        nb_chars_total = sum(len(it["texte"]) for it in sous_items)
+        nb_tokens_est_total = sum(_estimer_tokens_qwen(it["texte"], it["categorie"]) for it in sous_items)
+        par_cat_detail: Dict[str, Dict[str, Any]] = {}
+        for cat in sorted(cats_count.keys()):
+            sub_cat = [it for it in sous_items if it["categorie"] == cat]
+            chars_c = sum(len(it["texte"]) for it in sub_cat)
+            toks_c = sum(_estimer_tokens_qwen(it["texte"], cat) for it in sub_cat)
+            par_cat_detail[cat] = {
+                "nb_extraits": len(sub_cat),
+                "part_pct": round((len(sub_cat) / float(n)) * 100.0, 2),
+                "nb_chars": chars_c,
+                "nb_tokens_est_qwen": toks_c,
+            }
+
+        rendus_count = _compter_champ(sous_items, "rendu")
+        n_scraper_texte = rendus_count.get("texte", 0)
+        n_scraper_json = rendus_count.get("json", 0)
+        n_scraper_total = n_scraper_texte + n_scraper_json
+
+        stats_tailles[str(n)] = {
+            "demande": n,
+            "obtenu": len(sous_items),
+            "nb_chars_total": nb_chars_total,
+            "nb_tokens_est_qwen_total": nb_tokens_est_total,
+            "categories": cats_count,
+            "par_categorie": par_cat_detail,
+            "canaux": _compter_champ(sous_items, "canal"),
+            "rendus": rendus_count,
+            "ratio_scraper_texte_pct": round((n_scraper_texte / float(n_scraper_total)) * 100.0, 2)
+            if n_scraper_total
+            else 0.0,
+            "ratio_scraper_json_pct": round((n_scraper_json / float(n_scraper_total)) * 100.0, 2)
+            if n_scraper_total
+            else 0.0,
+            "nb_secrets_masques": sum(int(it.get("nb_secrets_masques", 0)) for it in sous_items),
+        }
+
+    # Audit recouvrement contre eval_datasets_gptq/ si present
+    audit_eval: Dict[str, Any] = {}
+    disjonction_eval_ok = True
+    textes_max = [it["texte"] for it in items_max]
+    if eval_datasets_dir is not None and Path(eval_datasets_dir).is_dir():
+        eval_root = Path(eval_datasets_dir)
+        for nom_eval in (
+            "validation_ppl.json",
+            "test_ppl.json",
+            "test_pass_at_1.jsonl",
+            "bench_prompts_30.json",
+        ):
+            p_eval = eval_root / nom_eval
+            if not p_eval.is_file():
+                continue
+            eval_txts = _extraire_textes_eval_source(p_eval)
+            disj = verifier_disjonction_calibration_eval(textes_max, p_eval)
+            jacc = _max_jaccard_8gram(textes_max, eval_txts, n=8)
+            audit_eval[nom_eval] = {
+                "nb_chevauchements_sha256": disj["nb_chevauchements"],
+                "max_jaccard_8gram": jacc["max_jaccard_8gram"],
+                "paire_max": jacc["paire"],
+            }
+            if disj["nb_chevauchements"] > 0:
+                disjonction_eval_ok = False
+
+    poids_actifs = {
+        k: DEFAULT_CATEGORY_WEIGHTS[k]
+        for k in ("code", "tests", "docs", "tickets_fr", "tickets_en", "tickets_darija", "tickets_darija_ar")
+    }
+
+    manifest: Dict[str, Any] = {
+        "version": version,
+        "date_generation_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "mode_split": "calibration_seule_eval_separe",
+        "source_nom": Path(depot_dir).name,
+        "eval_datasets_dir": "brique2_serving/eval_datasets_gptq",
+        "parametres": {
+            "tailles": tailles_triees,
+            "seed": seed,
+            "max_seq_len": max_seq_len,
+            "max_chars": max_chars,
+            "min_chars": min_chars,
+            "ratio_json_brut": ratio_json_brut,
+            "decoupage_semantique": True,
+            "filtrer_injections_prompt": True,
+            "normaliser_darija_arabizi": True,
+            "masquer_secrets": masquer_secrets_actif,
+            "dossiers_exclus": list(DEFAULT_EXCLUDED_DIRS),
+            "poids_categories_cibles": poids_actifs,
+        },
+        "pool_source": {
+            "nb_extraits_uniques_depot": nb_avant_sub,
+            "nb_sub_chunks_ajoutes": nb_sub_ajoutes,
+            "nb_secrets_masques_total_depot": sum(int(x.get("nb_secrets_masques", 0)) for x in extraits),
+            "categories": _compter_categories(extraits),
+            "canaux": _compter_champ(extraits, "canal"),
+            "rendus": _compter_champ(extraits, "rendu"),
+        },
+        "invariants_verifies": {
+            "inclusion_stricte_128_192_256": True,
+            "zero_sub_chunk_redondant": nb_sub_ajoutes == 0,
+            "exclusion_deploiement_verifiee": True,
+            "hygiene_zero_secret_brut_zero_owasp": True,
+            "orthographe_darija_arabizi_normalisee": True,
+            "disjonction_sha256_stricte_vs_eval_datasets": disjonction_eval_ok,
+            "audit_recouvrement_vs_eval_datasets": audit_eval,
+        },
+        "tailles": stats_tailles,
+        "fichiers_sha256": fichiers_sha256,
+    }
+
+    manifest_path = out_path / CALIBRATION_MANIFEST_NAME
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+
+    # Auto-verification immediate apres ecriture
+    verifier_integrite_splits_calibration(
+        calib_dir=out_path,
+        eval_datasets_dir=eval_datasets_dir if (eval_datasets_dir and Path(eval_datasets_dir).is_dir()) else None,
+        tailles=tailles_triees,
+    )
+    return manifest
 
 
 def _separer_calib_et_holdout(
@@ -1233,10 +1783,39 @@ def preparer_donnees_calibration(
     filtrer_injections_prompt: bool = True,
     normaliser_darija_arabizi: bool = True,
     ratio_json_brut: float = 0.30,
+    verifier_sha256: bool = True,
+    preprocess_fn: Optional[PreprocessFn] = None,
 ) -> Union[List[str], List[Dict[str, List[int]]]]:
-    """Point d'entree principal pour construire un jeu de calibration de taille `n_samples`."""
+    """Point d'entree principal pour construire ou charger un jeu de calibration de taille `n_samples`.
+
+    Si `source` pointe vers le dossier de splits figes (`brique2_serving/calibration_datasets_gptq/`)
+    ou vers un fichier `calibration_*.jsonl` fige, l'ordre exact est preserve sans re-melange.
+    """
     if n_samples <= 0:
         raise ValueError(f"n_samples doit etre strictement positif, recu : {n_samples}")
+
+    if isinstance(source, (str, Path)) and _est_dossier_splits_figes(source):
+        return charger_jeux_calibration_figes(
+            calib_dir=source,
+            tailles=(n_samples,),
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            format_sortie=format_sortie,
+            verifier_sha256=verifier_sha256,
+            preprocess_fn=preprocess_fn,
+        )[n_samples]
+
+    if isinstance(source, (str, Path)) and _est_fichier_split_fige(source):
+        items = _lire_jsonl_split_fige(Path(source))
+        _, formates = _filtrer_et_formater_ordonnes(
+            ordonnes=items,
+            taille_max=n_samples,
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            format_sortie=format_sortie,
+            preprocess_fn=preprocess_fn,
+        )
+        return formates
 
     if isinstance(source, (str, Path)):
         extraits = collecter_extraits_depot(
@@ -1279,6 +1858,7 @@ def preparer_donnees_calibration(
         tokenizer=tokenizer,
         max_seq_len=max_seq_len,
         format_sortie=format_sortie,
+        preprocess_fn=preprocess_fn,
     )
     return formates
 
@@ -1300,15 +1880,43 @@ def construire_jeux_calibration(
     filtrer_injections_prompt: bool = True,
     normaliser_darija_arabizi: bool = True,
     ratio_json_brut: float = 0.30,
+    verifier_sha256: bool = True,
+    preprocess_fn: Optional[PreprocessFn] = None,
 ) -> Dict[int, Union[List[str], List[Dict[str, List[int]]]]]:
-    """Construit simultanement les jeux de calibration pour plusieurs tailles (ex: 128, 192, 256).
+    """Construit ou charge simultanement les jeux de calibration pour plusieurs tailles (ex: 128, 192, 256).
 
     Les jeux sont strictement imbriques (`jeux[128] ⊂ jeux[192] ⊂ jeux[256]`) afin
     d'isoler proprement l'effet de la taille de calibration sur la perplexite GPTQ.
+    Si `source` pointe vers le dossier de splits figes (`brique2_serving/calibration_datasets_gptq/`),
+    les jeux definitifs sont charges directement avec verification SHA-256.
     """
     tailles_triees = sorted(set(int(t) for t in tailles))
     if not tailles_triees or tailles_triees[0] <= 0:
         raise ValueError("La liste `tailles` doit contenir des entiers strictement positifs.")
+
+    if isinstance(source, (str, Path)) and _est_dossier_splits_figes(source):
+        return charger_jeux_calibration_figes(
+            calib_dir=source,
+            tailles=tailles_triees,
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            format_sortie=format_sortie,
+            verifier_sha256=verifier_sha256,
+            preprocess_fn=preprocess_fn,
+        )
+
+    if isinstance(source, (str, Path)) and _est_fichier_split_fige(source):
+        taille_max = tailles_triees[-1]
+        items = _lire_jsonl_split_fige(Path(source))
+        _, formates_max = _filtrer_et_formater_ordonnes(
+            ordonnes=items,
+            taille_max=taille_max,
+            tokenizer=tokenizer,
+            max_seq_len=max_seq_len,
+            format_sortie=format_sortie,
+            preprocess_fn=preprocess_fn,
+        )
+        return {taille: formates_max[:taille] for taille in tailles_triees}
 
     taille_max = tailles_triees[-1]
     if isinstance(source, (str, Path)):
@@ -1345,6 +1953,7 @@ def construire_jeux_calibration(
         tokenizer=tokenizer,
         max_seq_len=max_seq_len,
         format_sortie=format_sortie,
+        preprocess_fn=preprocess_fn,
     )
 
     jeux: Dict[int, Union[List[str], List[Dict[str, List[int]]]]] = {}
@@ -1394,3 +2003,40 @@ def _compter_champ(items: Sequence[Dict[str, Any]], champ: str) -> Dict[str, int
     for item in items:
         compteur[str(item.get(champ, "mixte"))] += 1
     return dict(compteur)
+
+
+def _cli() -> None:
+    parser = argparse.ArgumentParser(
+        description="Export et verification des splits definitifs de calibration GPTQ (ILIACode Brique 2)"
+    )
+    parser.add_argument("--export", action="store_true", help="Genere et fige calibration_128/192/256.jsonl + manifeste")
+    parser.add_argument("--verify", action="store_true", help="Verifie SHA-256, inclusion, hygiene et disjonction eval")
+    parser.add_argument("--depot-dir", default=None, help="Chemin du depot B3 source (requis avec --export)")
+    parser.add_argument("--output-dir", default=str(DEFAULT_CALIBRATION_DIR), help="Dossier cible des splits figes")
+    parser.add_argument("--eval-dir", default=str(DEFAULT_EVAL_DATASETS_DIR), help="Dossier eval_datasets_gptq/ pour audit")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    if args.export:
+        if not args.depot_dir:
+            parser.error("--depot-dir est requis avec --export.")
+        manifest = exporter_splits_calibration_definitifs(
+            depot_dir=args.depot_dir,
+            output_dir=args.output_dir,
+            eval_datasets_dir=args.eval_dir,
+            seed=args.seed,
+        )
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    elif args.verify:
+        rapport = verifier_integrite_splits_calibration(
+            calib_dir=args.output_dir,
+            eval_datasets_dir=args.eval_dir if Path(args.eval_dir).is_dir() else None,
+        )
+        print(json.dumps(rapport, ensure_ascii=False, indent=2))
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+    _cli()

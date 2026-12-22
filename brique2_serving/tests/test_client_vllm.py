@@ -13,6 +13,7 @@ Couvre :
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 from typing import Any, Dict
@@ -22,12 +23,18 @@ import pytest
 
 from brique2_serving.calibration_data import (
     CALIBRATION_SIZES,
+    DEFAULT_CALIBRATION_DIR,
+    DEFAULT_EVAL_DATASETS_DIR,
+    charger_jeux_calibration_figes,
     collecter_extraits_depot,
     construire_jeux_calibration,
     est_injection_prompt,
     nettoyer_secrets,
     normaliser_orthographe_darija,
+    preparer_donnees_calibration,
     preparer_splits_calibration_et_eval,
+    verifier_disjonction_calibration_eval,
+    verifier_integrite_splits_calibration,
 )
 from brique2_serving.client_vllm import (
     VLLMAuthError,
@@ -489,3 +496,146 @@ def test_inclusion_stricte_en_mode_tokenized_avec_filtrage_court(tmp_path: Path)
     assert len(jeux[32]) == 32
     assert jeux[24][:16] == jeux[16]
     assert jeux[32][:24] == jeux[24]
+
+
+# ---------------------------------------------------------------------------
+# 6. Tests des splits definitifs figes (calibration_datasets_gptq/) & anti-fuite
+# ---------------------------------------------------------------------------
+
+
+def test_integrite_splits_calibration_definitifs_sha256_et_disjonction_eval() -> None:
+    """Verifie les 3 fichiers figes 128/192/256, leurs SHA-256, leurs proportions et 0 fuite vs eval_datasets_gptq/."""
+    assert DEFAULT_CALIBRATION_DIR.is_dir()
+    assert DEFAULT_EVAL_DATASETS_DIR.is_dir()
+
+    rapport = verifier_integrite_splits_calibration(
+        calib_dir=DEFAULT_CALIBRATION_DIR,
+        eval_datasets_dir=DEFAULT_EVAL_DATASETS_DIR,
+        tailles=CALIBRATION_SIZES,
+    )
+    assert rapport["ok"] is True
+    assert rapport["inclusion_stricte_verifiee"] is True
+    assert rapport["sha256_verifies"] is True
+    assert rapport["hygiene"] == {
+        "nb_deploiement": 0,
+        "nb_secrets_restants": 0,
+        "nb_owasp": 0,
+        "nb_arabizi_anomalies": 0,
+    }
+    for nom_eval in ("validation_ppl.json", "test_ppl.json", "test_pass_at_1.jsonl", "bench_prompts_30.json"):
+        assert rapport["disjonction_eval"][nom_eval]["disjoint"] is True
+        assert rapport["disjonction_eval"][nom_eval]["nb_chevauchements"] == 0
+
+    manifest = json.loads((DEFAULT_CALIBRATION_DIR / "calibration_splits_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["mode_split"] == "calibration_seule_eval_separe"
+    assert manifest["tailles"]["128"]["categories"] == {
+        "code": 24,
+        "tests": 8,
+        "docs": 15,
+        "tickets_fr": 22,
+        "tickets_en": 21,
+        "tickets_darija": 21,
+        "tickets_darija_ar": 17,
+    }
+    assert manifest["tailles"]["192"]["categories"] == {
+        "code": 36,
+        "tests": 12,
+        "docs": 23,
+        "tickets_fr": 32,
+        "tickets_en": 32,
+        "tickets_darija": 32,
+        "tickets_darija_ar": 25,
+    }
+    assert manifest["tailles"]["256"]["categories"] == {
+        "code": 49,
+        "tests": 15,
+        "docs": 30,
+        "tickets_fr": 44,
+        "tickets_en": 43,
+        "tickets_darija": 42,
+        "tickets_darija_ar": 33,
+    }
+
+
+def test_charger_jeux_calibration_figes_auto_detection_et_preprocess_b1() -> None:
+    """Verifie le chargement deterministe, l'auto-detection dans construire_jeux_calibration et le hook B1."""
+    jeux_direct = charger_jeux_calibration_figes(
+        calib_dir=DEFAULT_CALIBRATION_DIR,
+        tailles=CALIBRATION_SIZES,
+        format_sortie="text",
+        verifier_sha256=True,
+    )
+    jeux_auto = construire_jeux_calibration(
+        source=DEFAULT_CALIBRATION_DIR,
+        tailles=CALIBRATION_SIZES,
+        format_sortie="text",
+    )
+    jeu_128_single = preparer_donnees_calibration(
+        source=DEFAULT_CALIBRATION_DIR,
+        n_samples=128,
+        format_sortie="text",
+    )
+
+    assert jeux_direct == jeux_auto
+    assert jeu_128_single == jeux_direct[128]
+    assert jeux_direct[192][:128] == jeux_direct[128]
+    assert jeux_direct[256][:192] == jeux_direct[192]
+
+    # Verification du hook preprocess_fn (ex: future integration brique1_nlp.preprocess sur Darija)
+    cats_vues = []
+
+    def _fake_b1_preprocess(texte: str, categorie: str) -> str:
+        cats_vues.append(categorie)
+        if categorie in ("tickets_darija", "tickets_darija_ar"):
+            return "[B1_NORM] " + texte
+        return texte
+
+    jeux_b1 = charger_jeux_calibration_figes(
+        calib_dir=DEFAULT_CALIBRATION_DIR,
+        tailles=(128,),
+        format_sortie="text",
+        preprocess_fn=_fake_b1_preprocess,
+    )
+    nb_marques = sum(1 for t in jeux_b1[128] if t.startswith("[B1_NORM] "))
+    assert nb_marques == 21 + 17  # tickets_darija (21) + tickets_darija_ar (17)
+    assert "code" in cats_vues and "tickets_darija_ar" in cats_vues
+
+
+def test_masquage_secrets_idempotent_et_garde_fou_disjonction() -> None:
+    """Verifie que masquer_secrets est idempotent et que le garde-fou anti-fuite bloque tout chevauchement."""
+    ligne = 'DATABASE_REPLICA_PASSWORD="FAKE_ReplicaPass_2026_Demo!"'
+    passe1, nb1 = nettoyer_secrets(ligne)
+    passe2, nb2 = nettoyer_secrets(passe1)
+    assert nb1 >= 1
+    assert passe1 == passe2
+    assert nb2 == 0
+
+    uri = 'DATABASE_URL="postgresql://iliacode_app:FAKE_DbPass_2026!@10.42.0.15:5432/erp"'
+    u1, un1 = nettoyer_secrets(uri)
+    u2, un2 = nettoyer_secrets(u1)
+    assert un1 >= 1 and u1 == u2 and un2 == 0
+
+    ok = verifier_disjonction_calibration_eval(["extrait A", "extrait B"], {"code": ["extrait C"]})
+    assert ok["disjoint"] is True and ok["nb_chevauchements"] == 0
+
+    with pytest.raises(ValueError, match="Fuite de donnees"):
+        verifier_disjonction_calibration_eval(["extrait A", "extrait B"], {"code": ["extrait B"]})
+
+
+def test_config_brique2_et_syntaxe_notebook_experiments() -> None:
+    """Verifie que config_brique2.json et kaggle_gptq_experiments.ipynb pointent sur les splits definitifs."""
+    cfg = json.loads((ROOT_DIR / "brique2_serving" / "config_brique2.json").read_text(encoding="utf-8"))
+    assert cfg["calibration"]["splits_figes_dir"] == "brique2_serving/calibration_datasets_gptq"
+    assert cfg["calibration"]["mode_eval_separe"] is True
+    assert sum(cfg["calibration"]["poids_categories"].values()) == pytest.approx(1.0)
+    assert cfg["perplexite"]["eval_corpus_path"] == "brique2_serving/eval_datasets_gptq/validation_ppl.json"
+    assert cfg["perplexite"]["test_corpus_path"] == "brique2_serving/eval_datasets_gptq/test_ppl.json"
+
+    nb_path = ROOT_DIR / "brique2_serving" / "kaggle_gptq_experiments.ipynb"
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    for cell in nb["cells"]:
+        if cell["cell_type"] == "code":
+            code_sans_magics = "\n".join(
+                ligne for ligne in "".join(cell["source"]).splitlines() if not ligne.lstrip().startswith("!")
+            )
+            ast.parse(code_sans_magics)
