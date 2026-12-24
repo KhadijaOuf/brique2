@@ -1,0 +1,115 @@
+{
+  "lot": "exp3_exp4",
+  "run_id": "smart27_exp3_exp4_v1",
+  "protocol_version": "smart27-v1.0",
+  "depot_source": "/kaggle/input/datasets/khadijaouf/iliacode-depot-entreprise-final/depot_entreprise",
+  "eval_dir": "/kaggle/input/datasets/khadijaouf/iliacode-brique2-smart27-exp3-exp4/eval_datasets_gptq",
+  "calibration": {
+    "seed": 42,
+    "nb_extraits_disponibles": 738,
+    "nb_sub_chunks_dans_max": 0,
+    "nb_secrets_masques_total": 10,
+    "tailles": {
+      "128": {
+        "demande": 128,
+        "obtenu": 128,
+        "categories": {
+          "code": 24,
+          "tickets_fr": 22,
+          "tickets_en": 21,
+          "tickets_darija": 21,
+          "tickets_darija_ar": 17,
+          "docs": 15,
+          "tests": 8
+        },
+        "canaux": {
+          "code": 24,
+          "gmail": 16,
+          "chat_interne": 15,
+          "api_interne": 13,
+          "revue_pr": 4,
+          "docs": 15,
+          "tests": 8,
+          "style_maison": 15,
+          "portail_web": 15,
+          "faq_interne": 3
+        },
+        "rendus": {
+          "ast_python": 32,
+          "texte": 59,
+          "json": 22,
+          "markdown_section": 15
+        }
+      },
+      "192": {
+        "demande": 192,
+        "obtenu": 192,
+        "categories": {
+          "code": 36,
+          "tickets_fr": 32,
+          "tickets_en": 32,
+          "tickets_darija": 32,
+          "tickets_darija_ar": 25,
+          "docs": 23,
+          "tests": 12
+        },
+        "canaux": {
+          "code": 36,
+          "gmail": 24,
+          "chat_interne": 25,
+          "api_interne": 19,
+          "revue_pr": 4,
+          "docs": 23,
+          "tests": 12,
+          "style_maison": 22,
+          "portail_web": 23,
+          "faq_interne": 4
+        },
+        "rendus": {
+          "ast_python": 48,
+          "texte": 90,
+          "json": 31,
+          "markdown_section": 23
+        }
+      },
+      "256": {
+        "demande": 256,
+        "obtenu": 256,
+        "categories": {
+          "code": 49,
+          "tickets_fr": 44,
+          "tickets_en": 43,
+          "tickets_darija": 42,
+          "tickets_darija_ar": 33,
+          "docs": 30,
+          "tests": 15
+        },
+        "canaux": {
+          "code": 49,
+          "gmail": 34,
+          "chat_interne": 32,
+          "api_interne": 27,
+          "revue_pr": 4,
+          "docs": 30,
+          "tests": 15,
+          "style_maison": 26,
+          "portail_web": 33,
+          "faq_interne": 6
+        },
+        "rendus": {
+          "ast_python": 64,
+          "texte": 118,
+          "json": 44,
+          "markdown_section": 30
+        }
+      }
+    }
+  },
+  "validation_categories": {
+    "code": 16,
+    "fr": 18,
+    "en": 18,
+    "darija_arabizi": 18,
+    "darija_ar": 18
+  }
+}

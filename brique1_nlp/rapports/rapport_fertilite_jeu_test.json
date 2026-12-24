@@ -1,0 +1,24 @@
+{
+  "avant": {
+    "code_python": 2.154,
+    "texte_global": 1.91,
+    "texte_langue:ar": 2.107,
+    "texte_langue:darija": 2.041,
+    "texte_langue:en": 1.288,
+    "texte_langue:fr": 1.969,
+    "texte_type:explication": 2.072,
+    "texte_type:fonction": 1.806,
+    "texte_type:tests": 2.164
+  },
+  "apres": {
+    "code_python": 2.154,
+    "texte_global": 1.89,
+    "texte_langue:ar": 2.07,
+    "texte_langue:darija": 1.933,
+    "texte_langue:en": 1.288,
+    "texte_langue:fr": 1.969,
+    "texte_type:explication": 2.062,
+    "texte_type:fonction": 1.791,
+    "texte_type:tests": 2.117
+  }
+}

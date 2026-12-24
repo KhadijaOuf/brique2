@@ -2,7 +2,7 @@
   "fonction": {
     "temperature": 0.2,
     "top_p": 0.95,
-    "max_tokens": 768
+    "max_tokens": 512
   },
   "tests": {
     "temperature": 0.6,
@@ -11,12 +11,12 @@
   },
   "explication": {
     "temperature": 0.7,
-    "top_p": 0.90,
-    "max_tokens": 768
+    "top_p": 0.9,
+    "max_tokens": 512
   },
   "agent_outil": {
     "temperature": 0.1,
     "top_p": 0.95,
-    "max_tokens": 512
+    "max_tokens": 256
   }
 }
