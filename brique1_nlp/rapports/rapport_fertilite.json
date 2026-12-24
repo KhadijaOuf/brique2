@@ -1,0 +1,50 @@
+{
+  "model_name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "vocab_avant": 151665,
+  "vocab_apres": 152064,
+  "nb_tokens_ajoutes": 399,
+  "fertilite_avant": {
+    "darija_arabizi": 1.99,
+    "darija_arabe": 2.407,
+    "francais": 1.579,
+    "code_python": 3.326
+  },
+  "fertilite_apres": {
+    "darija_arabizi": 1.712,
+    "darija_arabe": 1.938,
+    "francais": 1.579,
+    "code_python": 3.326
+  },
+  "echantillon_tokens": [
+    "ĠÙĩØ§Ø¯",
+    "ĠØ¯ÙĬØ§ÙĦ",
+    "Ġghadi",
+    "ĠØºØ§Ø¯ÙĬ",
+    "ĠÙĦÙĬØ§",
+    "ghit",
+    "ĠØ¨Ø²",
+    "ĠØ¨Ø²Ø§Ùģ",
+    "Ġghir",
+    "Ġliya",
+    "ÙĪØ§Ø´",
+    "ÙĩØ§Ø¯",
+    "ØºÙĬØªÙĬ",
+    "wach",
+    "ĠÙħØ¹Ø§",
+    "ĠØ¨Ø§Ø´",
+    "ĠÙĦÙĬÙĥ",
+    "abghit",
+    "Ø§Ø¨ØºÙĬØªÙĬ",
+    "abghitich",
+    "Ø§Ø¨ØºÙĬØªÙĬØ´",
+    "ĠÙĥØ§",
+    "Ġdyal",
+    "zzaf",
+    "koun",
+    "emrek",
+    "Ø¹ÙħØ±Ùĥ",
+    "Ø¹ÙĦØ§Ø´",
+    "ĠÙĥØ§Øª",
+    "Ġbezzaf"
+  ]
+}

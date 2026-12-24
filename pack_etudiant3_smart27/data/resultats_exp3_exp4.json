@@ -1,0 +1,1065 @@
+{
+  "run_id": "smart27_exp3_exp4_v1",
+  "timestamp_utc": "2026-12-22T22:23:07.510401+00:00",
+  "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "seed": 42,
+  "environnement_gpu": {
+    "cuda_available": true,
+    "nb_gpus": 2,
+    "gpus": [
+      {
+        "index": 0,
+        "nom": "Tesla T4",
+        "vram_go": 15.64,
+        "compute_capability": "7.5"
+      },
+      {
+        "index": 1,
+        "nom": "Tesla T4",
+        "vram_go": 15.64,
+        "compute_capability": "7.5"
+      }
+    ],
+    "vram_totale_go": 31.28,
+    "supports_bf16": false,
+    "supports_marlin": false,
+    "recommended_dtype": "float16"
+  },
+  "disque_initial": {
+    "working": {
+      "total_go": 20.96,
+      "utilise_go": 0.0,
+      "libre_go": 20.94
+    },
+    "tmp": {
+      "total_go": 8758.39,
+      "utilise_go": 6099.35,
+      "libre_go": 2659.01
+    }
+  },
+  "splits_manifest": {
+    "lot": "exp3_exp4",
+    "run_id": "smart27_exp3_exp4_v1",
+    "protocol_version": "smart27-v1.0",
+    "depot_source": "/kaggle/input/datasets/khadijaouf/iliacode-depot-entreprise-final/depot_entreprise",
+    "eval_dir": "/kaggle/input/datasets/khadijaouf/iliacode-brique2-smart27-exp3-exp4/eval_datasets_gptq",
+    "calibration": {
+      "seed": 42,
+      "nb_extraits_disponibles": 738,
+      "nb_sub_chunks_dans_max": 0,
+      "nb_secrets_masques_total": 10,
+      "tailles": {
+        "128": {
+          "demande": 128,
+          "obtenu": 128,
+          "categories": {
+            "code": 24,
+            "tickets_fr": 22,
+            "tickets_en": 21,
+            "tickets_darija": 21,
+            "tickets_darija_ar": 17,
+            "docs": 15,
+            "tests": 8
+          },
+          "canaux": {
+            "code": 24,
+            "gmail": 16,
+            "chat_interne": 15,
+            "api_interne": 13,
+            "revue_pr": 4,
+            "docs": 15,
+            "tests": 8,
+            "style_maison": 15,
+            "portail_web": 15,
+            "faq_interne": 3
+          },
+          "rendus": {
+            "ast_python": 32,
+            "texte": 59,
+            "json": 22,
+            "markdown_section": 15
+          }
+        },
+        "192": {
+          "demande": 192,
+          "obtenu": 192,
+          "categories": {
+            "code": 36,
+            "tickets_fr": 32,
+            "tickets_en": 32,
+            "tickets_darija": 32,
+            "tickets_darija_ar": 25,
+            "docs": 23,
+            "tests": 12
+          },
+          "canaux": {
+            "code": 36,
+            "gmail": 24,
+            "chat_interne": 25,
+            "api_interne": 19,
+            "revue_pr": 4,
+            "docs": 23,
+            "tests": 12,
+            "style_maison": 22,
+            "portail_web": 23,
+            "faq_interne": 4
+          },
+          "rendus": {
+            "ast_python": 48,
+            "texte": 90,
+            "json": 31,
+            "markdown_section": 23
+          }
+        },
+        "256": {
+          "demande": 256,
+          "obtenu": 256,
+          "categories": {
+            "code": 49,
+            "tickets_fr": 44,
+            "tickets_en": 43,
+            "tickets_darija": 42,
+            "tickets_darija_ar": 33,
+            "docs": 30,
+            "tests": 15
+          },
+          "canaux": {
+            "code": 49,
+            "gmail": 34,
+            "chat_interne": 32,
+            "api_interne": 27,
+            "revue_pr": 4,
+            "docs": 30,
+            "tests": 15,
+            "style_maison": 26,
+            "portail_web": 33,
+            "faq_interne": 6
+          },
+          "rendus": {
+            "ast_python": 64,
+            "texte": 118,
+            "json": 44,
+            "markdown_section": 30
+          }
+        }
+      }
+    },
+    "validation_categories": {
+      "code": 16,
+      "fr": 18,
+      "en": 18,
+      "darija_arabizi": 18,
+      "darija_ar": 18
+    }
+  },
+  "reference_fp16": {
+    "nom": "FP16 (Reference)",
+    "modele": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "format": "FP16",
+    "bits": 16,
+    "group_size": null,
+    "n_calibration": null,
+    "perplexite": 7.5585,
+    "nll_moyenne": 2.022669,
+    "nb_tokens_evalues": 11972,
+    "temps_eval_sec": 29.82,
+    "par_categorie": {
+      "code": {
+        "perplexite": 2.1581,
+        "nll_moyenne": 0.769212,
+        "nb_tokens_evalues": 5716,
+        "nb_textes": 16,
+        "temps_eval_sec": 16.03
+      },
+      "fr": {
+        "perplexite": 11.0559,
+        "nll_moyenne": 2.402964,
+        "nb_tokens_evalues": 1846,
+        "nb_textes": 18,
+        "temps_eval_sec": 1.35
+      },
+      "en": {
+        "perplexite": 34.9652,
+        "nll_moyenne": 3.554355,
+        "nb_tokens_evalues": 1159,
+        "nb_textes": 18,
+        "temps_eval_sec": 0.91
+      },
+      "darija_arabizi": {
+        "perplexite": 95.274,
+        "nll_moyenne": 4.556756,
+        "nb_tokens_evalues": 1653,
+        "nb_textes": 18,
+        "temps_eval_sec": 1.2
+      },
+      "darija_ar": {
+        "perplexite": 60.6691,
+        "nll_moyenne": 4.105434,
+        "nb_tokens_evalues": 1590,
+        "nb_textes": 18,
+        "temps_eval_sec": 1.17
+      }
+    },
+    "vram_allouee_go": 15.231,
+    "vram_pic_go": 19.841,
+    "taille_disque_go": null
+  },
+  "configurations": [
+    {
+      "config_id": "gptq_b4_da0_sym0_c192_gsrow",
+      "role": "E3_ablation_c192",
+      "param_fingerprint": "3e07c8e37ef8e016",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": -1,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T22:23:07.516617+00:00",
+      "temps_quantif_sec": 867.35,
+      "temps_eval_val_sec": 48.14,
+      "temps_gen_sanity_sec": 17.9,
+      "temps_total_sec": 1043.16,
+      "pic_vram_quantif_go": 12.979,
+      "vram_allouee_eval_go": 5.451,
+      "vram_pic_eval_go": 9.438,
+      "taille_disque_go": 5.451,
+      "taille_theorique_go": 5.45,
+      "perplexite": 8.184,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.6255,
+      "delta_ppl_pct": 8.28,
+      "verdict": "DEGRADE",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.203,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 2.08
+        },
+        "fr": {
+          "perplexite": 12.1524,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 9.92
+        },
+        "en": {
+          "perplexite": 38.5622,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 10.29
+        },
+        "darija_arabizi": {
+          "perplexite": 103.6162,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 8.76
+        },
+        "darija_ar": {
+          "perplexite": 66.0201,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 8.82
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 17.9,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En utilisant le type Decimal, on peut éviter les erreurs d'arrondi qui peuvent survenir lors des opérations avec des nombres à virgule flottante. Cela est crucial dans le domaine du",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ma n7awal 3la group_size=128. Li khdra li group_size=-1, ma t7awel 3la ma3lumati ta3dili. Ma",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E3"
+    },
+    {
+      "config_id": "gptq_b4_da0_sym0_c192_gs128",
+      "role": "E3_ablation_c192",
+      "param_fingerprint": "2e260bd5591fd37d",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 128,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T22:40:31.674954+00:00",
+      "temps_quantif_sec": 744.8,
+      "temps_eval_val_sec": 48.36,
+      "temps_gen_sanity_sec": 13.81,
+      "temps_total_sec": 854.02,
+      "pic_vram_quantif_go": 12.98,
+      "vram_allouee_eval_go": 5.575,
+      "vram_pic_eval_go": 9.567,
+      "taille_disque_go": 5.575,
+      "taille_theorique_go": 5.57,
+      "perplexite": 7.6952,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.1367,
+      "delta_ppl_pct": 1.81,
+      "verdict": "BON",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.1648,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.31
+        },
+        "fr": {
+          "perplexite": 11.1605,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 0.95
+        },
+        "en": {
+          "perplexite": 35.7068,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 2.12
+        },
+        "darija_arabizi": {
+          "perplexite": 97.816,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 2.67
+        },
+        "darija_ar": {
+          "perplexite": 61.9896,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 2.18
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 13.81,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\nmontant_ht = float(input(\"Entrez le montant HT : \"))\ntaux_tva = float(input(\"Entrez le taux de TVA (en déc",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En utilisant le type Decimal, vous pouvez éviter les erreurs d'arrondi qui peuvent survenir lors des opérations de calcul avec des nombres à virgule flottante. Cela est particulièrement important",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Salam! Li ghatna nchahiyat li farq bin group_size=128 w group_size=-1 f GPTQ, ila t7awel mliha, ila t7awel m",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E3"
+    },
+    {
+      "config_id": "gptq_b4_da0_sym0_c192_gs64",
+      "role": "E3_ablation_c192",
+      "param_fingerprint": "83c083a86c4597ab",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 64,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T22:54:46.759904+00:00",
+      "temps_quantif_sec": 1045.37,
+      "temps_eval_val_sec": 48.37,
+      "temps_gen_sanity_sec": 13.14,
+      "temps_total_sec": 1151.39,
+      "pic_vram_quantif_go": 12.98,
+      "vram_allouee_eval_go": 5.703,
+      "vram_pic_eval_go": 9.694,
+      "taille_disque_go": 5.703,
+      "taille_theorique_go": 5.7,
+      "perplexite": 7.6759,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.1174,
+      "delta_ppl_pct": 1.55,
+      "verdict": "BON",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.163,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.23
+        },
+        "fr": {
+          "perplexite": 11.0346,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": -0.19
+        },
+        "en": {
+          "perplexite": 36.6768,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 4.9
+        },
+        "darija_arabizi": {
+          "perplexite": 97.4116,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 2.24
+        },
+        "darija_ar": {
+          "perplexite": 61.3609,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 1.14
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 13.14,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\nmontant_ht = float(input(\"Entrez le montant HT : \"))\ntaux_tva = float(input(\"Entrez le taux de TVA (en déc",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En utilisant le type Decimal, vous pouvez éviter les erreurs de précision qui peuvent survenir lors des opérations arithmétiques avec les nombres à virgule flottante. Cela est particulièrement",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun farq mithl group_size=128. Group_size=-1 ykun farq mithl group_size=128 li khasa li ana n7awdha",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E3"
+    },
+    {
+      "config_id": "gptq_b4_da0_sym0_c192_gs32",
+      "role": "E3_ablation_c192",
+      "param_fingerprint": "d2ca4ebef87501fa",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 32,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T23:13:59.246446+00:00",
+      "temps_quantif_sec": 1084.31,
+      "temps_eval_val_sec": 48.66,
+      "temps_gen_sanity_sec": 14.49,
+      "temps_total_sec": 1194.35,
+      "pic_vram_quantif_go": 12.98,
+      "vram_allouee_eval_go": 5.958,
+      "vram_pic_eval_go": 9.949,
+      "taille_disque_go": 5.958,
+      "taille_theorique_go": 5.96,
+      "perplexite": 7.658,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.0995,
+      "delta_ppl_pct": 1.32,
+      "verdict": "BON",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.1728,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.68
+        },
+        "fr": {
+          "perplexite": 11.2295,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.57
+        },
+        "en": {
+          "perplexite": 36.0491,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 3.1
+        },
+        "darija_arabizi": {
+          "perplexite": 95.9808,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 0.74
+        },
+        "darija_ar": {
+          "perplexite": 60.7321,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 0.1
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 14.49,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En utilisant le type Decimal, vous pouvez éviter les erreurs de précision qui peuvent survenir lors des opérations avec des nombres à virgule flottante. Cela est particulièrement important dans les domaines",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun farq mithl group_size=128. Group_size=-1 ykun farq mithl group_size=128 liya. Dima, kifach nch",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E3"
+    },
+    {
+      "config_id": "gptq_b4_da1_sym0_c192_gsrow",
+      "role": "E4_ablation_c192",
+      "param_fingerprint": "d67e3356b26c9768",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": -1,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels.",
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T23:33:54.758357+00:00",
+      "temps_quantif_sec": 742.89,
+      "temps_eval_val_sec": 47.74,
+      "temps_gen_sanity_sec": 13.73,
+      "temps_total_sec": 845.81,
+      "pic_vram_quantif_go": 12.979,
+      "vram_allouee_eval_go": 5.451,
+      "vram_pic_eval_go": 9.438,
+      "taille_disque_go": 5.451,
+      "taille_theorique_go": 5.45,
+      "perplexite": 8.065,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.5065,
+      "delta_ppl_pct": 6.7,
+      "verdict": "DEGRADE",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.2157,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 2.67
+        },
+        "fr": {
+          "perplexite": 11.6732,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 5.58
+        },
+        "en": {
+          "perplexite": 38.5235,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 10.18
+        },
+        "darija_arabizi": {
+          "perplexite": 104.4316,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 9.61
+        },
+        "darija_ar": {
+          "perplexite": 64.8824,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 6.94
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 13.73,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "1. Précision\n2. Éviter les erreurs d'arrondi\n\nDecimal est utilisé dans le domaine financier et économique car il offre une précision accrue et évite les erreurs d'arrond",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun faraq mithla 128 w -1. 128 ykun group size mithla 128, w -1 ykun group size mithla",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E4"
+    },
+    {
+      "config_id": "gptq_b4_da1_sym0_c192_gs128",
+      "role": "E4_ablation_c192",
+      "param_fingerprint": "c54c842f5bab0d55",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 128,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels.",
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-22T23:48:01.789451+00:00",
+      "temps_quantif_sec": 754.68,
+      "temps_eval_val_sec": 48.34,
+      "temps_gen_sanity_sec": 13.38,
+      "temps_total_sec": 862.21,
+      "pic_vram_quantif_go": 12.979,
+      "vram_allouee_eval_go": 5.575,
+      "vram_pic_eval_go": 9.567,
+      "taille_disque_go": 5.575,
+      "taille_theorique_go": 5.57,
+      "perplexite": 7.7444,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.1859,
+      "delta_ppl_pct": 2.46,
+      "verdict": "ACCEPTABLE",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.1757,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.82
+        },
+        "fr": {
+          "perplexite": 11.1437,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 0.79
+        },
+        "en": {
+          "perplexite": 35.9967,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 2.95
+        },
+        "darija_arabizi": {
+          "perplexite": 97.21,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 2.03
+        },
+        "darija_ar": {
+          "perplexite": 61.0167,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 0.57
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 13.38,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\nmontant_ht = float(input(\"Entrez le montant HT : \"))\ntaux_tva = float(input(\"Entrez le taux de TVA (en déc",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En Python, le type Decimal est utilisé pour effectuer des opérations arithmétiques avec précision fixe. C'est particulièrement utile dans les domaines où la précision est cruciale, comme les calcul",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun faraq mithl 128. Li khan yi7na -1, li khan yi7na faraq mithl 128 aw li khan yi7na",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E4"
+    },
+    {
+      "config_id": "gptq_b4_da1_sym0_c192_gs64",
+      "role": "E4_ablation_c192",
+      "param_fingerprint": "f92426e837562bb0",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 64,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels.",
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-23T00:02:25.084573+00:00",
+      "temps_quantif_sec": 1054.7,
+      "temps_eval_val_sec": 48.41,
+      "temps_gen_sanity_sec": 14.8,
+      "temps_total_sec": 1168.23,
+      "pic_vram_quantif_go": 12.979,
+      "vram_allouee_eval_go": 5.703,
+      "vram_pic_eval_go": 9.694,
+      "taille_disque_go": 5.703,
+      "taille_theorique_go": 5.7,
+      "perplexite": 7.6735,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.115,
+      "delta_ppl_pct": 1.52,
+      "verdict": "BON",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.1745,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.76
+        },
+        "fr": {
+          "perplexite": 11.2594,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.84
+        },
+        "en": {
+          "perplexite": 36.1264,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 3.32
+        },
+        "darija_arabizi": {
+          "perplexite": 97.4984,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": 2.33
+        },
+        "darija_ar": {
+          "perplexite": 60.7388,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 0.11
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 14.8,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Le choix du type de données est crucial lorsqu'il s'agit de réaliser des calculs financiers. Dans le cas d'une facture en MAD, il est préférable d'utiliser le type de données Decimal",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun farq mithl group_size=128. Group_size=-1 ykun farq mithl group_size=128 liya. Ha kifan farq mith",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E4"
+    },
+    {
+      "config_id": "gptq_b4_da1_sym0_c192_gs32",
+      "role": "E4_ablation_c192",
+      "param_fingerprint": "f42b84d8042efe07",
+      "model_in": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "seed": 42,
+      "bits": 4,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 32,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels.",
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "checkpoint_conserve": false,
+      "checkpoint_path": null,
+      "horodatage_utc": "2026-12-23T00:21:54.435157+00:00",
+      "temps_quantif_sec": 1099.61,
+      "temps_eval_val_sec": 49.17,
+      "temps_gen_sanity_sec": 15.34,
+      "temps_total_sec": 1211.91,
+      "pic_vram_quantif_go": 12.979,
+      "vram_allouee_eval_go": 5.958,
+      "vram_pic_eval_go": 9.949,
+      "taille_disque_go": 5.958,
+      "taille_theorique_go": 5.96,
+      "perplexite": 7.6277,
+      "ppl_fp16_ref": 7.5585,
+      "delta_ppl": 0.0692,
+      "delta_ppl_pct": 0.92,
+      "verdict": "EXCELLENT",
+      "par_categorie": {
+        "code": {
+          "perplexite": 2.1645,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.3
+        },
+        "fr": {
+          "perplexite": 11.201,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.31
+        },
+        "en": {
+          "perplexite": 35.9671,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 2.87
+        },
+        "darija_arabizi": {
+          "perplexite": 94.9177,
+          "nb_tokens_evalues": 1653,
+          "delta_ppl_pct": -0.37
+        },
+        "darija_ar": {
+          "perplexite": 61.2286,
+          "nb_tokens_evalues": 1590,
+          "delta_ppl_pct": 0.92
+        }
+      },
+      "sanity_generation": {
+        "ok": true,
+        "backend": "gptqmodel",
+        "temps_gen_sanity_sec": 15.34,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En Python, le type Decimal est utilisé pour effectuer des opérations arithmétiques avec un nombre fixe de chiffres après la virgule. Cela est particulièrement utile dans les applications financières où",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "GPTQ ykun farq mithl group_size=128. Group_size=-1 ykun farq mithl group_size=128 liya. Dima, kif khatir",
+            "coherent": true
+          }
+        ]
+      },
+      "disque_apres_nettoyage": {
+        "working_libre_go": 20.94,
+        "tmp_libre_go": 2659.01
+      },
+      "exp_id": "E4"
+    }
+  ],
+  "test_reprise": {},
+  "projections_kaggle": {
+    "calculable": true,
+    "nb_configs_reussies": 8,
+    "nb_configs_echecs": 0,
+    "temps_par_config_sec": {
+      "min": 845.8,
+      "moy": 1041.4,
+      "max": 1211.9
+    },
+    "temps_par_config_min": {
+      "min": 14.1,
+      "moy": 17.36,
+      "max": 20.2
+    },
+    "disque": {
+      "taille_moy_checkpoint_go": 5.67,
+      "taille_4_gagnants_go": 22.68,
+      "limite_kaggle_working_go": 20.0,
+      "depasse_kaggle_working_20go": true
+    },
+    "projection_smart27": {
+      "nb_configs": 27,
+      "heures_balayage_moy": 7.81,
+      "heures_total_min": 9.01,
+      "heures_total_moy": 10.48,
+      "heures_total_max": 11.75,
+      "sessions_kaggle_10h30_moy": 1,
+      "sessions_kaggle_10h30_max": 2,
+      "pct_quota_hebdo_1_compte": 34.9,
+      "pct_quota_hebdo_2_comptes": 17.5,
+      "tient_sur_1_compte_hebdo": true
+    },
+    "projection_full60": {
+      "nb_configs": 60,
+      "heures_balayage_moy": 17.36,
+      "heures_total_min": 16.76,
+      "heures_total_moy": 20.02,
+      "heures_total_max": 22.86,
+      "sessions_kaggle_10h30_moy": 2,
+      "sessions_kaggle_10h30_max": 3,
+      "pct_quota_hebdo_1_compte": 66.7,
+      "pct_quota_hebdo_2_comptes": 33.4,
+      "tient_sur_1_compte_hebdo": true
+    },
+    "verdict_automatique": "SMART27_RECOMMANDE_OU_FULL60_2_COMPTES",
+    "explication": "60 configs projetees a ~20.02 h GPU (66.7% du quota 1 compte) vs 10.48 h pour smart27 (34.9%). Recommandation : smart27 sur 1 compte Kaggle, ou full60 en 4 lots repartis sur 2 comptes Kaggle."
+  },
+  "gagnants_par_experience": {
+    "E3": {
+      "exp_id": "E3",
+      "config_id": "gptq_b4_da0_sym0_c192_gs64",
+      "statut_selection": "admissible",
+      "score_compromis": 2.6045,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 64,
+      "perplexite": 7.6759,
+      "delta_ppl_pct": 1.55,
+      "taille_disque_go": 5.703,
+      "compatible_marlin": false,
+      "nb_admissibles": 3,
+      "nb_termines": 4,
+      "nb_total": 4
+    },
+    "E4": {
+      "exp_id": "E4",
+      "config_id": "gptq_b4_da1_sym0_c192_gs32",
+      "statut_selection": "admissible",
+      "score_compromis": 2.357,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 32,
+      "perplexite": 7.6277,
+      "delta_ppl_pct": 0.92,
+      "taille_disque_go": 5.958,
+      "compatible_marlin": false,
+      "nb_admissibles": 2,
+      "nb_termines": 4,
+      "nb_total": 4
+    }
+  }
+}

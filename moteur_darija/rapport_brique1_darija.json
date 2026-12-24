@@ -1,0 +1,53 @@
+{
+  "model_base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "vocab_avant": 151665,
+  "vocab_apres": 152064,
+  "nb_nouveaux_tokens": 399,
+  "fertilite_avant": {
+    "darija_arabizi": 1.99,
+    "darija_arabe": 2.407,
+    "francais": 1.579,
+    "code_python": 3.326
+  },
+  "fertilite_apres": {
+    "darija_arabizi": 1.712,
+    "darija_arabe": 1.938,
+    "francais": 1.579,
+    "code_python": 3.326
+  },
+  "perplexite_fr_code_avant": 16.1793,
+  "perplexite_fr_code_apres": 12.7279,
+  "variation_perplexite_pct": -21.33,
+  "perplexite_darija_avant": {
+    "darija_arabe": {
+      "n_textes": 100,
+      "ppl_par_mot": 1622011.9,
+      "bits_par_caractere": 4.09,
+      "ppl_par_token": 780.37,
+      "tokens_par_mot": 2.147
+    },
+    "darija_arabizi": {
+      "n_textes": 100,
+      "ppl_par_mot": 188653.58,
+      "bits_par_caractere": 2.89,
+      "ppl_par_token": 312.7,
+      "tokens_par_mot": 2.114
+    }
+  },
+  "perplexite_darija_apres": {
+    "darija_arabe": {
+      "n_textes": 100,
+      "ppl_par_mot": 8028.85,
+      "bits_par_caractere": 2.572,
+      "ppl_par_token": 192.24,
+      "tokens_par_mot": 1.71
+    },
+    "darija_arabizi": {
+      "n_textes": 100,
+      "ppl_par_mot": 45271.97,
+      "bits_par_caractere": 2.551,
+      "ppl_par_token": 203.52,
+      "tokens_par_mot": 2.017
+    }
+  }
+}
