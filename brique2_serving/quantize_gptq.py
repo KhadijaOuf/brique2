@@ -50,7 +50,12 @@ from brique2_serving.compare_perplexity import (
     reinitialiser_pic_vram,
     sauvegarder_rapport_json,
 )
-from shared.config import HF_TOKEN, TMP_DIR, WORK_DIR
+try:
+    from shared.config import HF_TOKEN, TMP_DIR, WORK_DIR
+except ImportError:
+    HF_TOKEN = os.getenv("HF_TOKEN", "")
+    WORK_DIR = Path("/kaggle/working") if Path("/kaggle/working").exists() else (Path(__file__).resolve().parent / "outputs")
+    TMP_DIR = Path("/kaggle/tmp") if Path("/kaggle/tmp").exists() else (Path(__file__).resolve().parent / "tmp_experiments")
 
 logger = logging.getLogger(__name__)
 

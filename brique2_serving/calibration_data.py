@@ -37,7 +37,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
-from shared.config import BRIQUE2_CONFIG_PATH
+try:
+    from shared.config import BRIQUE2_CONFIG_PATH
+except ImportError:
+    BRIQUE2_CONFIG_PATH = Path(__file__).resolve().with_name("config_brique2.json")
 
 logger = logging.getLogger(__name__)
 
@@ -168,7 +171,12 @@ def obtenir_fonction_hygiene(sanitizer: Optional[SanitizerFn] = None) -> Sanitiz
         from brique5_sec_eval.hygiene import masquer_secrets  # type: ignore
 
         if callable(masquer_secrets):
-            return masquer_secrets
+            def _hygiene_b5_et_renfort(texte: str) -> Tuple[str, int]:
+                propre_b5, nb_b5 = masquer_secrets(texte)
+                propre_final, nb_extra = _fallback_masquer_secrets(propre_b5)
+                return propre_final, int(nb_b5) + int(nb_extra)
+
+            return _hygiene_b5_et_renfort
     except Exception:
         logger.warning(
             "brique5_sec_eval.hygiene.masquer_secrets indisponible : utilisation du filtre regex de secours."
