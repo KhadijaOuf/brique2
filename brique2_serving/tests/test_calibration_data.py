@@ -11,7 +11,14 @@ from brique2_serving.calibration_data import (
     CALIBRATION_SIZES,
     DEFAULT_CALIBRATION_DIR,
     DEFAULT_EVAL_DATASETS_DIR,
+    charger_config_brique2,
     charger_jeux_calibration_figes,
+    charger_parametres_calibration,
+    collecter_extraits_depuis_textes,
+    exporter_splits_calibration_definitifs,
+    formater_pour_gptq,
+    obtenir_fonction_hygiene,
+    ordonner_extraits_stratifies,
     collecter_extraits_depot,
     construire_jeux_calibration,
     est_injection_prompt,
@@ -400,3 +407,60 @@ def test_masquage_secrets_idempotent_et_garde_fou_disjonction() -> None:
 
     with pytest.raises(ValueError, match="Fuite de donnees"):
         verifier_disjonction_calibration_eval(["extrait A", "extrait B"], {"code": ["extrait B"]})
+
+
+def test_preprocess_fn_dict_b1_defensif_et_utilitaires_calibration(tmp_path: Path) -> None:
+    """Verifie le garde-fou dict B1 dans calibration_data, la config B2, hygiene, stratification et export."""
+    from brique1_nlp.preprocess import preprocess as b1_preprocess
+
+    # 1. Garde-fou defensif : passer b1_preprocess (qui retourne un dict) sans wrapper doit produire des str propres
+    jeux_dict = charger_jeux_calibration_figes(
+        calib_dir=DEFAULT_CALIBRATION_DIR,
+        tailles=(128,),
+        format_sortie="text",
+        verifier_sha256=True,
+        preprocess_fn=lambda t, c: b1_preprocess(t) if c in ("tickets_darija", "tickets_darija_ar") else t,
+    )
+    assert len(jeux_dict[128]) == 128
+    assert all(isinstance(x, str) and x.strip() for x in jeux_dict[128])
+
+    # 2. Chargement config & parametres calibration
+    cfg = charger_config_brique2()
+    params = charger_parametres_calibration()
+    assert "calibration" in cfg
+    assert tuple(params["tailles_a_tester"]) == (128, 192, 256)
+
+    # 3. Hygiene, collecte depuis textes bruts, stratification et formatage
+    hygiene_fn = obtenir_fonction_hygiene()
+    propre = hygiene_fn('TOKEN="FAKE_SecretToken_2026!"')
+    assert "FAKE_SecretToken_2026!" not in propre
+
+    extraits = collecter_extraits_depuis_textes(
+        [
+            "def f(x):\n    return x * 2\n" * 6,
+            "Documentation technique du module de facturation ILIACode.\n" * 6,
+            "3afak chre7 liya had l fonction f validation.py b darija.\n" * 6,
+        ],
+        masquer_secrets_actif=True,
+    )
+    assert len(extraits) >= 3
+    ordonnes = ordonner_extraits_stratifies(extraits, seed=42)
+    assert len(ordonnes) == len(extraits)
+
+    formates = formater_pour_gptq([e["texte"] for e in ordonnes], tokenizer=None, format_sortie="text")
+    assert len(formates) == len(ordonnes)
+
+    # 4. Export des splits definitifs vers un repertoire temporaire isole (si depot_entreprise existe)
+    depot_local = Path(__file__).resolve().parent.parent.parent / "depot_entreprise"
+    if depot_local.exists():
+        out_dir = tmp_path / "export_splits"
+        manifest = exporter_splits_calibration_definitifs(
+            depot_dir=depot_local,
+            output_dir=out_dir,
+            eval_datasets_dir=DEFAULT_EVAL_DATASETS_DIR,
+            tailles=(128, 192, 256),
+            seed=42,
+        )
+        assert (out_dir / "calibration_192.jsonl").exists()
+        assert (out_dir / "calibration_splits_manifest.json").exists()
+        assert manifest["audit_disjonction_eval"]["ok"] is True

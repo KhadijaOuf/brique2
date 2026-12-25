@@ -6,11 +6,14 @@ import ast
 import json
 from pathlib import Path
 
+import pytest
+
 from brique2_serving.smart27_runner import (
     charger_config_commune,
     construire_configs_smart27,
     fusionner_et_comparer_lots,
     generer_bilan_smart27_markdown,
+    installer_patch_compat_gptqmodel_t4,
     selectionner_gagnant_par_experience,
 )
 
@@ -135,3 +138,13 @@ def test_notebooks_smart27_ast_valide() -> None:
             if cell["cell_type"] == "code":
                 src = "\n".join(l for l in "".join(cell["source"]).splitlines() if not l.lstrip().startswith("!"))
                 ast.parse(src)
+
+
+def test_installer_patch_compat_et_lot_invalide() -> None:
+    """Verifie l'idempotence de installer_patch_compat_gptqmodel_t4() et le rejet d'un lot inconnu."""
+    info = installer_patch_compat_gptqmodel_t4()
+    assert {"gptqmodel_disponible", "calibration_config_actif", "force_fp16_pre_ampere", "patch_deja_actif"}.issubset(
+        info.keys()
+    )
+    with pytest.raises(ValueError, match="Lot inconnu"):
+        construire_configs_smart27(lot="lot_inexistant")
