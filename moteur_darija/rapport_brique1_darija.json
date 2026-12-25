@@ -15,39 +15,39 @@
     "francais": 1.579,
     "code_python": 3.326
   },
-  "perplexite_fr_code_avant": 16.1793,
-  "perplexite_fr_code_apres": 12.7279,
-  "variation_perplexite_pct": -21.33,
+  "perplexite_fr_code_avant": 16.2212,
+  "perplexite_fr_code_apres": 12.4022,
+  "variation_perplexite_pct": -23.54,
   "perplexite_darija_avant": {
     "darija_arabe": {
       "n_textes": 100,
-      "ppl_par_mot": 1622011.9,
+      "ppl_par_mot": 1622455.95,
       "bits_par_caractere": 4.09,
-      "ppl_par_token": 780.37,
+      "ppl_par_token": 780.47,
       "tokens_par_mot": 2.147
     },
     "darija_arabizi": {
       "n_textes": 100,
-      "ppl_par_mot": 188653.58,
-      "bits_par_caractere": 2.89,
-      "ppl_par_token": 312.7,
-      "tokens_par_mot": 2.114
+      "ppl_par_mot": 190542.32,
+      "bits_par_caractere": 2.917,
+      "ppl_par_token": 318.08,
+      "tokens_par_mot": 2.11
     }
   },
   "perplexite_darija_apres": {
     "darija_arabe": {
       "n_textes": 100,
-      "ppl_par_mot": 8028.85,
-      "bits_par_caractere": 2.572,
-      "ppl_par_token": 192.24,
+      "ppl_par_mot": 7961.42,
+      "bits_par_caractere": 2.569,
+      "ppl_par_token": 191.3,
       "tokens_par_mot": 1.71
     },
     "darija_arabizi": {
       "n_textes": 100,
-      "ppl_par_mot": 45271.97,
-      "bits_par_caractere": 2.551,
-      "ppl_par_token": 203.52,
-      "tokens_par_mot": 2.017
+      "ppl_par_mot": 43563.49,
+      "bits_par_caractere": 2.563,
+      "ppl_par_token": 202.57,
+      "tokens_par_mot": 2.011
     }
   }
 }

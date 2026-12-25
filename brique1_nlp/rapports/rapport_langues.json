@@ -1,0 +1,303 @@
+{
+  "avant": {
+    "fertilite": {
+      "darija": 2.5564,
+      "darija_arabe": 2.415,
+      "en": 1.1116,
+      "fr": 2.0333,
+      "ar": 2.1108,
+      "code_python": 3.0264
+    },
+    "bits_par_octet": {
+      "darija": 5.8046,
+      "darija_arabe": 2.7463,
+      "en": 2.5574,
+      "fr": 1.6632,
+      "ar": 1.209,
+      "code_python": 0.7415
+    },
+    "perplexite": {
+      "darija": {
+        "n_textes": 1997,
+        "ppl_par_mot": 122986623.45,
+        "bits_par_caractere": 4.71,
+        "ppl_par_token": 2875.65,
+        "tokens_par_mot": 2.339
+      },
+      "darija_arabe": {
+        "n_textes": 1995,
+        "ppl_par_mot": 7550349.21,
+        "bits_par_caractere": 4.467,
+        "ppl_par_token": 1388.73,
+        "tokens_par_mot": 2.189
+      },
+      "en": {
+        "n_textes": 1982,
+        "ppl_par_mot": 266.23,
+        "bits_par_caractere": 1.76,
+        "ppl_par_token": 503.55,
+        "tokens_par_mot": 0.898
+      },
+      "fr": {
+        "n_textes": 161,
+        "ppl_par_mot": 720.22,
+        "bits_par_caractere": 1.465,
+        "ppl_par_token": 36.55,
+        "tokens_par_mot": 1.828
+      },
+      "ar": {
+        "n_textes": 36,
+        "ppl_par_mot": 1662.62,
+        "bits_par_caractere": 1.878,
+        "ppl_par_token": 45.91,
+        "tokens_par_mot": 1.938
+      },
+      "code_python": {
+        "n_textes": 0
+      }
+    },
+    "n": 272,
+    "pass@1": 0.7022058823529411,
+    "taux_de_reponses": 1.0,
+    "pass@1_detail": {
+      "explication": {
+        "n": 74,
+        "pass@1": 0.797,
+        "ic95": [
+          0.692,
+          0.873
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.417
+          },
+          "darija": {
+            "n": 9,
+            "pass@1": 0.111
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 1.0
+          },
+          "fr": {
+            "n": 41,
+            "pass@1": 1.0
+          }
+        },
+        "score_heuristique_moyen": 0.76,
+        "taux_boucle": 0.0,
+        "taux_langue_conforme": 0.892,
+        "note": "pas de vérité terrain : contrôles automatiques, à compléter par relecture humaine"
+      },
+      "fonction": {
+        "n": 104,
+        "pass@1": 0.808,
+        "ic95": [
+          0.722,
+          0.872
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.75
+          },
+          "darija": {
+            "n": 18,
+            "pass@1": 0.722
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 0.917
+          },
+          "fr": {
+            "n": 62,
+            "pass@1": 0.823
+          }
+        }
+      },
+      "tests": {
+        "n": 94,
+        "pass@1": 0.511,
+        "ic95": [
+          0.411,
+          0.609
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.5
+          },
+          "darija": {
+            "n": 12,
+            "pass@1": 0.833
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 0.583
+          },
+          "fr": {
+            "n": 58,
+            "pass@1": 0.431
+          }
+        },
+        "passe_sur_code_juste": 0.564,
+        "detecte_le_bug": 0.926
+      }
+    }
+  },
+  "apres": {
+    "fertilite": {
+      "darija": 2.3144,
+      "darija_arabe": 1.9293,
+      "en": 1.1115,
+      "fr": 2.0333,
+      "ar": 2.0379,
+      "code_python": 3.0101
+    },
+    "bits_par_octet": {
+      "darija": 3.6832,
+      "darija_arabe": 1.8963,
+      "en": 2.0628,
+      "fr": 1.5168,
+      "ar": 1.171,
+      "code_python": 0.7889
+    },
+    "perplexite": {
+      "darija": {
+        "n_textes": 1997,
+        "ppl_par_mot": 65461.38,
+        "bits_par_caractere": 2.804,
+        "ppl_par_token": 198.46,
+        "tokens_par_mot": 2.096
+      },
+      "darija_arabe": {
+        "n_textes": 1993,
+        "ppl_par_mot": 9932.72,
+        "bits_par_caractere": 2.611,
+        "ppl_par_token": 222.59,
+        "tokens_par_mot": 1.703
+      },
+      "en": {
+        "n_textes": 1982,
+        "ppl_par_mot": 167.01,
+        "bits_par_caractere": 1.613,
+        "ppl_par_token": 299.69,
+        "tokens_par_mot": 0.897
+      },
+      "fr": {
+        "n_textes": 161,
+        "ppl_par_mot": 272.63,
+        "bits_par_caractere": 1.249,
+        "ppl_par_token": 21.48,
+        "tokens_par_mot": 1.828
+      },
+      "ar": {
+        "n_textes": 36,
+        "ppl_par_mot": 1483.29,
+        "bits_par_caractere": 1.861,
+        "ppl_par_token": 49.89,
+        "tokens_par_mot": 1.868
+      },
+      "code_python": {
+        "n_textes": 0
+      }
+    },
+    "n": 272,
+    "pass@1": 0.6397058823529411,
+    "taux_de_reponses": 1.0,
+    "pass@1_detail": {
+      "explication": {
+        "n": 74,
+        "pass@1": 0.811,
+        "ic95": [
+          0.707,
+          0.884
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.917
+          },
+          "darija": {
+            "n": 9,
+            "pass@1": 0.111
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 0.833
+          },
+          "fr": {
+            "n": 41,
+            "pass@1": 0.927
+          }
+        },
+        "score_heuristique_moyen": 0.742,
+        "taux_boucle": 0.0,
+        "taux_langue_conforme": 0.905,
+        "note": "pas de vérité terrain : contrôles automatiques, à compléter par relecture humaine"
+      },
+      "fonction": {
+        "n": 104,
+        "pass@1": 0.769,
+        "ic95": [
+          0.68,
+          0.84
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.75
+          },
+          "darija": {
+            "n": 18,
+            "pass@1": 0.722
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 0.75
+          },
+          "fr": {
+            "n": 62,
+            "pass@1": 0.79
+          }
+        }
+      },
+      "tests": {
+        "n": 94,
+        "pass@1": 0.362,
+        "ic95": [
+          0.272,
+          0.462
+        ],
+        "par_langue": {
+          "ar": {
+            "n": 12,
+            "pass@1": 0.167
+          },
+          "darija": {
+            "n": 12,
+            "pass@1": 0.417
+          },
+          "en": {
+            "n": 12,
+            "pass@1": 0.0
+          },
+          "fr": {
+            "n": 58,
+            "pass@1": 0.466
+          }
+        },
+        "passe_sur_code_juste": 0.532,
+        "detecte_le_bug": 0.83
+      }
+    }
+  },
+  "criteres": {
+    "darija_baisse_deux_ecritures": true,
+    "francais_et_code_ne_montent_pas": false,
+    "pass@1_dans_le_bruit": false,
+    "taux_de_reponses_dans_le_bruit": true
+  },
+  "ADOPTE": false
+}

@@ -4,7 +4,7 @@
   "arrow_config": null,
   "astra_config": null,
   "auto_mapping": null,
-  "base_model_name_or_path": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "base_model_name_or_path": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija",
   "bias": "none",
   "corda_config": null,
   "ensure_weight_tying": false,
@@ -33,8 +33,8 @@
   "rank_pattern": {},
   "revision": null,
   "target_modules": [
-    "q_proj",
-    "v_proj"
+    "v_proj",
+    "q_proj"
   ],
   "target_parameters": null,
   "task_type": "CAUSAL_LM",

@@ -1039,7 +1039,11 @@ def _filtrer_et_formater_ordonnes(
     def _texte_effectif(item: Dict[str, Any]) -> str:
         txt = str(item["texte"])
         if preprocess_fn is not None:
-            txt = preprocess_fn(txt, str(item.get("categorie", "mixte")))
+            res = preprocess_fn(txt, str(item.get("categorie", "mixte")))
+            if isinstance(res, dict):
+                txt = str(res.get("texte_canonicalise") or res.get("texte_propre") or txt)
+            else:
+                txt = str(res)
         return txt
 
     if mode == "text":

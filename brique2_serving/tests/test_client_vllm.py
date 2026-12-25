@@ -46,14 +46,15 @@ def test_formulaire_format_et_guided_json(tmp_path: Path) -> None:
     }
     msgs = [{"role": "user", "content": "Analyse la fonction."}]
 
+    reglages_actifs = charger_reglages()
     payload_simple = formulaire(msgs, type_demande="fonction")
     assert payload_simple["messages"] == msgs
-    assert payload_simple["temperature"] == pytest.approx(0.2)
-    assert payload_simple["top_p"] == pytest.approx(0.95)
+    assert payload_simple["temperature"] == pytest.approx(reglages_actifs["fonction"]["temperature"])
+    assert payload_simple["top_p"] == pytest.approx(reglages_actifs["fonction"]["top_p"])
     assert "response_format" not in payload_simple
 
     payload_json = formulaire(msgs, type_demande="agent_outil", schema_json=schema_agent)
-    assert payload_json["temperature"] == pytest.approx(0.1)
+    assert payload_json["temperature"] == pytest.approx(reglages_actifs["agent_outil"]["temperature"])
     assert payload_json["response_format"]["type"] == "json_schema"
     assert payload_json["response_format"]["json_schema"]["schema"] == schema_agent
 

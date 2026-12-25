@@ -1,9 +1,9 @@
 ---
-base_model: Qwen/Qwen2.5-Coder-7B-Instruct
+base_model: /content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija
 library_name: peft
 pipeline_tag: text-generation
 tags:
-- base_model:adapter:Qwen/Qwen2.5-Coder-7B-Instruct
+- base_model:adapter:/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija
 - lora
 - transformers
 ---

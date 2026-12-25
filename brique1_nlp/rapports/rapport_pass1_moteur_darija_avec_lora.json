@@ -1,0 +1,1644 @@
+{
+  "label": "moteur_darija_avec_lora",
+  "date": "2026-12-25 00:18",
+  "nb_problemes": 119,
+  "definition": "pass@1 = 1 génération greedy (T=0) par problème",
+  "resultats": {
+    "explication": {
+      "n": 39,
+      "pass@1": 0.692,
+      "ic95": [
+        0.536,
+        0.814
+      ],
+      "par_langue": {
+        "ar": {
+          "n": 10,
+          "pass@1": 0.8
+        },
+        "darija": {
+          "n": 9,
+          "pass@1": 0.111
+        },
+        "en": {
+          "n": 10,
+          "pass@1": 0.9
+        },
+        "fr": {
+          "n": 10,
+          "pass@1": 0.9
+        }
+      },
+      "score_heuristique_moyen": 0.615,
+      "taux_boucle": 0.0,
+      "taux_langue_conforme": 0.821,
+      "note": "pas de vérité terrain : contrôles automatiques, à compléter par relecture humaine"
+    },
+    "fonction": {
+      "n": 40,
+      "pass@1": 0.825,
+      "ic95": [
+        0.68,
+        0.913
+      ],
+      "par_langue": {
+        "ar": {
+          "n": 10,
+          "pass@1": 0.8
+        },
+        "darija": {
+          "n": 10,
+          "pass@1": 0.8
+        },
+        "en": {
+          "n": 10,
+          "pass@1": 0.8
+        },
+        "fr": {
+          "n": 10,
+          "pass@1": 0.9
+        }
+      }
+    },
+    "tests": {
+      "n": 40,
+      "pass@1": 0.3,
+      "ic95": [
+        0.181,
+        0.454
+      ],
+      "par_langue": {
+        "ar": {
+          "n": 10,
+          "pass@1": 0.0
+        },
+        "darija": {
+          "n": 10,
+          "pass@1": 0.1
+        },
+        "en": {
+          "n": 10,
+          "pass@1": 0.8
+        },
+        "fr": {
+          "n": 10,
+          "pass@1": 0.3
+        }
+      },
+      "passe_sur_code_juste": 0.3,
+      "detecte_le_bug": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": 239,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة absolute_gap(a, b) التي تُرجع ما يلي: الفرق المطلق بين a و b.",
+      "reponse": "الدالة هي:\n\n```python\ndef absolute_gap(a, b):\n    return abs(a - b)\n```\n\nوهي تُحسب الفرق المطلوب بين a و b."
+    },
+    {
+      "id": 254,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة file_extension(filename) التي تُرجع ما يلي: النص الموجود بعد آخر نقطة، أو سلسلة فارغة إذا لم توجد نقطة.",
+      "reponse": "## الحل\n\n```python\ndef file_extension(filename):\n    return filename.split(\".\")[-1] if \".\" in filename else \"\"\n```\n\n**ملاحظة:** لا تستخدم `filename.endswith(\".\")` لأنها ستكون خاطئة على \"file.\"."
+    },
+    {
+      "id": 251,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة sum_of_squares(numbers) التي تُرجع ما يلي: مجموع مربعات الأعداد.",
+      "reponse": "الدالة المطلوبة:\n\n```python\ndef sum_of_squares(numbers):\n    return sum(x**2 for x in numbers)\n```\n\nوهي تعطيني النتيجة الصحيحة لـ `sum_of_squares([1, 2, 3])` وهي `14`."
+    },
+    {
+      "id": 242,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة last_item(items) التي تُرجع ما يلي: العنصر الأخير، أو None إذا كانت القائمة فارغة.",
+      "reponse": "## الحل\n\n```python\ndef last_item(items):\n    if not items:\n        return None\n    else:\n        return items[-1]\n```"
+    },
+    {
+      "id": 245,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة count_vowels(word) التي تُرجع ما يلي: عدد حروف العلة في الكلمة دون مراعاة حالة الأحرف.",
+      "reponse": "## الحل\n\n```python\ndef count_vowels(word):\n    vowels = \"aeiou\"\n    return sum(1 for c in word.lower() if c in vowels)\n```\n\n**ملاحظة:** استخدمت `lower()` لتحويل الكلمة إلى صغيرين قبل التحقق من الحروف العلة."
+    },
+    {
+      "id": 266,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": false,
+      "detail": {},
+      "demande": "اكتب الدالة to_snake(label) التي تُرجع ما يلي: النص بأحرف صغيرة مع استبدال المسافات بشرطة سفلية.",
+      "reponse": "## الحل\n\n```python\ndef to_snake(label):\n    return label.lower().replace(\" \", \"_\")\n```"
+    },
+    {
+      "id": 236,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة is_adult(age) التي تُرجع ما يلي: هل العمر 18 سنة أو أكثر.",
+      "reponse": "## الحل\n\n```python\ndef is_adult(age):\n    return age >= 18\n```"
+    },
+    {
+      "id": 257,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": false,
+      "detail": {},
+      "demande": "اكتب الدالة clip_text(text, size) التي تُرجع ما يلي: النص مقتطعا إلى size حرفا على الأكثر.",
+      "reponse": "## الحل\n\n```python\ndef clip_text(text, size):\n    return text[:size] + \"...\" if len(text) > size else text\n```"
+    },
+    {
+      "id": 248,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة is_blank(text) التي تُرجع ما يلي: True إذا كان النص فارغا أو يحتوي على مسافات فقط.",
+      "reponse": "## الحل\n\n```python\ndef is_blank(text):\n    return not text.strip()\n```"
+    },
+    {
+      "id": 269,
+      "type": "fonction",
+      "langue": "ar",
+      "ok": true,
+      "detail": {},
+      "demande": "اكتب الدالة is_leap(year) التي تُرجع ما يلي: True إذا كانت السنة كبيسة.",
+      "reponse": "الدالة:\n\n```python\ndef is_leap(year):\n    if year % 400 == 0:\n        return True\n    elif year % 100 == 0:\n        return False\n    elif year % 4 == 0:\n        return True\n    else:\n        return False\n```\n\n**شرح:**  \n- السنة كاتكون كبيسة إذا كان رقمها قسماً على 400.  \n- أو إذا كان رقمها قسماً على 100 و غان كون من غير القسمة على 400.  \n- أو إذا كان رقمها قسماً على 4 و غير من غير القسمة على 100."
+    },
+    {
+      "id": 22,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction initiales(nom) li katrje3 les initiales en majuscules dyal koul kelma, par exemple 'sara el idrissi' kaywelli 'SEI'",
+      "reponse": "```python\ndef initiales(nom):\n    return ''.join([w[0].upper() for w in nom.split()])\n```"
+    },
+    {
+      "id": 64,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": false,
+      "detail": {},
+      "demande": "ktb liya fonction est_weekend(date_iso) li katrje3 True ila kan nhar sebt wla l7ed (la date au format 'AAAA-MM-JJ')",
+      "reponse": "```python\ndef is_weekend(date_iso):\n    return int(date_iso[6:]) in [6, 7]\n```"
+    },
+    {
+      "id": 70,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction filtrer_cles(d, cles) li katrje3 dictionnaire jdid fih ghir les clés li kaynin f la liste cles",
+      "reponse": "## Solution\n\n```python\ndef filtrer_cles(d, cles):\n    return {k: v for k, v in d.items() if k in cles}\n```\n\n**Explication :** khassha `d.items()` w 7la `cles` kaytchek."
+    },
+    {
+      "id": 55,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb fonction produit(nombres) li katrje3 l produit dyal koul l a3dad f la liste (1 ila kant la liste khawya)",
+      "reponse": "## Solution\n\n```python\ndef produit(nombres):\n    p = 1\n    for n in nombres:\n        p *= n\n    return p\n```\n\n**Note :** `p` kay9tchi `1` ma7alha."
+    },
+    {
+      "id": 35,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": false,
+      "detail": {},
+      "demande": "ktb fonction supprimer_espaces(texte) li katrje3 texte bla ga3 les espaces (espaces, tabulations w sauts de ligne)",
+      "reponse": "## Solution\n\n```python\ndef supprimer_espaces(texte):\n    return \"\".join(c for c in texte if c != \" \")\n```\n\n**Explication :** katjdid liste cha3ra `c` men `texte` 7la l condition `if c != \" \"` w katkhal3ha."
+    },
+    {
+      "id": 76,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction entier_ou_none(texte) li katrje3 l'entier ila kan texte yetsawer entier (b signe '-' optionnel), sinon None",
+      "reponse": "```python\ndef entier_ou_none(texte):\n    try:\n        return int(texte)\n    except ValueError:\n        return None\n```"
+    },
+    {
+      "id": 56,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction est_trie(liste) li katrje3 True ila kant la liste mrettba men sghir l kbir (les égalités sont permises)",
+      "reponse": "```python\ndef est_trie(l):\n    for i in range(len(l)-1):\n        if l[i] > l[i+1]:\n            return False\n    return True\n```"
+    },
+    {
+      "id": 20,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb fonction dernier_mot(phrase) li katrje3 akhir kelma f la phrase, wla chaîne vide ila kant la phrase khawya",
+      "reponse": "```python\ndef dernier_mot(phrase):\n    mots = phrase.split()\n    if len(mots) == 0:\n        return \"\"\n    else:\n        return mots[-1]\n```"
+    },
+    {
+      "id": 34,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction compter_mots(texte) li katrje3 ch7al mn kelma f texte (les mots mfarqin b les espaces)",
+      "reponse": "```python\ndef compter_mots(texte):\n    return len(texte.split())\n```\n\n**Note :** `texte.split()` ykhrj list of mots."
+    },
+    {
+      "id": 23,
+      "type": "fonction",
+      "langue": "darija",
+      "ok": true,
+      "detail": {},
+      "demande": "ktb liya fonction compter_pairs(nombres) li katrje3 ch7al mn 3adad zawji kayn f la liste",
+      "reponse": "## Solution\n\n```python\ndef compter_pairs(nombres):\n    return len([n for n in nombres if n % 2 == 0])\n```\n\n**Note :** `n % 2 == 0` menha l condition li khatkouna 3la 3adad zawi."
+    },
+    {
+      "id": 200,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function is_adult(age) that returns the age is 18 or more.",
+      "reponse": "Certainly! Below is the Python function `is_adult(age)` that checks if a given age is 18 or older:\n\n```python\ndef is_adult(age):\n    \"\"\"\n    Returns True if the age is 18 or older, otherwise False.\n    \n    :param age: The age to check (integer)\n    :return: Boolean indicating whether the person is an adult\n    \"\"\"\n    return age >= 18\n```\n\n### Example Usage:\n- `is_adult(20)` will return `True`.\n- `is_adult(17)` will return `False`.\n\nThis function simply compares the input `age` with 18 and returns `True` if it's 18 or above."
+    },
+    {
+      "id": 227,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function second_largest(numbers) that returns the second largest distinct value in the list.",
+      "reponse": "Here is a possible solution:\n\n```python\ndef second_largest(numbers):\n    if len(numbers) < 2:\n        raise ValueError(\"The list must contain at least two elements\")\n    first, second = float(\"-inf\"), float(\"-inf\")\n    for n in numbers:\n        if n > first:\n            second = first\n            first = n\n        elif first > n > second:\n            second = n\n    return second\n```\n\nThis algorithm iterates once over the input list and keeps track of the two largest values seen so far. If there are not enough distinct values, it raises an error."
+    },
+    {
+      "id": 206,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function last_item(items) that returns the last element, or None if the list is empty.",
+      "reponse": "Certainly! Below is the implementation of the `last_item` function:\n\n```python\ndef last_item(items):\n    if not items:\n        return None\n    return items[-1]\n```\n\n### Explanation:\n- The function checks if the list `items` is empty using `if not items`.\n  - If it is empty, it returns `None`.\n- If the list is not empty, it returns the last element using `items[-1]`.\n\nYou can test this function with different inputs to ensure it works correctly."
+    },
+    {
+      "id": 209,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function count_vowels(word) that returns the number of vowels in the word, ignoring case.",
+      "reponse": "Here is a possible solution:\n\n```python\ndef count_vowels(word):\n    \"\"\"Return the number of vowels in word.\"\"\"\n    vowels = \"aeiou\"\n    return sum(1 for c in word.lower() if c in vowels)\n```\n\nThe function uses a generator expression inside `sum()` to iterate over each character `c` in the lowercased version of `word`. If `c` is a vowel (i.e., it exists in the string `vowels`), then 1 is added to the total; otherwise, nothing is added. The result is the total number of vowels."
+    },
+    {
+      "id": 215,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function sum_of_squares(numbers) that returns the sum of the squares of the numbers.",
+      "reponse": "Certainly! Below is the Python function `sum_of_squares(numbers)` that calculates and returns the sum of the squares of the numbers in the list `numbers`.\n\n```python\ndef sum_of_squares(numbers):\n    \"\"\"\n    Returns the sum of the squares of the numbers in the list.\n\n    :param numbers: List of numbers.\n    :return: Sum of the squares of the numbers.\n    \"\"\"\n    return sum(x**2 for x in numbers)\n```\n\n### Explanation:\n- The function takes a list of numbers as input.\n- It uses a generator expression inside the built-in `sum()` function to compute the square of each number (`x**2`) and then sums them up.\n- Finally, it returns the computed sum.\n\n### Example Usage:\n```python\nprint(sum_of_squares([1, 2, 3]))  # Output: 14 (1 + 4 + 9)\nprint(sum_of_squares([-1, -2, -3]))  # Output: 14 (1 + 4 + 9)\nprint(sum_of_squares([]))  # Output: 0\n```\n\nThis function should work correctly for any list of numbers, including empty lists."
+    },
+    {
+      "id": 203,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function absolute_gap(a, b) that returns the absolute difference between a and b.",
+      "reponse": "Certainly! The function `absolute_gap` should return the absolute value of the difference between two numbers `a` and `b`. Here is how you can write it:\n\n```python\ndef absolute_gap(a, b):\n    return abs(a - b)\n```\n\n### Explanation:\n- `a - b` computes the difference between `a` and `b`.\n- `abs(...)` ensures that the result is non-negative.\n\n### Example Usage:\n```python\nprint(absolute_gap(5, 10))  # Output: 5\nprint(absolute_gap(10, 5))  # Output: 5\nprint(absolute_gap(-3, 2))  # Output: 5\n```\n\nThis function will correctly compute the absolute gap between any two numbers."
+    },
+    {
+      "id": 221,
+      "type": "fonction",
+      "langue": "en",
+      "ok": false,
+      "detail": {},
+      "demande": "Write the function clip_text(text, size) that returns the text cut to at most size characters.",
+      "reponse": "Certainly! Here is the function `clip_text`:\n\n```python\ndef clip_text(text, size):\n    if len(text) > size:\n        return text[:size] + \"...\"\n    else:\n        return text\n```\n\n### Explanation:\n- The function takes two arguments: `text` (the string to be clipped) and `size` (the maximum number of characters allowed).\n- If the length of `text` exceeds `size`, it returns the first `size` characters followed by an ellipsis (`...`).\n- Otherwise, it simply returns the original `text`.\n\n### Example Usage:\n```python\nprint(clip_text(\"Hello, world!\", 5))  # Output: \"Hello...\"\nprint(clip_text(\"Hi\", 10))            # Output: \"Hi\"\n```"
+    },
+    {
+      "id": 212,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function is_blank(text) that returns True if the text is empty or contains only spaces.",
+      "reponse": "Here is the solution:\n\n```python\ndef is_blank(text):\n    return not text.strip()\n```\n\nThe `strip()` method removes leading and trailing spaces, so if the result is an empty string, it means that the input was either empty or contained only spaces."
+    },
+    {
+      "id": 230,
+      "type": "fonction",
+      "langue": "en",
+      "ok": false,
+      "detail": {},
+      "demande": "Write the function to_snake(label) that returns the label in lowercase with spaces replaced by underscores.",
+      "reponse": "Certainly! Below is the function `to_snake` that converts a given label into snake_case:\n\n```python\ndef to_snake(label: str) -> str:\n    return label.replace(\" \", \"_\").lower()\n```\n\n### Explanation:\n1. **Replace spaces with underscores**: The `replace(\" \", \"_\")` method replaces all spaces in the input string with underscores.\n2. **Convert to lowercase**: The `lower()` method ensures that the entire string is in lowercase.\n\n### Example Usage:\n```python\nprint(to_snake(\"Hello World\"))  # Output: \"hello_world\"\nprint(to_snake(\"Python3.8\"))    # Output: \"python3_8\"\n```\n\nThis function will handle any string, replacing spaces with underscores and converting everything to lowercase."
+    },
+    {
+      "id": 218,
+      "type": "fonction",
+      "langue": "en",
+      "ok": true,
+      "detail": {},
+      "demande": "Write the function file_extension(filename) that returns the text after the last dot, or an empty string if there is no dot.",
+      "reponse": "Here is a solution:\n\n```python\ndef file_extension(filename):\n    parts = filename.split('.')\n    if len(parts) == 1:\n        return ''\n    else:\n        return parts[-1]\n```\n\nThe `split` method splits the string into a list of substrings separated by dots. If there are no dots, the list will have only one element. The extension is then the last element in the list."
+    },
+    {
+      "id": 33,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris est_email_du_domaine(adresse, domaine) qui renvoie True si l'adresse se termine par '@' suivi du domaine, sans tenir compte de la casse.",
+      "reponse": "Voici une solution simple :\n\n```python\ndef est_email_du_domaine(adresse, domaine):\n    return adresse.lower().endswith(f\"@{domaine.lower()}\")\n```\n\nExplications :\n- `lower()` convertit les deux parties en minuscules.\n- `endswith()` vérifie que le suffixe exact correspond.\n- On ajoute un @ entre les deux parties.\n\nCela fonctionne avec des domaines différents comme \"gmail.com\" et \"GMAIL.COM\"."
+    },
+    {
+      "id": 43,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris remplacer_mots(texte, ancien, nouveau) qui remplace chaque mot entier égal à ancien par nouveau (mots séparés par des espaces, la casse compte).",
+      "reponse": "```python\ndef remplacer_mots(texte, ancien, nouveau):\n    return \" \".join(nouveau if mot == ancien else mot for mot in texte.split())\n```"
+    },
+    {
+      "id": 13,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris tronquer_titre(titre, longueur) : si le titre dépasse longueur caractères, renvoie ses longueur-3 premiers caractères suivis de '...' ; sinon renvoie le titre tel quel.",
+      "reponse": "## Solution\n\n```python\ndef tronquer_titre(titre, longueur):\n    if len(titre) > longueur:\n        return titre[:longueur - 3] + \"...\"\n    else:\n        return titre\n```"
+    },
+    {
+      "id": 16,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris compter_voyelles(texte) qui renvoie le nombre de voyelles (a, e, i, o, u) du texte, sans tenir compte de la casse.",
+      "reponse": "```python\ndef compter_voyelles(texte):\n    return sum(1 for c in texte.lower() if c in \"aeiou\")\n```"
+    },
+    {
+      "id": 71,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris somme_valeurs(d) qui renvoie la somme des valeurs numériques d'un dictionnaire (0 s'il est vide).",
+      "reponse": "```python\ndef somme_valeurs(d):\n    return sum(d.values()) if d else 0\n```"
+    },
+    {
+      "id": 44,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris inverser_mots(phrase) qui renvoie la phrase avec l'ordre des mots inversé (les mots restent inchangés).",
+      "reponse": "```python\ndef inverser_mots(phrase):\n    return \" \".join(phrase.split()[::-1])\n```"
+    },
+    {
+      "id": 72,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris cle_du_max(d) qui renvoie la clé associée à la plus grande valeur d'un dictionnaire, ou None s'il est vide.",
+      "reponse": "Voici une implémentation de `cle_du_max` :\n\n```python\ndef cle_du_max(d):\n    if not d:\n        return None\n    else:\n        return max(d, key=d.get)\n```\n\n### Explication\n\n- La fonction vérifie d'abord si le dictionnaire est vide.\n- Dans le cas où il y a des éléments, elle utilise `max` avec l'argument `key=d.get`, ce qui permet de chercher la clé associée à la plus grande valeur du dictionnaire."
+    },
+    {
+      "id": 54,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris compter_positifs(nombres) qui renvoie le nombre d'éléments strictement positifs de la liste.",
+      "reponse": "Voici une solution :\n\n```python\ndef compter_positifs(nombres):\n    \"\"\"Compte les éléments strictement positifs.\"\"\"\n    return sum(1 for x in nombres if x > 0)\n```\n\nExplication : on parcourt la liste et chaque fois qu'un élément est positif, on ajoute 1 à la somme."
+    },
+    {
+      "id": 8,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": false,
+      "detail": {},
+      "demande": "Écris formater_ticket(ticket) qui renvoie la chaîne \"#<id> - <titre> [<statut>]\".",
+      "reponse": "```python\ndef formater_ticket(ticket):\n    return f\"#<{ticket.id}> - {ticket.titre} [{'ouvert' if ticket.statut else 'fermé'}]\"\n```"
+    },
+    {
+      "id": 62,
+      "type": "fonction",
+      "langue": "fr",
+      "ok": true,
+      "detail": {},
+      "demande": "Écris n_premiers_pairs(n) qui renvoie la liste des n premiers entiers pairs positifs ou nuls : [0, 2, 4, ...].",
+      "reponse": "Voici une solution possible :\n\n```python\ndef n_premiers_pairs(n):\n    return list(range(0, 2 * n, 2))\n```\n\nExplications :\n- range(0, 2 * n, 2) génère les n premiers multiples de 2.\n- list() transforme le générateur en liste."
+    },
+    {
+      "id": 240,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef absolute_gap(a, b):\n    return abs(a - b)\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `10`, `-5`\n\n**النتيجة المتوقعة:** `15`\n\n**التفسير:** يجب أن تكون النتيجة دائماً موجبة."
+    },
+    {
+      "id": 264,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef second_largest(numbers):\n    return sorted(set(numbers))[-2]\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `[1, 3, 5, 7]`  \n**النتيجة المتوقعة:** `5`  \n\n## الاختبار الثاني\n\n**الإدخال:** `[1, 1, 1, 1]`  \n**النتيجة المتوقعة:** `1`  \n\n## الاختبار الثالث\n\n**الإدخال:** `[]`  \n**الخطأ المتوقع:** `ValueError`"
+    },
+    {
+      "id": 258,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef clip_text(text, size):\n    return text[:size]\n```",
+      "reponse": "## الاختبار الأول\n\n**النصيحة:** تحقق من الحالة الخاصة حيث يكون النص أقل من الحجم.\n\n**الاختبار:** \n```python\nassert clip_text(\"hello\", 10) == \"hello\"\n```\n\n## الاختبار الثاني\n\n**النصيحة:** تحقق من الحالة الأساسية حيث يكون الحجم أكبر من طول النص.\n\n**الاختبار:** \n```python\nassert clip_text(\"hello\", 2) == \"he\"\n```"
+    },
+    {
+      "id": 261,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef all_positive(numbers):\n    return all(n > 0 for n in numbers)\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `[]`\n\n**النتيجة المتوقعة:** `True`\n\n**التفسير:** الدالة لا تمر على أي رقم في القائمة، لذا `all` يرجع `True`.\n\n## الاختبار الثاني\n\n**الإدخال:** `[1, -2]`\n\n**النتيجة المتوقعة:** `False`\n\n**التفسير:** `-2` ليس أكبر من الصفر."
+    },
+    {
+      "id": 246,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef count_vowels(word):\n    return sum(c in 'aeiou' for c in word.lower())\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `\"hello\"`  \n**التوقع:** `2`  \n\n## الاختبار الثاني\n\n**الإدخال:** `\"HELLO\"`  \n**التوقع:** `2`  \n\n## الاختبار الثالث\n\n**الإدخال:** `\"12345\"`  \n**التوقع:** `0`"
+    },
+    {
+      "id": 270,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```",
+      "reponse": "## الاختبارات\n\n```python\nassert not is_leap(2019)\nassert is_leap(2020)\nassert not is_leap(1700)\nassert is_leap(2000)\n```"
+    },
+    {
+      "id": 237,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef is_adult(age):\n    return age >= 18\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `20`\n\n**النتيجة المتوقعة:** `True`\n\n**التفسير:** لأن `20` أكبر أو يساوي `18`، فإن الدالة ترجع `True`.\n\n## الاختبار الثاني\n\n**الإدخال:** `17.5`\n\n**النتيجة المتوقعة:** `False`\n\n**التفسير:** لأن `17.5` أقل من `18`، فإن الدالة ترجع `False`."
+    },
+    {
+      "id": 243,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef last_item(items):\n    return items[-1] if items else None\n```",
+      "reponse": "## الاختبارات\n\n```python\nassert last_item([1, 2, 3]) == 3\nassert last_item([]) is None\n```"
+    },
+    {
+      "id": 255,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef file_extension(filename):\n    return filename.rsplit('.', 1)[1] if '.' in filename else ''\n```",
+      "reponse": "## الاختبارات\n\n```python\nassert file_extension('a.txt') == 'txt'\nassert file_extension('b.c.d.e') == 'e'\nassert file_extension('noext') == ''\nassert file_extension('.hidden') == 'hidden'\n```"
+    },
+    {
+      "id": 252,
+      "type": "tests",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "اكتب اختبارات لهذه الدالة وتحقق من القيمة التي تعيدها.\n```python\ndef sum_of_squares(numbers):\n    return sum(n * n for n in numbers)\n```",
+      "reponse": "## الاختبار الأول\n\n**الإدخال:** `[]`\n\n**النتيجة المتوقعة:** `0`\n\n**التفسير:** دالة `sum_of_squares` تجمع الأرقام المربعة في القائمة. إذا كانت القائمة فارغة، فإن الناتج هو `0`.\n\n## الاختبار الثاني\n\n**الإدخال:** `[1, 2, 3]`\n\n**النتيجة المتوقعة:** `14`\n\n**التفسير:** `1^2 + 2^2 + 3^2 = 14`."
+    },
+    {
+      "id": 126,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal somme_si\n```python\ndef somme_si(nombres, seuil):\n    return sum(n for n in nombres if n > seuil)\n```",
+      "reponse": "## Cas normal\n\n```python\nassert somme_si([1, 2, 3], 2) == 3\n```\n\n## Cas limite\n\n```python\nassert somme_si([], 0) == 0\n```"
+    },
+    {
+      "id": 81,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal statut_valide\n```python\ndef statut_valide(statut):\n    return statut in (\"ouvert\", \"en_cours\", \"ferme\")\n```",
+      "reponse": "## Cas positif\n\n- **Entrée** : `\"ouvert\"`\n- **Sortie attendue** : `True`\n- **Commentaire** : Le statut est valide.\n\n## Cas négatif\n\n- **Entrée** : `\"bloque\"`\n- **Sortie attendue** : `False`\n- **Commentaire** : Le statut n'est pas valide."
+    },
+    {
+      "id": 92,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb les tests l somme_chiffres\n```python\ndef somme_chiffres(n):\n    return sum(int(c) for c in str(abs(n)))\n```",
+      "reponse": "## Cas positif\n\n- **Entrée** : `12345`\n- **Sortie attendue** : `15`\n- **Explication** : La somme des chiffres est `1 + 2 + 3 + 4 + 5 = 15`.\n\n## Cas négatif\n\n- **Entrée** : `-9876`\n- **Sortie attendue** : `30`\n- **Explication** : La somme des chiffres est `9 + 8 + 7 + 6 = 30`."
+    },
+    {
+      "id": 85,
+      "type": "tests",
+      "langue": "darija",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal priorite_texte\n```python\ndef priorite_texte(priorite):\n    textes = {1: \"critique\", 2: \"haute\", 3: \"moyenne\", 4: \"basse\"}\n    return textes.get(priorite, \"inconnue\")\n```",
+      "reponse": "## Les tests\n\n```python\ndef test_priorite_texte():\n    assert priorite_texte(1) == \"critique\"\n    assert priorite_texte(2) == \"haute\"\n    assert priorite_texte(3) == \"moyenne\"\n    assert priorite_texte(4) == \"basse\"\n    assert priorite_texte(5) == \"inconnue\"\n```"
+    },
+    {
+      "id": 116,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb les tests dyal est_hexadecimal\n```python\ndef est_hexadecimal(texte):\n    return texte != \"\" and all(c in \"0123456789abcdefABCDEF\" for c in texte)\n```",
+      "reponse": "## Cas positif\n\n- **Entrée** : `\"1a2b\"`\n- **Sortie attendue** : `True`\n- **Explication** : La chaîne est non vide et tous les caractères sont des chiffres ou des lettres de l'alphabet hexadécimal.\n\n## Cas négatif\n\n- **Entrée** : `\"1a2g\"`\n- **Sortie attendue** : `False`\n- **Explication** : La chaîne contient un caractère qui n'est pas dans l'ensemble autorisé."
+    },
+    {
+      "id": 121,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "3tini les tests dyal minutes_vers_hhmm\n```python\ndef minutes_vers_hhmm(minutes):\n    return f\"{minutes // 60:02d}:{minutes % 60:02d}\"\n```",
+      "reponse": "## Solution\n\n```python\ndef minutes_vers_hhmm(minutes):\n    return f\"{minutes // 60:02d}:{minutes % 60:02d}\"\n```"
+    },
+    {
+      "id": 113,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal trimestre\n```python\ndef trimestre(mois):\n    return (mois - 1) // 3 + 1\n```",
+      "reponse": "## Cas normal\n\n```python\nassert trimestre(1) == 1\nassert trimestre(2) == 1\nassert trimestre(3) == 1\nassert trimestre(4) == 2\nassert trimestre(6) == 2\nassert trimestre(7) == 3\n```"
+    },
+    {
+      "id": 102,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb les tests l prix_ttc\n```python\ndef prix_ttc(ht, taux=0.2):\n    return round(ht * (1 + taux), 2)\n```",
+      "reponse": "## Cas normal\n\n- **Entrée** : `30`\n- **Attendu** : `36.0`\n\n## Cas limite\n\n- **Entrée** : `0`\n- **Attendu** : `0.0`"
+    },
+    {
+      "id": 100,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal est_majeur\n```python\ndef est_majeur(age):\n    return age >= 18\n```",
+      "reponse": "```python\nimport est_majeur\n\nclass TestEstMajeur(unittest.TestCase):\n    def test_est_majeur(self):\n        self.assertTrue(est_majeur(20))\n        self.assertFalse(est_majeur(17))\n```"
+    },
+    {
+      "id": 96,
+      "type": "tests",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "ktb liya les tests dyal derniers_n\n```python\ndef derniers_n(elements, n):\n    if n <= 0:\n        return []\n    return elements[-n:]\n```",
+      "reponse": "## Cas normal\n\n```python\nassert derniers_n([1, 2, 3], 2) == [2, 3]\nassert derniers_n([\"a\"], 1) == [\"a\"]\nassert derniers_n([], 5) == []\n```"
+    },
+    {
+      "id": 204,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef absolute_gap(a, b):\n    return abs(a - b)\n```",
+      "reponse": "```python\nimport pytest\n\n@pytest.mark.parametrize(\"a,b,expected\", [\n    (10, 5, 5),\n    (-2, 3, 5),\n    (4.5, 4.5, 0),\n])\ndef test_absolute_gap(a, b, expected):\n    assert absolute_gap(a, b) == expected\n```"
+    },
+    {
+      "id": 219,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef file_extension(filename):\n    return filename.rsplit('.', 1)[1] if '.' in filename else ''\n```",
+      "reponse": "```python\ndef test_file_extension():\n    assert file_extension('test.txt') == 'txt'\n    assert file_extension('test.') == ''\n    assert file_extension('test') == ''\n    assert file_extension('.hidden') == 'hidden'\n```"
+    },
+    {
+      "id": 222,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef clip_text(text, size):\n    return text[:size]\n```",
+      "reponse": "```python\nimport pytest\n\n@pytest.mark.parametrize(\"text,size,expected\", [\n    (\"hello world\", 5, \"hello\"),\n    (\"hello world\", 100, \"hello world\"),\n    (\"\", 5, \"\"),\n])\ndef test_clip_text(text, size, expected):\n    assert clip_text(text, size) == expected\n```"
+    },
+    {
+      "id": 210,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef count_vowels(word):\n    return sum(c in 'aeiou' for c in word.lower())\n```",
+      "reponse": "```python\nimport pytest\n\n@pytest.mark.parametrize('word, expected', [\n    ('hello', 2),\n    ('world', 1),\n    ('AEIOU', 5),\n    ('', 0),\n])\ndef test_count_vowels(word, expected):\n    assert count_vowels(word) == expected\n```"
+    },
+    {
+      "id": 234,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```",
+      "reponse": "```python\nimport pytest\nfrom is_leap import *\n\n@pytest.mark.parametrize(\"year, expected\", [\n    (2000, True),\n    (1900, False),\n    (2023, False),\n    (2024, True),\n])\ndef test_is_leap(year, expected):\n    assert is_leap(year) == expected\n```"
+    },
+    {
+      "id": 225,
+      "type": "tests",
+      "langue": "en",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef all_positive(numbers):\n    return all(n > 0 for n in numbers)\n```",
+      "reponse": "```python\nimport all_positive\n\nclass TestAllPositive:\n    def test_empty(self):\n        assert all_positive([])\n\n    def test_one_negative(self):\n        assert not all_positive([1, -2])\n\n    def test_all_positive(self):\n        assert all_positive([1, 2])\n```"
+    },
+    {
+      "id": 213,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef is_blank(text):\n    return text.strip() == ''\n```",
+      "reponse": "```python\nimport pytest\nfrom is_blank import *\n\n@pytest.mark.parametrize(\"text, expected\", [\n    (\"\", True),\n    (\" \", True),\n    (\"\\t\", True),\n    (\"a\", False),\n    (\" a \", False),\n])\ndef test_is_blank(text, expected):\n    assert is_blank(text) == expected\n```"
+    },
+    {
+      "id": 216,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef sum_of_squares(numbers):\n    return sum(n * n for n in numbers)\n```",
+      "reponse": "```python\nimport pytest\n\n\n@pytest.mark.parametrize(\"numbers, expected\", [([], 0), ([1], 1), ([2, 3], 13)])\ndef test_sum_of_squares(numbers, expected):\n    assert sum_of_squares(numbers) == expected\n```"
+    },
+    {
+      "id": 228,
+      "type": "tests",
+      "langue": "en",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef second_largest(numbers):\n    return sorted(set(numbers))[-2]\n```",
+      "reponse": "```python\nimport second_largest\n\nclass TestSecondLargest(unittest.TestCase):\n    def test_second_largest(self):\n        self.assertEqual(second_largest([1, 2, 3]), 2)\n        self.assertEqual(second_largest([4, 5, 6, 7]), 6)\n        self.assertEqual(second_largest([-10, -9, -8]), -9)\n        with self.assertRaises(ValueError):\n            second_largest([1])\n        with self.assertRaises(ValueError):\n            second_largest([])\n```"
+    },
+    {
+      "id": 207,
+      "type": "tests",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Write the tests for this function and check what it returns.\n```python\ndef last_item(items):\n    return items[-1] if items else None\n```",
+      "reponse": "```python\ndef test_last_item():\n    assert last_item([1, 2, 3]) == 3\n    assert last_item([]) is None\n    assert last_item([\"a\", \"b\"]) == \"b\"\n```"
+    },
+    {
+      "id": 82,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de pourcentage.\n```python\ndef pourcentage(partie, total):\n    if total == 0:\n        return 0\n    return round(100 * partie / total)\n```",
+      "reponse": "## Cas normal\n\n- **Input** : `pourcentage(3, 9)`\n- **Output** : `33`\n- **Explication** : `3/9 = 0.333...`, arrondi à l'entier.\n\n## Total nul\n\n- **Input** : `pourcentage(2, 0)`\n- **Output** : `0`\n- **Explication** : Division par zéro, retourne `0`."
+    },
+    {
+      "id": 94,
+      "type": "tests",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Écris des tests pour ajouter_commentaire.\n```python\ndef ajouter_commentaire(ticket, auteur, texte):\n    ticket.setdefault(\"commentaires\", []).append({\"auteur\": auteur, \"texte\": texte})\n    return ticket\n```",
+      "reponse": "```python\nimport pytest\nfrom ajouter_commentaire import *\n\n@pytest.mark.parametrize(\n    \"ticket,auteur,texte,attendu\",\n    [\n        ({\"id\": 1}, \"Alice\", \"Très important.\", {\"id\": 1, \"commentaires\": [{\"auteur\": \"Alice\", \"texte\": \"Très important.\"}]}),\n        (\n            {\"id\": 2, \"commentaires\": [{\"auteur\": \"Bob\", \"texte\": \"Un peu moins important.\"}]},\n            \"Alice\",\n            \"Très important.\",\n            {\n                \"id\": 2,\n                \"commentaires\": [\n                    {\"auteur\": \"Bob\", \"texte\": \"Un peu moins important.\"},\n                    {\"auteur\": \"Alice\", \"texte\": \"Très important.\"},\n                ],\n            },\n        ),\n    ],\n)\ndef test_ajouter_commentaire(ticket, auteur, texte, attendu):\n    assert ajouter_commentaire(ticket, auteur, texte) == attendu\n```"
+    },
+    {
+      "id": 145,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris des tests pour bornes.\n```python\ndef bornes(nombres):\n    if not nombres:\n        return None\n    return (min(nombres), max(nombres))\n```",
+      "reponse": "## Cas normal\n\n- **Entrée** : `[1, 2, 3]`\n  - **Vérification** : La fonction retourne bien `(1, 3)`.\n\n- **Entrée** : `[-5, 0, 5]`\n  - **Vérification** : La fonction retourne bien `(-5, 5)`.\n\n## Cas limite\n\n- **Entrée** : `[]`\n  - **Vérification** : La fonction retourne bien `None`.\n\n- **Entrée** : `[42]`\n  - **Vérification** : La fonction retourne bien `(42, 42)`."
+    },
+    {
+      "id": 144,
+      "type": "tests",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de fahrenheit_en_celsius.\n```python\ndef fahrenheit_en_celsius(f):\n    return round((f - 32) * 5 / 9, 1)\n```",
+      "reponse": "```python\nimport pytest\nfrom fahrenheit_en_celsius import *\n\n@pytest.mark.parametrize(\"f, c\", [(32, 0), (212, 100), (68, 20)])\ndef test_fahrenheit_en_celsius(f, c):\n    assert fahrenheit_en_celsius(f) == c\n```"
+    },
+    {
+      "id": 112,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de peut_reouvrir.\n```python\ndef peut_reouvrir(ticket):\n    return ticket.get(\"statut\") == \"ferme\" and ticket.get(\"reouvertures\", 0) < 2\n```",
+      "reponse": "```python\nclass TestPeutReouvrir(unittest.TestCase):\n    def test_ticket_ferme(self):\n        self.assertTrue(peut_reouvrir({\"statut\": \"ferme\"}))\n\n    def test_ticket_ouverte(self):\n        self.assertFalse(peut_reouvrir({\"statut\": \"ouverte\"}))\n\n    def test_deux_reouverts(self):\n        self.assertFalse(peut_reouvrir({\"statut\": \"ferme\", \"reouvertures\": 2}))\n\n    def test_un_reouvert(self):\n        self.assertTrue(peut_reouvrir({\"statut\": \"ferme\", \"reouvertures\": 1}))\n```"
+    },
+    {
+      "id": 135,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de max_consecutifs.\n```python\ndef max_consecutifs(liste):\n    meilleur = courant = 0\n    precedent = object()\n    for x in liste:\n        courant = courant + 1 if x == precedent else 1\n        meilleur = max(meilleur, courant)\n        precedent = x\n    return meilleur\n```",
+      "reponse": "```python\nclass TestMaxConsecutifs(unittest.TestCase):\n    def test_vide(self):\n        self.assertEqual(max_consecutifs([]), 0)\n\n    def test_un_element(self):\n        self.assertEqual(max_consecutifs([42]), 1)\n\n    def test_egaux(self):\n        self.assertEqual(max_consecutifs([3, 3, 3]), 3)\n\n    def test_mixte(self):\n        self.assertEqual(max_consecutifs([1, 2, 2, 3, 3, 3, 1]), 3)\n```"
+    },
+    {
+      "id": 131,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de indice_dernier_pair.\n```python\ndef indice_dernier_pair(nombres):\n    for i in range(len(nombres) - 1, -1, -1):\n        if nombres[i] % 2 == 0:\n            return i\n    return -1\n```",
+      "reponse": "## Cas normal\n\n- **Input** : `[3, 5, 7, 8, 9]`\n  - La fonction parcourt le tableau de droite à gauche.\n  - Le dernier élément pair est `8`, donc l'**output** doit être `3`.\n- **Input** : `[3, 5, 7, 9]`\n  - Aucun élément pair, donc l'**output** doit être `-1`."
+    },
+    {
+      "id": 129,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de tronquer_decimales.\n```python\ndef tronquer_decimales(x, n):\n    facteur = 10 ** n\n    return int(x * facteur) / facteur\n```",
+      "reponse": "## Cas normal\n\n- `x=3.456789`, `n=2` : doit retourner `3.45`\n- `x=-3.456789`, `n=2` : doit retourner `-3.45`\n\n## Cas limite\n\n- `x=0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": 139,
+      "type": "tests",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "ok_juste": true,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de transition_autorisee.\n```python\nAUTORISEES = {\"ouvert\": {\"en_cours\", \"ferme\"}, \"en_cours\": {\"ouvert\", \"ferme\"}, \"ferme\": set()}\n\ndef transition_autorisee(ancien, nouveau):\n    return nouveau in AUTORISEES.get(ancien, set())\n```",
+      "reponse": "```python\nimport pytest\nfrom transition_autorisee import *\n\n@pytest.mark.parametrize(\n    \"ancien,nouveau,attendu\",\n    [\n        (\"ouvert\", \"en_cours\", True),\n        (\"ouvert\", \"ferme\", True),\n        (\"en_cours\", \"ouvert\", True),\n        (\"en_cours\", \"ferme\", True),\n        (\"ferme\", \"ouvert\", False),\n        (\"ferme\", \"en_cours\", False),\n        (\"ferme\", \"ferme\", False),\n        (\"inconnu\", \"ouvert\", False),\n    ],\n)\ndef test_transition_autorisee(ancien, nouveau, attendu):\n    assert transition_autorisee(ancien, nouveau) == attendu\n```"
+    },
+    {
+      "id": 110,
+      "type": "tests",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "ok_juste": false,
+        "ko_faux": true
+      },
+      "demande": "Écris les tests de enlever_doublons_consecutifs.\n```python\ndef enlever_doublons_consecutifs(liste):\n    resultat = []\n    for x in liste:\n        if not resultat or resultat[-1] != x:\n            resultat.append(x)\n    return resultat\n```",
+      "reponse": "```python\nclass TestEnleverDoublonsConsecutifs(unittest.TestCase):\n    def test_liste_vide(self):\n        self.assertEqual(enlever_doublons_consecutifs([]), [])\n\n    def test_sans_doublon(self):\n        self.assertEqual(enlever_doublons_consecutifs([1, 2, 3]), [1, 2, 3])\n\n    def test_avec_doublon(self):\n        self.assertEqual(\n            enlever_doublons_consecutifs([1, 1, 2, 2, 3, 3]), [1, 2, 3]\n        )\n```"
+    },
+    {
+      "id": 241,
+      "type": "explication",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": false,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.0
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef absolute_gap(a, b):\n    return abs(a - b)\n```",
+      "reponse": "الدالة `absolute_gap` تقوم بحساب الفرق المطلق بين رقمين."
+    },
+    {
+      "id": 265,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.8
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef second_largest(numbers):\n    return sorted(set(numbers))[-2]\n```",
+      "reponse": "الدالة `second_largest` تقوم بإيجاد ثاني أكبر رقم في قائمة الأرقام. وظيفة `set()` تساعد على إزالة القيم المكررة، ثم `sorted()` ترتيبها ويكون آخر عنصر هو الأكبر. بعد ذلك نرجع العنصر قبل الأخير وهو ثاني أكبر."
+    },
+    {
+      "id": 262,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef all_positive(numbers):\n    return all(n > 0 for n in numbers)\n```",
+      "reponse": "الدالة `all_positive` تتحقق من أن جميع العناصر في القائمة `numbers` موجبة. وينفي الـ `all` إذا كان هناك رقم واحد أو أكثر غير موجب."
+    },
+    {
+      "id": 253,
+      "type": "explication",
+      "langue": "ar",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": false,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.0
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef sum_of_squares(numbers):\n    return sum(n * n for n in numbers)\n```",
+      "reponse": "الدالة `sum_of_squares` تقوم بحساب مجموع الربعات لكل رقم في القائمة."
+    },
+    {
+      "id": 268,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef to_snake(label):\n    return label.strip().lower().replace(' ', '_')\n```",
+      "reponse": "الدالة `to_snake` تقوم بتحويل النص من \"camelCase\" إلى \"snake_case\". وظيفتها هي استبدال المسافات بين الكلمات بـ `_` وتحويلها لـ lower case."
+    },
+    {
+      "id": 244,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef last_item(items):\n    return items[-1] if items else None\n```",
+      "reponse": "الدالة `last_item` تقوم بإرجاع آخر عنصر في قائمة `items`. إذا كانت القائمة فارغة، فإنها ترجع `None`."
+    },
+    {
+      "id": 247,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef count_vowels(word):\n    return sum(c in 'aeiou' for c in word.lower())\n```",
+      "reponse": "الدالة `count_vowels` تقوم بحساب عدد الأحرف المهمة في الكلمة. ونتا تضيفها لـ `sum` إذا كانت حرفًا من \"aeiou\" (الألفات الصغيرة)."
+    },
+    {
+      "id": 259,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef clip_text(text, size):\n    return text[:size]\n```",
+      "reponse": "الدالة `clip_text` تقوم بقطع النص إلى الحجم المحدد. ونتا تحصل على أول `size` من البداية حتى نهاية النص."
+    },
+    {
+      "id": 250,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef is_blank(text):\n    return text.strip() == ''\n```",
+      "reponse": "الدالة `is_blank` تتحقق من أن النص `text` فارغ أو يحتوي على مسافات فقط. وظيفة `strip()` تُزيل المسافات من الطرفين، ثم نتأكد من أن النتيجة فارغة."
+    },
+    {
+      "id": 238,
+      "type": "explication",
+      "langue": "ar",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "اشرح ماذا تفعل هذه الدالة.\n```python\ndef is_adult(age):\n    return age >= 18\n```",
+      "reponse": "الدالة `is_adult` تتحقق من أن عمر الشخص أكبر أو يساوي 18. إذا كان الأمر كذلك، فإنها ترجع `True`، وإلا `False`."
+    },
+    {
+      "id": 182,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": false,
+          "longueur_ok": false,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.0
+      },
+      "demande": "3awnni nfhem chno katdir had la fonction\n```python\ndef texte_vers_booleen(texte):\n    return texte.strip().lower() in (\"oui\", \"true\", \"1\", \"yes\")\n```",
+      "reponse": "## Chkher 7al\n\n`texte_vers_booleen` tchekh l `texte` w t5alel `True` kaynou `False`."
+    },
+    {
+      "id": 176,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": false,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.75
+      },
+      "demande": "fhemni had le code, chno kaydir ?\n```python\ndef lire_priorite(valeur):\n    try:\n        return int(valeur)\n    except (TypeError, ValueError):\n        return 3\n```",
+      "reponse": "Had la fonction ma9loum l `try` w `except`. Ma9touni katnaw7ch bezzaf l `TypeError` wa7la `ValueError`, men kayhandekha l `int()` ghadi khatman. L `except` ma9touni katkhedmaw 3."
+    },
+    {
+      "id": 168,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": false,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.8
+      },
+      "demande": "chreh liya chno katdir had la fonction\n```python\ndef grouper_par_taille(mots):\n    groupes = {}\n    for m in mots:\n        groupes.setdefault(len(m), []).append(m)\n    return groupes\n```",
+      "reponse": "`grouper_par_taille` katgroupi les mots selon ta3rriha. `groupes` 7alik dictionnaire kayt9awel li ana kathra mot katkhedma fiha lta3allim. `setdefault` kat9awel len(m) wakha lkey, akhrin case kat9awel list khali. `append` katfihom leh mot katwajd fih."
+    },
+    {
+      "id": 197,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": false,
+          "langue_conforme": false,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.533
+      },
+      "demande": "chno kadir had la fonction ?\n```python\ndef kayn_doublon(liste):\n    return len(liste) != len(set(liste))\n```",
+      "reponse": "Had la fonction 3la l liste kay7khom 3la doublon. Ma9raha katgoul list w set, ma9raha katgoul len() 3la l liste w set. Mawjouda doublon? 3la len() 2acher."
+    },
+    {
+      "id": 154,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": false,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.55
+      },
+      "demande": "chreh liya chno katdir had la fonction\n```python\ndef rotation_liste(elements, k):\n    if not elements:\n        return elements\n    k %= len(elements)\n    return elements[k:] + elements[:k]\n```",
+      "reponse": "`rotation_liste` kaytjib list w `k` ta9er 3la bghiti. Ha7ssen ma3a `k=0` w ma3a `k=len(elements)` kaytjib l'original."
+    },
+    {
+      "id": 163,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": false,
+          "langue_conforme": false,
+          "longueur_ok": false,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.0
+      },
+      "demande": "fhemni had le code, chno kaydir ?\n```python\ndef nombre_distincts(elements):\n    return len(set(elements))\n```",
+      "reponse": "Had la fonction ma3loum 7ssen l `set` w `len`. Ma9alma 7la list kaytchawer 3lih."
+    },
+    {
+      "id": 198,
+      "type": "explication",
+      "langue": "darija",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "chreh liya had le code\n```python\ndef deuxieme(liste):\n    return liste[1] if len(liste) > 1 else None\n```",
+      "reponse": "Had la fonction `deuxieme` ma3la list w t7awel l element li kayt9aloum. Ma3loum kaydakhel index 1, ghadi kana khass. W achno katkhedma `None`."
+    },
+    {
+      "id": 164,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": false,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.55
+      },
+      "demande": "3awnni nfhem chno katdir had la fonction\n```python\ndef inverser_dictionnaire(d):\n    return {valeur: cle for cle, valeur in d.items()}\n```",
+      "reponse": "## Chouf\n\n`inverser_dictionnaire` katgir `d` w khatma `{valeur: cle}`. Ma 7ssen kaytchawwla `d` kaykhrj ma9a `None`."
+    },
+    {
+      "id": 199,
+      "type": "explication",
+      "langue": "darija",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": false,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.55
+      },
+      "demande": "fhemni chno katdir had la fonction\n```python\ndef est_multiple(n, k):\n    return k != 0 and n % k == 0\n```",
+      "reponse": "`est_multiple` wakha l condition `k != 0` ma3ti9a bezzaf. Lwla `n % k == 0` ma3ti9a7t."
+    },
+    {
+      "id": 220,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "Explain what this function does.\n```python\ndef file_extension(filename):\n    return filename.rsplit('.', 1)[1] if '.' in filename else ''\n```",
+      "reponse": "The `file_extension` function takes a string `filename` and returns the extension of the file. If there is no period in the filename, it returns an empty string."
+    },
+    {
+      "id": 226,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef all_positive(numbers):\n    return all(n > 0 for n in numbers)\n```",
+      "reponse": "The `all_positive` function checks if all the elements in a list are positive. It returns `True` if they are, and `False` otherwise."
+    },
+    {
+      "id": 229,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef second_largest(numbers):\n    return sorted(set(numbers))[-2]\n```",
+      "reponse": "The `second_largest` function returns the second largest number in a list. It first removes duplicates with `set`, then sorts the unique numbers, and finally returns the second-to-last element."
+    },
+    {
+      "id": 211,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef count_vowels(word):\n    return sum(c in 'aeiou' for c in word.lower())\n```",
+      "reponse": "The `count_vowels` function takes a string `word`, converts it to lowercase, and counts the number of vowels (a, e, i, o, u) in it."
+    },
+    {
+      "id": 208,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef last_item(items):\n    return items[-1] if items else None\n```",
+      "reponse": "The `last_item` function returns the last item in a list. If the list is empty, it returns `None`."
+    },
+    {
+      "id": 202,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef is_adult(age):\n    return age >= 18\n```",
+      "reponse": "The `is_adult` function takes an integer `age` as input and returns `True` if the person is 18 or older, and `False` otherwise."
+    },
+    {
+      "id": 235,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.993
+      },
+      "demande": "Explain what this function does.\n```python\ndef is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```",
+      "reponse": "The `is_leap` function determines whether a given year is a leap year. A year is a leap year if it is divisible by 4, except for years that are divisible by 100 but not by 400."
+    },
+    {
+      "id": 223,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "Explain what this function does.\n```python\ndef clip_text(text, size):\n    return text[:size]\n```",
+      "reponse": "The `clip_text` function takes a string and returns the first `size` characters. If the string is shorter than `size`, it returns the whole string."
+    },
+    {
+      "id": 217,
+      "type": "explication",
+      "langue": "en",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": false,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 1.0
+      },
+      "demande": "Explain what this function does.\n```python\ndef sum_of_squares(numbers):\n    return sum(n * n for n in numbers)\n```",
+      "reponse": "This function calculates the sum of squares of a list of numbers. It uses a generator expression to square each number and then sums them up using the built-in `sum` function."
+    },
+    {
+      "id": 232,
+      "type": "explication",
+      "langue": "en",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explain what this function does.\n```python\ndef to_snake(label):\n    return label.strip().lower().replace(' ', '_')\n```",
+      "reponse": "The `to_snake` function takes a string `label`, strips any leading or trailing whitespace, converts it to lower case, and replaces spaces with underscores."
+    },
+    {
+      "id": 160,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 1.0
+      },
+      "demande": "Explique ce que fait parentheses_equilibrees.\n```python\ndef parentheses_equilibrees(texte):\n    niveau = 0\n    for c in texte:\n        if c == \"(\":\n            niveau += 1\n        elif c == \")\":\n            niveau -= 1\n            if niveau < 0:\n                return False\n    return niveau == 0\n``",
+      "reponse": "`parentheses_equilibrees` vérifie si les parenthèses du texte sont équilibrées. Elle parcourt le texte, incrémentant `niveau` pour une ouverture et décrémentant pour une fermeture. Si `niveau` devient négatif, il y a trop de fermantes. À la fin, elle retourne `True` s'il reste zéro niveau."
+    },
+    {
+      "id": 174,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.8
+      },
+      "demande": "Décris le comportement de normaliser_scores.\n```python\ndef normaliser_scores(scores):\n    bas, haut = min(scores), max(scores)\n    if haut == bas:\n        return [0.0 for _ in scores]\n    return [(s - bas) / (haut - bas) for s in scores]\n```",
+      "reponse": "`normaliser_scores` prend une liste de scores et les renormalise entre 0 et 1. Elle soustrait la valeur minimale et divise par la différence maximale - minimale. Si toutes les valeurs sont identiques, elle retourne une liste de zéros."
+    },
+    {
+      "id": 196,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 1.0
+      },
+      "demande": "Explique ce que fait statut_le_plus_recent.\n```python\ndef statut_le_plus_recent(historique):\n    if not historique:\n        return None\n    return max(historique, key=lambda h: h[\"date\"])[\"statut\"]\n```",
+      "reponse": "`statut_le_plus_recent` prend un historique de statuts et retourne le statut qui a été défini le plus récemment. Si l'historique est vide, elle retourne `None`. Elle utilise la fonction `max` avec une clé qui extrait la date du statut pour trouver celui qui a la date la plus tardive."
+    },
+    {
+      "id": 175,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Explique ce que fait chercher_ticket.\n```python\ndef chercher_ticket(tickets, identifiant):\n    return next((t for t in tickets if t[\"id\"] == identifiant), None)\n```",
+      "reponse": "`chercher_ticket` parcourt la liste `tickets` et renvoie le premier ticket dont l'identifiant est `identifiant`. Si aucun ticket n'est trouvé, elle retourne `None`."
+    },
+    {
+      "id": 179,
+      "type": "explication",
+      "langue": "fr",
+      "ok": false,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": false,
+          "sans_boucle": true
+        },
+        "ok": false,
+        "score_heuristique": 0.0
+      },
+      "demande": "Explique ce que fait milieu.\n```python\ndef milieu(liste):\n    if not liste:\n        return None\n    return liste[len(liste) // 2]\n```",
+      "reponse": "`milieu` retourne l'élément du milieu de `liste`. Si elle est vide, `None`."
+    },
+    {
+      "id": 187,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 1.0
+      },
+      "demande": "Explique ce que fait memoriser.\n```python\ndef memoriser(f):\n    cache = {}\n\n    def wrapper(x):\n        if x not in cache:\n            cache[x] = f(x)\n        return cache[x]\n\n    return wrapper\n```",
+      "reponse": "`memoriser` est un décorateur qui permet de stocker les résultats d'une fonction `f`. Lorsque la fonction est appelée, elle vérifie si le résultat pour l'entrée donnée existe déjà dans le cache. Si oui, elle retourne le résultat du cache ; sinon, elle appelle la fonction et stocke le résultat avant de le retourner. Cela évite les calculs redondants."
+    },
+    {
+      "id": 165,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.75
+      },
+      "demande": "Explique ce que fait compter_caracteres_alpha.\n```python\ndef compter_caracteres_alpha(texte):\n    return sum(1 for c in texte if c.isalpha())\n```",
+      "reponse": "`compter_caracteres_alpha` compte le nombre de caractères alphabétiques dans `texte`. Elle parcourt chaque caractère et ajoute 1 si celui-ci est une lettre."
+    },
+    {
+      "id": 162,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 1.0
+      },
+      "demande": "Explique ce que fait vers_snake_case.\n```python\ndef vers_snake_case(nom):\n    resultat = \"\"\n    for i, c in enumerate(nom):\n        if c.isupper() and i > 0:\n            resultat += \"_\"\n        resultat += c.lower()\n    return resultat\n```",
+      "reponse": "`vers_snake_case` transforme un nom de variable en style snake case. Elle parcourt le nom et ajoute un underscore avant chaque lettre majuscule sauf la première. Enfin elle passe tout en minuscules. Exemple : `maVariable` devient `ma_variable`."
+    },
+    {
+      "id": 192,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 0.55
+      },
+      "demande": "Décris le comportement de separer_cle_valeur.\n```python\ndef separer_cle_valeur(ligne):\n    cle, _, valeur = ligne.partition(\"=\")\n    return cle.strip(), valeur.strip()\n```",
+      "reponse": "`separer_cle_valeur` prend une ligne et la découpe en clé et valeur. Elle ignore les espaces autour du `=` et retourne les deux parties nettoyées."
+    },
+    {
+      "id": 166,
+      "type": "explication",
+      "langue": "fr",
+      "ok": true,
+      "detail": {
+        "controles": {
+          "cite_la_fonction": true,
+          "langue_conforme": true,
+          "longueur_ok": true,
+          "sans_boucle": true
+        },
+        "ok": true,
+        "score_heuristique": 1.0
+      },
+      "demande": "Peux-tu m'expliquer ce que fait cette fonction ?\n```python\ndef est_alterne(nombres):\n    return all((a - b) % 2 != 0 for a, b in zip(nombres, nombres[1:]))\n```",
+      "reponse": "La fonction `est_alterne` vérifie si les éléments de la liste `nombres` sont alternés. Cela signifie qu'il y a une différence d'un chiffre impair entre deux éléments consécutifs. Par exemple, `[3, 5, 7]` est alterné car `5 - 3 = 2` et `7 - 5 = 2`, mais `[4, 6, 8]` n'est pas alterné car `6 - 4 = 2` et `8 - 6 = 2`."
+    }
+  ],
+  "parametres": {
+    "model_path": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija",
+    "lora_path": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/lora_iliacode",
+    "systeme_sft": false,
+    "par_type": 0,
+    "par_langue": 10,
+    "seed": 0
+  }
+}
