@@ -4,7 +4,7 @@
   "padding": null,
   "added_tokens": [
     {
-      "id": 152042,
+      "id": 151643,
       "content": "<|endoftext|>",
       "single_word": false,
       "lstrip": false,
@@ -13,7 +13,7 @@
       "special": true
     },
     {
-      "id": 152043,
+      "id": 151644,
       "content": "<|im_start|>",
       "single_word": false,
       "lstrip": false,
@@ -22,7 +22,7 @@
       "special": true
     },
     {
-      "id": 152044,
+      "id": 151645,
       "content": "<|im_end|>",
       "single_word": false,
       "lstrip": false,
@@ -31,7 +31,7 @@
       "special": true
     },
     {
-      "id": 152045,
+      "id": 151646,
       "content": "<|object_ref_start|>",
       "single_word": false,
       "lstrip": false,
@@ -40,7 +40,7 @@
       "special": true
     },
     {
-      "id": 152046,
+      "id": 151647,
       "content": "<|object_ref_end|>",
       "single_word": false,
       "lstrip": false,
@@ -49,7 +49,7 @@
       "special": true
     },
     {
-      "id": 152047,
+      "id": 151648,
       "content": "<|box_start|>",
       "single_word": false,
       "lstrip": false,
@@ -58,7 +58,7 @@
       "special": true
     },
     {
-      "id": 152048,
+      "id": 151649,
       "content": "<|box_end|>",
       "single_word": false,
       "lstrip": false,
@@ -67,7 +67,7 @@
       "special": true
     },
     {
-      "id": 152049,
+      "id": 151650,
       "content": "<|quad_start|>",
       "single_word": false,
       "lstrip": false,
@@ -76,7 +76,7 @@
       "special": true
     },
     {
-      "id": 152050,
+      "id": 151651,
       "content": "<|quad_end|>",
       "single_word": false,
       "lstrip": false,
@@ -85,7 +85,7 @@
       "special": true
     },
     {
-      "id": 152051,
+      "id": 151652,
       "content": "<|vision_start|>",
       "single_word": false,
       "lstrip": false,
@@ -94,7 +94,7 @@
       "special": true
     },
     {
-      "id": 152052,
+      "id": 151653,
       "content": "<|vision_end|>",
       "single_word": false,
       "lstrip": false,
@@ -103,7 +103,7 @@
       "special": true
     },
     {
-      "id": 152053,
+      "id": 151654,
       "content": "<|vision_pad|>",
       "single_word": false,
       "lstrip": false,
@@ -112,7 +112,7 @@
       "special": true
     },
     {
-      "id": 152054,
+      "id": 151655,
       "content": "<|image_pad|>",
       "single_word": false,
       "lstrip": false,
@@ -121,7 +121,7 @@
       "special": true
     },
     {
-      "id": 152055,
+      "id": 151656,
       "content": "<|video_pad|>",
       "single_word": false,
       "lstrip": false,
@@ -130,7 +130,7 @@
       "special": true
     },
     {
-      "id": 152056,
+      "id": 151657,
       "content": "<tool_call>",
       "single_word": false,
       "lstrip": false,
@@ -139,7 +139,7 @@
       "special": false
     },
     {
-      "id": 152057,
+      "id": 151658,
       "content": "</tool_call>",
       "single_word": false,
       "lstrip": false,
@@ -148,7 +148,7 @@
       "special": false
     },
     {
-      "id": 152058,
+      "id": 151659,
       "content": "<|fim_prefix|>",
       "single_word": false,
       "lstrip": false,
@@ -157,7 +157,7 @@
       "special": false
     },
     {
-      "id": 152059,
+      "id": 151660,
       "content": "<|fim_middle|>",
       "single_word": false,
       "lstrip": false,
@@ -166,7 +166,7 @@
       "special": false
     },
     {
-      "id": 152060,
+      "id": 151661,
       "content": "<|fim_suffix|>",
       "single_word": false,
       "lstrip": false,
@@ -175,7 +175,7 @@
       "special": false
     },
     {
-      "id": 152061,
+      "id": 151662,
       "content": "<|fim_pad|>",
       "single_word": false,
       "lstrip": false,
@@ -184,7 +184,7 @@
       "special": false
     },
     {
-      "id": 152062,
+      "id": 151663,
       "content": "<|repo_name|>",
       "single_word": false,
       "lstrip": false,
@@ -193,7 +193,7 @@
       "special": false
     },
     {
-      "id": 152063,
+      "id": 151664,
       "content": "<|file_sep|>",
       "single_word": false,
       "lstrip": false,
@@ -151889,6 +151889,28 @@
       "âį¨": 151640,
       "âºŁ": 151641,
       "â½Ĺ": 151642,
+      "<|endoftext|>": 151643,
+      "<|im_start|>": 151644,
+      "<|im_end|>": 151645,
+      "<|object_ref_start|>": 151646,
+      "<|object_ref_end|>": 151647,
+      "<|box_start|>": 151648,
+      "<|box_end|>": 151649,
+      "<|quad_start|>": 151650,
+      "<|quad_end|>": 151651,
+      "<|vision_start|>": 151652,
+      "<|vision_end|>": 151653,
+      "<|vision_pad|>": 151654,
+      "<|image_pad|>": 151655,
+      "<|video_pad|>": 151656,
+      "<tool_call>": 151657,
+      "</tool_call>": 151658,
+      "<|fim_prefix|>": 151659,
+      "<|fim_middle|>": 151660,
+      "<|fim_suffix|>": 151661,
+      "<|fim_pad|>": 151662,
+      "<|repo_name|>": 151663,
+      "<|file_sep|>": 151664,
       "ĠÙĩØ§Ø¯": 151665,
       "ĠØ¯ÙĬØ§ÙĦ": 151666,
       "Ġghadi": 151667,

@@ -1,11 +1,11 @@
 {
   "fonction": {
-    "temperature": 0.2,
+    "temperature": 0.0,
     "top_p": 0.95,
     "max_tokens": 512
   },
   "tests": {
-    "temperature": 0.6,
+    "temperature": 0.2,
     "top_p": 0.95,
     "max_tokens": 768
   },

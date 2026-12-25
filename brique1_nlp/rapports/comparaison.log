@@ -1,0 +1,21 @@
+métrique                              moteur_darija_sans_lor  moteur_darija_avec_lor
+fonction pass@1                                        0.675                   0.825
+  fonction / fr                                        0.800                   0.900
+  fonction / darija                                    0.000                   0.800
+  fonction / en                                        0.900                   0.800
+tests pass@1                                           0.500                   0.300
+  tests / fr                                           0.400                   0.300
+  tests / darija                                       0.300                   0.100
+  tests / en                                           0.700                   0.800
+explication pass@1                                     0.410                   0.692
+  explication / fr                                     0.900                   0.900
+  explication / darija                                 0.000                   0.111
+  explication / en                                     0.500                   0.900
+
+--- Coût du darija (fonction + tests poolés) ---
+FR   pass@1                                            0.600                   0.600
+darija pass@1                                          0.150                   0.450
+  n (fr / darija)                                    20 / 20                 20 / 20
+  IC95 darija                                  [0.052, 0.36]          [0.258, 0.658]
+ÉCART FR - darija                                     +0.450                  +0.150
+  (n darija < 30 : intervalle large, l'écart est indicatif ; lancez sur les 200 problèmes)

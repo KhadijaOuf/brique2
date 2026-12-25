@@ -133,7 +133,8 @@ from brique2_serving.calibration_data import charger_jeux_calibration_figes
 
 def preprocess_b1_darija(texte: str, categorie: str) -> str:
     if categorie in ("tickets_darija", "tickets_darija_ar"):
-        return b1_preprocess(texte)
+        res = b1_preprocess(texte)
+        return res["texte_canonicalise"] if isinstance(res, dict) else str(res)
     return texte
 
 jeux = charger_jeux_calibration_figes(

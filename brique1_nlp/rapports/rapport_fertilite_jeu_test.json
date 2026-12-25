@@ -1,24 +1,68 @@
 {
-  "avant": {
-    "code_python": 2.154,
-    "texte_global": 1.91,
-    "texte_langue:ar": 2.107,
-    "texte_langue:darija": 2.041,
-    "texte_langue:en": 1.288,
-    "texte_langue:fr": 1.969,
-    "texte_type:explication": 2.072,
-    "texte_type:fonction": 1.806,
-    "texte_type:tests": 2.164
+  "jeu_test": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/brique1_nlp/jeu_test.json",
+  "nb_demandes": 272,
+  "nb_par_langue": {
+    "ar": 36,
+    "darija": 39,
+    "en": 36,
+    "fr": 161
   },
-  "apres": {
-    "code_python": 2.154,
-    "texte_global": 1.89,
-    "texte_langue:ar": 2.07,
-    "texte_langue:darija": 1.933,
-    "texte_langue:en": 1.288,
-    "texte_langue:fr": 1.969,
-    "texte_type:explication": 2.062,
-    "texte_type:fonction": 1.791,
-    "texte_type:tests": 2.117
-  }
+  "tokeniseur_avant": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "tokeniseur_apres": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija",
+  "resultats": [
+    {
+      "groupe": "code_python",
+      "avant": 2.154,
+      "apres": 2.154,
+      "variation_pct": 0.0
+    },
+    {
+      "groupe": "texte_global",
+      "avant": 1.91,
+      "apres": 1.89,
+      "variation_pct": -1.0
+    },
+    {
+      "groupe": "texte_langue:ar",
+      "avant": 2.107,
+      "apres": 2.07,
+      "variation_pct": -1.8
+    },
+    {
+      "groupe": "texte_langue:darija",
+      "avant": 2.041,
+      "apres": 1.933,
+      "variation_pct": -5.3
+    },
+    {
+      "groupe": "texte_langue:en",
+      "avant": 1.288,
+      "apres": 1.288,
+      "variation_pct": 0.0
+    },
+    {
+      "groupe": "texte_langue:fr",
+      "avant": 1.969,
+      "apres": 1.969,
+      "variation_pct": 0.0
+    },
+    {
+      "groupe": "texte_type:explication",
+      "avant": 2.072,
+      "apres": 2.062,
+      "variation_pct": -0.5
+    },
+    {
+      "groupe": "texte_type:fonction",
+      "avant": 1.806,
+      "apres": 1.791,
+      "variation_pct": -0.8
+    },
+    {
+      "groupe": "texte_type:tests",
+      "avant": 2.164,
+      "apres": 2.117,
+      "variation_pct": -2.2
+    }
+  ]
 }
