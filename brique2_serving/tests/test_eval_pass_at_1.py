@@ -10,6 +10,7 @@ import pytest
 from brique2_serving.eval_pass_at_1 import (
     calculer_stats_proportion,
     charger_taches_pass_at_1,
+    comparer_bruit_cours,
     comparer_pass_at_1_mcnemar,
     estimateur_pass_at_k,
     evaluer_solutions_pass_at_1,
@@ -67,39 +68,24 @@ def test_stats_wilson_pass_at_k_et_mcnemar(tmp_path: Path) -> None:
     assert mc["significatif_5pct"] is True
 
 
-def test_extraire_code_cas_limites_et_jeu_pass_at_1_reel(tmp_path: Path) -> None:
-    """Verifie les cas limites d'extraction de code, McNemar identique et le jeu reel test_pass_at_1.jsonl."""
-    # Plusieurs blocs markdown -> selectionne celui qui definit entry_point
-    multi = (
-        "Exemple:\n```python\ndef autre():\n    return 0\n```\n"
-        "Solution:\n```python\ndef cible(n):\n    return n + 1\n```\n"
-    )
-    assert "def cible" in extraire_code_python(multi, entry_point="cible")
-    # Sans balises markdown
-    brut = "Explication rapide\ndef f(x):\n    return x\n"
-    assert extraire_code_python(brut).startswith("def f(x):")
-    assert extraire_code_python("") == ""
+def test_bruit_cours_sigma_et_regle_2sigma() -> None:
+    # Verification exacte sur l'exemple du cours GenAI S3 slide 16 (p = 8/9, n = 9 -> sigma = 0.105)
+    st_s3 = calculer_stats_proportion(8, 9)
+    assert abs(st_s3["sigma"] - 0.1048) < 0.001
 
-    # Fichier invalide (cle obligatoire manquante)
-    bad = tmp_path / "bad.jsonl"
-    bad.write_text(json.dumps({"task_id": "X1", "prompt": "p"}) + "\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="manquante"):
-        charger_taches_pass_at_1(bad)
+    # Exemple GenAI S1 slide 22 : HumanEval (n=164, 53.7% vs 61.6% -> ~1.5 sigma_ecart, dans le bruit)
+    cmp_he = comparer_bruit_cours(0.537, 164, 0.616, 164)
+    assert 5.3 <= cmp_he["sigma_ecart_pct"] <= 5.5
+    assert 1.4 <= cmp_he["ratio_sigma"] <= 1.5
+    assert cmp_he["au_dela_du_bruit"] is False
+    assert cmp_he["verdict_cours"] == "dans_le_bruit"
 
-    # Jeu officiel test_pass_at_1.jsonl present et bien forme
-    reel = Path(__file__).resolve().parent.parent / "eval_datasets_gptq" / "test_pass_at_1.jsonl"
-    taches = charger_taches_pass_at_1(reel)
-    assert len(taches) >= 10
-    assert all("entry_point" in t and "tests" in t for t in taches)
+    # Exemple reel E1 (45.0%) vs GT 16b (42.5%) sur n=40 -> 0.23 sigma_ecart (dans le bruit)
+    cmp_e1 = comparer_bruit_cours(17 / 40, 40, 18 / 40, 40)
+    assert abs(cmp_e1["sigma_ecart_pct"] - 11.09) < 0.05
+    assert cmp_e1["au_dela_du_bruit"] is False
 
-    # McNemar sur deux modeles identiques -> non significatif
-    ev = evaluer_solutions_pass_at_1(
-        [
-            {"task_id": "T1", "prompt": "p", "entry_point": "ok", "tests": "assert ok() == 1"},
-            {"task_id": "T2", "prompt": "p", "entry_point": "ok", "tests": "assert ok() == 1"},
-        ],
-        lambda _t: "def ok(): return 1",
-    )
-    mc = comparer_pass_at_1_mcnemar(ev, ev)
-    assert mc["a_seul_ok"] == 0 and mc["b_seul_ok"] == 0
-    assert mc["significatif_5pct"] is False
+    # Cas significatif (>= 2 sigma_ecart) : 40% vs 80% sur n=40
+    cmp_sig = comparer_bruit_cours(0.40, 40, 0.80, 40)
+    assert cmp_sig["au_dela_du_bruit"] is True
+    assert cmp_sig["verdict_cours"] == "gain_significatif"

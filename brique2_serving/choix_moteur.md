@@ -95,7 +95,8 @@ Paramètres vérifiés dans `config.json` :
 * `intermediate_size` = `18944` | `max_position_embeddings` = `32768` | `rope_theta` = `1000000`
 * `tie_word_embeddings` = `false` (tables $E$ et $U$ distinctes) | `torch_dtype` = `bfloat16`
 
-**Contrôles à consigner après chargement sur Colab L4 :**
+**Contrôles consignés après chargement et arbitrage final sur Colab NVIDIA L4 (24 Go) :**
 * Nombre de paramètres comptés : `7 615 616 512` (~7,61 Mds)
-* VRAM poids FP16 mesurée : `~15,2 Go` (puis `~5,5 Go` après GPTQ INT4 dans `compare_perplexity.py`)
-* Perplexité / BPC avant vs après GPTQ : `[À compléter après exécution de compare_perplexity.py]`
+* Poids mesurés (disque / VRAM) : `15,231 Go` / `14,36 GiB` en 16 bits (`moteur_darija/`) → **`5,958 Go` / `5,60 GiB`** après GPTQ INT4 (`E1_gptq_b4_da0_sym1_c192_gs32`, `112/112` couches sur `MarlinLinearKernel`)
+* Cache KV réel vLLM : `83 968 tokens` (`5,12 GiB`) → **`245 760 tokens` (`13,74 GiB`, `×2,93`)**, soit **`79,3` requêtes ILIACode (3 100 t) simultanées** (vs `27,1`)
+* Perplexité & qualité (`moteur_darija/` + `lora_iliacode`) : ΔPPL test **`+1,27 %`** (`4,3100 → 4,3647`), `pass@1` **`35,0 %`** vs `37,5 %` (`0,23 σ_écart`, dans le bruit `< 2σ`, McNemar `p = 1,0000`), débit `B = 30` **`970,46 tok/s`** (`×2,55`), latence P95 **`5,806 s`** (`-58,1 %`) → **Verdict final : `ADOPTÉ` (4/4 PASS)**

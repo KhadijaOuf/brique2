@@ -136,8 +136,61 @@ def calculer_stats_proportion(nb_succes: int, total: int, z: float = 1.959964) -
         "taux_pct": round(p * 100.0, 2),
         "erreur_type": round(se, 4),
         "erreur_type_pct": round(se * 100.0, 2),
+        "sigma": round(se, 4),
+        "sigma_pct": round(se * 100.0, 2),
         "ic_wilson_95": [round(wilson_lo, 4), round(wilson_hi, 4)],
         "ic_wilson_95_pct": [round(wilson_lo * 100.0, 2), round(wilson_hi * 100.0, 2)],
+    }
+
+
+def comparer_bruit_cours(
+    p_a: float,
+    n_a: int,
+    p_b: float,
+    n_b: int,
+    seuil_sigma: float = 2.0,
+) -> Dict[str, Any]:
+    """Compare deux proportions selon la regle du cours GenAI (S1 slide 22 & S3 slide 16).
+
+    - Bruit individuel : ``sigma = sqrt(p * (1 - p) / n)``
+    - Bruit de l'ecart : ``sigma_ecart = sqrt(sigma_a^2 + sigma_b^2)``
+    - Decision : ``|p_b - p_a| >= 2 * sigma_ecart`` departage au-dela du bruit.
+    """
+    if n_a <= 0 or n_b <= 0:
+        raise ValueError("n_a et n_b doivent etre strictement positifs.")
+    if not (0.0 <= p_a <= 1.0 and 0.0 <= p_b <= 1.0):
+        raise ValueError("p_a et p_b doivent appartenir a [0, 1].")
+
+    sigma_a = math.sqrt((p_a * (1.0 - p_a)) / n_a)
+    sigma_b = math.sqrt((p_b * (1.0 - p_b)) / n_b)
+    sigma_ecart = math.sqrt((sigma_a * sigma_a) + (sigma_b * sigma_b))
+    delta = p_b - p_a
+    if sigma_ecart > 0.0:
+        ratio_sigma = abs(delta) / sigma_ecart
+    else:
+        ratio_sigma = float("inf") if abs(delta) > 0.0 else 0.0
+
+    au_dela_du_bruit = ratio_sigma >= seuil_sigma
+    if not au_dela_du_bruit:
+        verdict = "dans_le_bruit"
+    elif delta > 0.0:
+        verdict = "gain_significatif"
+    else:
+        verdict = "baisse_significative"
+
+    return {
+        "p_a_pct": round(p_a * 100.0, 2),
+        "p_b_pct": round(p_b * 100.0, 2),
+        "n_a": n_a,
+        "n_b": n_b,
+        "sigma_a_pct": round(sigma_a * 100.0, 2),
+        "sigma_b_pct": round(sigma_b * 100.0, 2),
+        "sigma_ecart_pct": round(sigma_ecart * 100.0, 2),
+        "seuil_2sigma_pct": round(seuil_sigma * sigma_ecart * 100.0, 2),
+        "delta_b_moins_a_pct": round(delta * 100.0, 2),
+        "ratio_sigma": round(ratio_sigma, 2) if math.isfinite(ratio_sigma) else None,
+        "au_dela_du_bruit": au_dela_du_bruit,
+        "verdict_cours": verdict,
     }
 
 
