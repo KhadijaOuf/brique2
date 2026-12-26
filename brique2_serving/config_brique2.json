@@ -80,7 +80,7 @@
     "enable_lora": true,
     "max_lora_rank": 16,
     "tensor_parallel_size": 1,
-    "served_model_name": "E1_gptq_marlin_vllm_ready",
+    "served_model_name": "moteur_darija_gptq",
     "mesures_reelles_l4": {
       "gpu": "NVIDIA L4 (23.66 Go)",
       "vllm_version": "0.36.0",

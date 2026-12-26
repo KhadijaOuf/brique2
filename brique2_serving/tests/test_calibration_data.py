@@ -467,4 +467,4 @@ def test_preprocess_fn_dict_b1_defensif_et_utilitaires_calibration(tmp_path: Pat
         )
         assert (out_dir / "calibration_192.jsonl").exists()
         assert (out_dir / "calibration_splits_manifest.json").exists()
-        assert manifest["audit_disjonction_eval"]["ok"] is True
+        assert manifest["invariants_verifies"]["disjonction_sha256_stricte_vs_eval_datasets"] is True
