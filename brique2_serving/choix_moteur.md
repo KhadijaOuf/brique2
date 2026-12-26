@@ -99,4 +99,4 @@ Paramètres vérifiés dans `config.json` :
 * Nombre de paramètres comptés : `7 615 616 512` (~7,61 Mds)
 * Poids mesurés (disque / VRAM) : `15,231 Go` / `14,36 GiB` en 16 bits (`moteur_darija/`) → **`5,958 Go` / `5,60 GiB`** après GPTQ INT4 (`E1_gptq_b4_da0_sym1_c192_gs32`, `112/112` couches sur `MarlinLinearKernel`)
 * Cache KV réel vLLM : `83 968 tokens` (`5,12 GiB`) → **`245 760 tokens` (`13,74 GiB`, `×2,93`)**, soit **`79,3` requêtes ILIACode (3 100 t) simultanées** (vs `27,1`)
-* Perplexité & qualité (`moteur_darija/` + `lora_iliacode`) : ΔPPL test **`+1,27 %`** (`4,3100 → 4,3647`), `pass@1` **`35,0 %`** vs `37,5 %` (`0,23 σ_écart`, dans le bruit `< 2σ`, McNemar `p = 1,0000`), débit `B = 30` **`970,46 tok/s`** (`×2,55`), latence P95 **`5,806 s`** (`-58,1 %`) → **Verdict final : `ADOPTÉ` (4/4 PASS)**
+* Perplexité & qualité (`moteur_darija/` + `lora_iliacode`) : ΔPPL test **`+1,77 %`** (`8,1258 → 8,2695`, ΔBPB **`+0,83 %`**), `pass@1` **`35,0 %`** vs `37,5 %` (`0,23 σ_écart`, dans le bruit `< 2σ`, McNemar `p = 1,0000`), débit `B = 30` **`970,46 tok/s`** (`×2,55`), latence P95 **`5,806 s`** (`-58,1 %`) → **Verdict final : `ADOPTÉ` (4/4 PASS)**

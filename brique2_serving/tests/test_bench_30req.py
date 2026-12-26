@@ -170,3 +170,14 @@ def test_charger_prompts_fichier_formats_et_bench_30_reel(tmp_path: Path) -> Non
     prompts_30 = _charger_prompts_fichier(bench_reel)
     assert len(prompts_30) == 30
     assert all(isinstance(p, str) and p.strip() for p in prompts_30)
+
+
+def test_p95_nearest_rank_exact() -> None:
+    """Verifie le rang exact nearest-rank P95 pour n=30 (29e valeur) et n=6 (6e valeur)."""
+    from brique2_serving.bench_30req import _agreger_lot
+
+    res_30 = [{"ok": True, "duree_sec": float(i), "completion_tokens": 10, "ms_par_token": 10.0, "tokens_par_sec": 100.0} for i in range(1, 31)]
+    assert _agreger_lot(res_30, duree_murale_sec=30.0)["latence_p95_req_sec"] == 29.0
+
+    res_6 = [{"ok": True, "duree_sec": float(i), "completion_tokens": 10, "ms_par_token": 10.0, "tokens_par_sec": 100.0} for i in range(1, 7)]
+    assert _agreger_lot(res_6, duree_murale_sec=6.0)["latence_p95_req_sec"] == 6.0

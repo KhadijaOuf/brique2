@@ -244,8 +244,19 @@ def preparer_splits_3_voies(
     nb_sub_chunks = 0
     if len(pool_calib) < taille_max:
         avant = len(pool_calib)
-        pool_calib = _augmenter_par_sous_decoupage(pool_calib, cible=taille_max, min_chars=64)
-        nb_sub_chunks = len(pool_calib) - avant
+        pool_augmente = _augmenter_par_sous_decoupage(pool_calib, cible=taille_max, min_chars=64)
+        # Filtre tout sous-chunk qui correspondrait exactement a un extrait de Validation ou Test
+        h_holdout = h_val | h_test
+        pool_calib = [
+            x for x in pool_augmente
+            if hashlib.sha256(x["texte"].encode("utf-8")).hexdigest() not in h_holdout
+        ]
+        nb_sub_chunks = max(0, len(pool_calib) - avant)
+
+    # Re-verification SHA-256 definitive APRES sous-decoupage (garantit disjonction_sha256_verifiee)
+    h_calib = _hashes(x["texte"] for x in pool_calib)
+    assert h_calib.isdisjoint(h_val), "Fuite detectee entre Calibration (post sub-chunk) et Validation !"
+    assert h_calib.isdisjoint(h_test), "Fuite detectee entre Calibration (post sub-chunk) et Test !"
 
     ordonnes = ordonner_extraits_stratifies(
         pool_calib,
