@@ -1,0 +1,4631 @@
+{
+  "run_id": "quantification_finale_moteur_darija_v2_complet",
+  "model_in": "/content/drive/MyDrive/iliacode/moteur_darija",
+  "vocab_size": 152064,
+  "taille_modele_16bits_go": 15.231,
+  "seed": 42,
+  "preprocess_b1_actif": true,
+  "pass1_temperature": 0.0,
+  "pass1_max_new_tokens": 512,
+  "drive_models_dir": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies",
+  "gpu_info": {
+    "cuda_available": true,
+    "nb_gpus": 1,
+    "gpus": [
+      {
+        "index": 0,
+        "nom": "NVIDIA L4",
+        "vram_go": 23.66,
+        "compute_capability": "8.9"
+      }
+    ],
+    "vram_totale_go": 23.66,
+    "supports_bf16": true,
+    "supports_marlin": true,
+    "recommended_dtype": "float16"
+  },
+  "audit_splits_sha256_ok": true,
+  "baseline_16bits_val": {
+    "perplexite": 7.8595,
+    "nll_moyenne": 2.061724,
+    "nb_tokens_evalues": 11757,
+    "temps_eval_sec": 23.79,
+    "par_categorie": {
+      "code": {
+        "perplexite": 2.1134,
+        "nll_moyenne": 0.748301,
+        "nb_tokens_evalues": 5716,
+        "nb_textes": 16,
+        "temps_eval_sec": 9.5,
+        "bpb": 0.2969
+      },
+      "fr": {
+        "perplexite": 10.154,
+        "nll_moyenne": 2.317871,
+        "nb_tokens_evalues": 1846,
+        "nb_textes": 18,
+        "temps_eval_sec": 0.59,
+        "bpb": 0.8602
+      },
+      "en": {
+        "perplexite": 32.2843,
+        "nll_moyenne": 3.47458,
+        "nb_tokens_evalues": 1159,
+        "nb_textes": 18,
+        "temps_eval_sec": 0.37,
+        "bpb": 0.9052
+      },
+      "darija_arabizi": {
+        "perplexite": 124.9334,
+        "nll_moyenne": 4.827781,
+        "nb_tokens_evalues": 1565,
+        "nb_textes": 18,
+        "temps_eval_sec": 0.49,
+        "bpb": 2.3522
+      },
+      "darija_ar": {
+        "perplexite": 99.5485,
+        "nll_moyenne": 4.600645,
+        "nb_tokens_evalues": 1463,
+        "nb_textes": 18,
+        "temps_eval_sec": 0.44,
+        "bpb": 1.3872
+      }
+    },
+    "vram_allouee_go": 15.231,
+    "bpb": 0.7594,
+    "vram_pic_go": 19.218
+  },
+  "baseline_16bits_test": {
+    "perplexite": 8.1258,
+    "nll_moyenne": 2.095044,
+    "nb_tokens_evalues": 16498,
+    "temps_eval_sec": 31.16,
+    "par_categorie": {
+      "code": {
+        "perplexite": 2.1205,
+        "nll_moyenne": 0.751671,
+        "nb_tokens_evalues": 8199,
+        "nb_textes": 22,
+        "temps_eval_sec": 8.61,
+        "bpb": 0.3051
+      },
+      "fr": {
+        "perplexite": 9.4228,
+        "nll_moyenne": 2.243134,
+        "nb_tokens_evalues": 2702,
+        "nb_textes": 24,
+        "temps_eval_sec": 1.78,
+        "bpb": 0.8311
+      },
+      "en": {
+        "perplexite": 27.7321,
+        "nll_moyenne": 3.322589,
+        "nb_tokens_evalues": 1454,
+        "nb_textes": 24,
+        "temps_eval_sec": 0.45,
+        "bpb": 0.8767
+      },
+      "darija_arabizi": {
+        "perplexite": 91.649,
+        "nll_moyenne": 4.517966,
+        "nb_tokens_evalues": 2159,
+        "nb_textes": 24,
+        "temps_eval_sec": 1.13,
+        "bpb": 2.3314
+      },
+      "darija_ar": {
+        "perplexite": 73.537,
+        "nll_moyenne": 4.297789,
+        "nb_tokens_evalues": 1976,
+        "nb_textes": 24,
+        "temps_eval_sec": 0.61,
+        "bpb": 1.3544
+      }
+    },
+    "vram_allouee_go": 15.231,
+    "bpb": 0.7949,
+    "vram_pic_go": 19.218
+  },
+  "baseline_16bits_pass1": {
+    "temperature": 0.0,
+    "max_new_tokens": 512,
+    "global": {
+      "n": 40,
+      "reussies": 17,
+      "taux": 0.425,
+      "taux_pct": 42.5,
+      "erreur_type": 0.0782,
+      "erreur_type_pct": 7.82,
+      "ic_wilson_95": [
+        0.2851,
+        0.578
+      ],
+      "ic_wilson_95_pct": [
+        28.51,
+        57.8
+      ]
+    },
+    "par_langue": {
+      "darija_ar": {
+        "n": 10,
+        "reussies": 5,
+        "taux": 0.5,
+        "taux_pct": 50.0,
+        "erreur_type": 0.1581,
+        "erreur_type_pct": 15.81,
+        "ic_wilson_95": [
+          0.2366,
+          0.7634
+        ],
+        "ic_wilson_95_pct": [
+          23.66,
+          76.34
+        ]
+      },
+      "darija_arabizi": {
+        "n": 10,
+        "reussies": 6,
+        "taux": 0.6,
+        "taux_pct": 60.0,
+        "erreur_type": 0.1549,
+        "erreur_type_pct": 15.49,
+        "ic_wilson_95": [
+          0.3127,
+          0.8318
+        ],
+        "ic_wilson_95_pct": [
+          31.27,
+          83.18
+        ]
+      },
+      "en": {
+        "n": 10,
+        "reussies": 3,
+        "taux": 0.3,
+        "taux_pct": 30.0,
+        "erreur_type": 0.1449,
+        "erreur_type_pct": 14.49,
+        "ic_wilson_95": [
+          0.1078,
+          0.6032
+        ],
+        "ic_wilson_95_pct": [
+          10.78,
+          60.32
+        ]
+      },
+      "fr": {
+        "n": 10,
+        "reussies": 3,
+        "taux": 0.3,
+        "taux_pct": 30.0,
+        "erreur_type": 0.1449,
+        "erreur_type_pct": 14.49,
+        "ic_wilson_95": [
+          0.1078,
+          0.6032
+        ],
+        "ic_wilson_95_pct": [
+          10.78,
+          60.32
+        ]
+      }
+    },
+    "par_difficulte": {
+      "difficile": {
+        "n": 8,
+        "reussies": 2,
+        "taux": 0.25,
+        "taux_pct": 25.0,
+        "erreur_type": 0.1531,
+        "erreur_type_pct": 15.31,
+        "ic_wilson_95": [
+          0.0715,
+          0.5907
+        ],
+        "ic_wilson_95_pct": [
+          7.15,
+          59.07
+        ]
+      },
+      "facile": {
+        "n": 12,
+        "reussies": 6,
+        "taux": 0.5,
+        "taux_pct": 50.0,
+        "erreur_type": 0.1443,
+        "erreur_type_pct": 14.43,
+        "ic_wilson_95": [
+          0.2538,
+          0.7462
+        ],
+        "ic_wilson_95_pct": [
+          25.38,
+          74.62
+        ]
+      },
+      "moyen": {
+        "n": 20,
+        "reussies": 9,
+        "taux": 0.45,
+        "taux_pct": 45.0,
+        "erreur_type": 0.1112,
+        "erreur_type_pct": 11.12,
+        "ic_wilson_95": [
+          0.2582,
+          0.6579
+        ],
+        "ic_wilson_95_pct": [
+          25.82,
+          65.79
+        ]
+      }
+    },
+    "par_domaine": {
+      "erp_facturation": {
+        "n": 9,
+        "reussies": 5,
+        "taux": 0.5556,
+        "taux_pct": 55.56,
+        "erreur_type": 0.1656,
+        "erreur_type_pct": 16.56,
+        "ic_wilson_95": [
+          0.2667,
+          0.8112
+        ],
+        "ic_wilson_95_pct": [
+          26.67,
+          81.12
+        ]
+      },
+      "erp_tickets": {
+        "n": 8,
+        "reussies": 5,
+        "taux": 0.625,
+        "taux_pct": 62.5,
+        "erreur_type": 0.1712,
+        "erreur_type_pct": 17.12,
+        "ic_wilson_95": [
+          0.3057,
+          0.8632
+        ],
+        "ic_wilson_95_pct": [
+          30.57,
+          86.32
+        ]
+      },
+      "parsing_validation": {
+        "n": 7,
+        "reussies": 2,
+        "taux": 0.2857,
+        "taux_pct": 28.57,
+        "erreur_type": 0.1707,
+        "erreur_type_pct": 17.07,
+        "ic_wilson_95": [
+          0.0822,
+          0.6411
+        ],
+        "ic_wilson_95_pct": [
+          8.22,
+          64.11
+        ]
+      },
+      "securite_hygiene": {
+        "n": 5,
+        "reussies": 1,
+        "taux": 0.2,
+        "taux_pct": 20.0,
+        "erreur_type": 0.1789,
+        "erreur_type_pct": 17.89,
+        "ic_wilson_95": [
+          0.0362,
+          0.6245
+        ],
+        "ic_wilson_95_pct": [
+          3.62,
+          62.45
+        ]
+      },
+      "structures_algo": {
+        "n": 11,
+        "reussies": 4,
+        "taux": 0.3636,
+        "taux_pct": 36.36,
+        "erreur_type": 0.145,
+        "erreur_type_pct": 14.5,
+        "ic_wilson_95": [
+          0.1517,
+          0.6462
+        ],
+        "ic_wilson_95_pct": [
+          15.17,
+          64.62
+        ]
+      }
+    },
+    "typologie_erreurs": {
+      "OK": 17,
+      "NameOrImportError": 1,
+      "AssertionError": 12,
+      "RuntimeTypeValueError": 9,
+      "AutreErreur": 1
+    },
+    "taux_syntaxe_valide_pct": 100.0,
+    "vitesse_generation": {
+      "total_tokens_generes": 6673,
+      "temps_generation_sec": 391.28,
+      "tokens_par_sec": 17.05,
+      "sec_par_tache": 9.78
+    },
+    "temps_total_sec": 393.78,
+    "details": [
+      {
+        "task_id": "PASS1-FR-001",
+        "langue_prompt": "fr",
+        "difficulte": "facile",
+        "domaine": "erp_facturation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 60.33,
+        "duree_gen_sec": 10.239,
+        "tokens_generes": 169,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-FR-002",
+        "langue_prompt": "fr",
+        "difficulte": "facile",
+        "domaine": "parsing_validation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 58.48,
+        "duree_gen_sec": 4.163,
+        "tokens_generes": 71,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpclk9f931.py\", line 8, in <module>\n    assert normaliser_slug_doc(\"Procédure d'Avoir — Client #12 !\") == 'procedure-d-avoir-client-12'\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpclk9f931.py\", line 5, in normaliser_slug_doc\n    return '-'.join(filter(None, re.split(r'\\W+', normale))).strip('-')\n                                 ^^\nNameError: name 're' is not defined. Did you forget to import 're'?",
+        "type_erreur": "NameOrImportError"
+      },
+      {
+        "task_id": "PASS1-FR-003",
+        "langue_prompt": "fr",
+        "difficulte": "facile",
+        "domaine": "securite_hygiene",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.52,
+        "duree_gen_sec": 5.218,
+        "tokens_generes": 89,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp7pzcppdx.py\", line 10, in <module>\n    assert masquer_email_log('x@corp.ma') == '***@corp.ma'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-FR-004",
+        "langue_prompt": "fr",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.01,
+        "duree_gen_sec": 5.329,
+        "tokens_generes": 91,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-FR-005",
+        "langue_prompt": "fr",
+        "difficulte": "moyen",
+        "domaine": "erp_tickets",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 63.08,
+        "duree_gen_sec": 9.541,
+        "tokens_generes": 163,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpisexpvip.py\", line 19, in <module>\n    assert prochain_jour_ouvre('2026-07-10', 2, ['2026-07-13']) == '2026-07-15'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-FR-006",
+        "langue_prompt": "fr",
+        "difficulte": "moyen",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 58.93,
+        "duree_gen_sec": 8.014,
+        "tokens_generes": 137,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpl_6zwnx5.py\", line 25, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-FR-007",
+        "langue_prompt": "fr",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.84,
+        "duree_gen_sec": 15.86,
+        "tokens_generes": 270,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpfgd8mbok.py\", line 36, in <module>\n    assert a2 == {'F1': '100.00', 'F3': '100.00'} and r2 == '50.50'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-FR-008",
+        "langue_prompt": "fr",
+        "difficulte": "moyen",
+        "domaine": "parsing_validation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.94,
+        "duree_gen_sec": 13.815,
+        "tokens_generes": 236,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-FR-009",
+        "langue_prompt": "fr",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.08,
+        "duree_gen_sec": 14.975,
+        "tokens_generes": 256,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpzl1t57g9.py\", line 34, in <module>\n    assert ordonner_dag({'deploy': ['test', 'build'], 'test': ['build'], 'lint': []}) == ['build', 'lint', 'test', 'deploy']\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpzl1t57g9.py\", line 11, in ordonner_dag\n    adjacents[prerequis_tache].append(tache)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'build'",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-FR-010",
+        "langue_prompt": "fr",
+        "difficulte": "difficile",
+        "domaine": "erp_tickets",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.18,
+        "duree_gen_sec": 14.571,
+        "tokens_generes": 249,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp8rgfix2d.py\", line 28, in <module>\n    assert minutes_ouvrables_sla('2026-07-10T17:30:00', '2026-07-13T09:45:00', []) == 75\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-EN-011",
+        "langue_prompt": "en",
+        "difficulte": "facile",
+        "domaine": "parsing_validation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 63.08,
+        "duree_gen_sec": 9.244,
+        "tokens_generes": 158,
+        "erreur": " amount = Decimal(amount_str)\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/tmpede1x7_n.py\", line 25, in <module>\n    assert parse_moroccan_price('2.400,75 DHS') == '2400.75'\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpede1x7_n.py\", line 20, in parse_moroccan_price\n    raise ValueError(\"Invalid number format\")\nValueError: Invalid number format",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-EN-012",
+        "langue_prompt": "en",
+        "difficulte": "facile",
+        "domaine": "securite_hygiene",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 64.97,
+        "duree_gen_sec": 5.743,
+        "tokens_generes": 98,
+        "erreur": "temsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/re/_parser.py\", line 841, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 1",
+        "type_erreur": "AutreErreur"
+      },
+      {
+        "task_id": "PASS1-EN-013",
+        "langue_prompt": "en",
+        "difficulte": "facile",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.29,
+        "duree_gen_sec": 6.617,
+        "tokens_generes": 113,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp5_l7o6si.py\", line 19, in <module>\n    assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3, 4]}) == {'a.b': 1, 'a.c.d': 2, 'e': [3, 4]}\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp5_l7o6si.py\", line 15, in flatten_dict\n    _flatten(data)\n    ~~~~~~~~^^^^^^\nTypeError: flatten_dict.<locals>._flatten() missing 1 required positional argument: 'parent_key'",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-EN-014",
+        "langue_prompt": "en",
+        "difficulte": "moyen",
+        "domaine": "securite_hygiene",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 62.71,
+        "duree_gen_sec": 6.738,
+        "tokens_generes": 115,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-EN-015",
+        "langue_prompt": "en",
+        "difficulte": "moyen",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.7,
+        "duree_gen_sec": 14.663,
+        "tokens_generes": 251,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjcbyavfy.py\", line 27, in <module>\n    assert sort_semver(['1.10.0', '1.2.0', '1.2.0-alpha.1', '1.2.0-rc.1', '0.9.5']) == [\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpjcbyavfy.py\", line 22, in sort_semver\n    sorted_versions = sorted(parsed_versions, key=lambda x: (x[0], x[1], x[2], x[3]))\nTypeError: '<' not supported between instances of 'str' and 'NoneType'",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-EN-016",
+        "langue_prompt": "en",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.82,
+        "duree_gen_sec": 11.166,
+        "tokens_generes": 191,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-EN-017",
+        "langue_prompt": "en",
+        "difficulte": "moyen",
+        "domaine": "parsing_validation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.4,
+        "duree_gen_sec": 5.797,
+        "tokens_generes": 99,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpf18gxjee.py\", line 15, in <module>\n    assert render_safe_template('Hello {{ name }}, due {{amount}} MAD', {'name': 'Omar', 'amount': 450}) == 'Hello Omar, due 450 MAD'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-EN-018",
+        "langue_prompt": "en",
+        "difficulte": "moyen",
+        "domaine": "erp_tickets",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.63,
+        "duree_gen_sec": 7.092,
+        "tokens_generes": 121,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-EN-019",
+        "langue_prompt": "en",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.74,
+        "duree_gen_sec": 15.68,
+        "tokens_generes": 268,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmptchce55y.py\", line 48, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-EN-020",
+        "langue_prompt": "en",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.58,
+        "duree_gen_sec": 10.31,
+        "tokens_generes": 176,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpt3ewrwpb.py\", line 31, in <module>\n    assert simulate_token_bucket(2.0, 0.5, []) == []\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/tmpt3ewrwpb.py\", line 9, in simulate_token_bucket\n    last_ts = requests[0][0]\n              ~~~~~~~~^^^\nIndexError: list index out of range",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-DAR-021",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "facile",
+        "domaine": "erp_facturation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 57.98,
+        "duree_gen_sec": 9.368,
+        "tokens_generes": 160,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-DAR-022",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "facile",
+        "domaine": "parsing_validation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.05,
+        "duree_gen_sec": 4.814,
+        "tokens_generes": 82,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjc36qv2u.py\", line 10, in <module>\n    assert nettoyer_telephone_maroc('06 12-34-56-78') == '+212612345678'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-DAR-023",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "facile",
+        "domaine": "erp_tickets",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.76,
+        "duree_gen_sec": 3.472,
+        "tokens_generes": 59,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-DAR-024",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 62.45,
+        "duree_gen_sec": 10.568,
+        "tokens_generes": 180,
+        "erreur": ".py\", line 23, in <module>\n    assert valider_equilibre_journal([('3421', '1200.00', '0.00'), ('7111', '0.00', '1000.00'), ('4455', '0.00', '200.00')]) == (True, '1200.00')\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptmzskf2k.py\", line 9, in valider_equilibre_journal\n    raise ValueError(\"Ecriture invalide : debit et credit non exclusifs\")\nValueError: Ecriture invalide : debit et credit non exclusifs",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-DAR-025",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "moyen",
+        "domaine": "erp_tickets",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 56.25,
+        "duree_gen_sec": 9.403,
+        "tokens_generes": 160,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-DAR-026",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.75,
+        "duree_gen_sec": 11.493,
+        "tokens_generes": 196,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp_v9zd7p9.py\", line 19, in <module>\n    assert calculer_cotisations_paie('5000.00') == {'cnss': '224.00', 'amo': '113.00', 'total_retenues': '337.00'}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-DAR-027",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "moyen",
+        "domaine": "structures_algo",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 56.54,
+        "duree_gen_sec": 12.474,
+        "tokens_generes": 213,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-DAR-028",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "moyen",
+        "domaine": "securite_hygiene",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.01,
+        "duree_gen_sec": 9.152,
+        "tokens_generes": 156,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpw6xeitof.py\", line 23, in <module>\n    assert 'MySecret99' not in t1 and '[SECRET_MASQUE]' in t1 and n1 == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-DAR-029",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.86,
+        "duree_gen_sec": 11.784,
+        "tokens_generes": 201,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-DAR-030",
+        "langue_prompt": "darija_arabizi",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 56.21,
+        "duree_gen_sec": 12.193,
+        "tokens_generes": 208,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-031",
+        "langue_prompt": "darija_ar",
+        "difficulte": "facile",
+        "domaine": "erp_facturation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 57.67,
+        "duree_gen_sec": 9.607,
+        "tokens_generes": 164,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-032",
+        "langue_prompt": "darija_ar",
+        "difficulte": "facile",
+        "domaine": "parsing_validation",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.0,
+        "duree_gen_sec": 2.997,
+        "tokens_generes": 51,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-033",
+        "langue_prompt": "darija_ar",
+        "difficulte": "facile",
+        "domaine": "erp_tickets",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 58.56,
+        "duree_gen_sec": 7.971,
+        "tokens_generes": 136,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-034",
+        "langue_prompt": "darija_ar",
+        "difficulte": "moyen",
+        "domaine": "erp_facturation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 63.49,
+        "duree_gen_sec": 9.6,
+        "tokens_generes": 164,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpnwf848f0.py\", line 24, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      },
+      {
+        "task_id": "PASS1-AR-035",
+        "langue_prompt": "darija_ar",
+        "difficulte": "moyen",
+        "domaine": "erp_tickets",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 60.55,
+        "duree_gen_sec": 9.954,
+        "tokens_generes": 170,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-036",
+        "langue_prompt": "darija_ar",
+        "difficulte": "moyen",
+        "domaine": "erp_tickets",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 64.22,
+        "duree_gen_sec": 11.537,
+        "tokens_generes": 197,
+        "erreur": "last):\n  File \"/tmp/tmp3_o_kkjy.py\", line 19, in <module>\n    assert verifier_conflit_conges(ex, '2026-08-05', '2026-08-07', 2) == (False, ['E1', 'E2'])\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp3_o_kkjy.py\", line 10, in verifier_conflit_conges\n    debut, fin = datetime.strptime(debut, '%Y-%m-%d'), datetime.strptime(fin, '%Y-%m-%d')\n                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nTypeError: strptime() argument 1 must be str, not datetime.datetime",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-AR-037",
+        "langue_prompt": "darija_ar",
+        "difficulte": "moyen",
+        "domaine": "parsing_validation",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 59.26,
+        "duree_gen_sec": 10.593,
+        "tokens_generes": 181,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpg8lrcdki.py\", line 31, in <module>\n    assert parser_ini_simple(txt) == {'DEFAULT': {'env': 'prod'}, 'vllm': {'port': '8000', 'quant': 'gptq'}}\n           ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/tmp/tmpg8lrcdki.py\", line 25, in parser_ini_simple\n    sections[current_section][key] = value\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'DEFAULT'",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-AR-038",
+        "langue_prompt": "darija_ar",
+        "difficulte": "moyen",
+        "domaine": "structures_algo",
+        "passed": true,
+        "timeout": false,
+        "duree_exec_ms": 55.67,
+        "duree_gen_sec": 10.78,
+        "tokens_generes": 184,
+        "erreur": null,
+        "type_erreur": "OK"
+      },
+      {
+        "task_id": "PASS1-AR-039",
+        "langue_prompt": "darija_ar",
+        "difficulte": "difficile",
+        "domaine": "securite_hygiene",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 62.49,
+        "duree_gen_sec": 10.609,
+        "tokens_generes": 181,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjuy6m8re.py\", line 26, in <module>\n    assert verifier_chaine_audit([e1, e2], 'sec') == []\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpjuy6m8re.py\", line 14, in verifier_chaine_audit\n    expected_sig = gen_hmac(f\"{record['seq']}|{record['action']}|{entrees[i-1]['hash']}\", cle_secrete.encode())\n                                                                  ~~~~~~~~~~~~^^^^^^^^\nKeyError: 'hash'",
+        "type_erreur": "RuntimeTypeValueError"
+      },
+      {
+        "task_id": "PASS1-AR-040",
+        "langue_prompt": "darija_ar",
+        "difficulte": "difficile",
+        "domaine": "structures_algo",
+        "passed": false,
+        "timeout": false,
+        "duree_exec_ms": 60.28,
+        "duree_gen_sec": 18.137,
+        "tokens_generes": 309,
+        "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp_gveei2g.py\", line 44, in <module>\n    assert simuler_disjoncteur(2, 10.0, ev) == ['ECHEC', 'ECHEC', 'REJETE', 'ECHEC', 'REJETE', 'OK']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+        "type_erreur": "AssertionError"
+      }
+    ]
+  },
+  "baseline_16bits_sanity": {
+    "ok": true,
+    "temps_gen_sanity_sec": 8.44,
+    "exemples": [
+      {
+        "id": "python",
+        "langue": "code",
+        "nb_tokens_generes": 48,
+        "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+        "coherent": true
+      },
+      {
+        "id": "fr",
+        "langue": "fr",
+        "nb_tokens_generes": 48,
+        "extrait_reponse": "En Python, le type float est utilisé pour représenter des nombres à virgule flottante. Cependant, il existe un problème avec ce type de données lorsqu'il s'agit de faire des opérations ar",
+        "coherent": true
+      },
+      {
+        "id": "darija",
+        "langue": "darija",
+        "nb_tokens_generes": 48,
+        "extrait_reponse": "Lgroup_size=128, t3awel 7wayjib liya l9alikha mta3la. Lgroup_size=-1, t3awel 7jibli l9alikha",
+        "coherent": true
+      }
+    ]
+  },
+  "configurations": [
+    {
+      "exp_id": "E1",
+      "config_id": "gptq_b4_da0_sym1_c192_gs32",
+      "drive_folder_name": "E1_gptq_b4_da0_sym1_c192_gs32",
+      "drive_model_dir": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies/E1_gptq_b4_da0_sym1_c192_gs32",
+      "role": "E1_gagnant_marlin_vllm",
+      "bits": 4,
+      "desc_act": false,
+      "sym": true,
+      "n_calibration": 192,
+      "group_size": 32,
+      "compatible_vllm": true,
+      "compatible_marlin": true,
+      "notes_compatibilite": [],
+      "statut": "termine",
+      "erreur": null,
+      "horodatage_utc": "2026-12-26T12:54:42.444249+00:00",
+      "backend_eval": "gptqmodel",
+      "temps_quantif_sec": 766.79,
+      "temps_eval_val_sec": 19.85,
+      "temps_eval_test_sec": 30.65,
+      "temps_eval_pass1_sec": 298.97,
+      "temps_total_sec": 1392.09,
+      "pic_vram_quantif_go": 6.827,
+      "vram_allouee_eval_go": 5.851,
+      "vram_pic_eval_go": 9.838,
+      "taille_disque_go": 5.958,
+      "ratio_compression_disque": 2.56,
+      "ppl_val": 8.0589,
+      "delta_ppl_val_pct": 2.54,
+      "bpb_val": 0.7686,
+      "delta_bpb_val": 0.0092,
+      "par_categorie_val": {
+        "code": {
+          "perplexite": 2.1289,
+          "bpb": 0.2998,
+          "delta_bpb": 0.0029,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.73
+        },
+        "fr": {
+          "perplexite": 10.2786,
+          "bpb": 0.8648,
+          "delta_bpb": 0.0046,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.23
+        },
+        "en": {
+          "perplexite": 33.5751,
+          "bpb": 0.9154,
+          "delta_bpb": 0.0102,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 4.0
+        },
+        "darija_arabizi": {
+          "perplexite": 126.0173,
+          "bpb": 2.3564,
+          "delta_bpb": 0.0042,
+          "nb_tokens_evalues": 1565,
+          "delta_ppl_pct": 0.87
+        },
+        "darija_ar": {
+          "perplexite": 101.0643,
+          "bpb": 1.3918,
+          "delta_bpb": 0.0046,
+          "nb_tokens_evalues": 1463,
+          "delta_ppl_pct": 1.52
+        }
+      },
+      "ppl_test": 8.2695,
+      "delta_ppl_test_pct": 1.77,
+      "bpb_test": 0.8015,
+      "delta_bpb_test": 0.0066,
+      "par_categorie_test": {
+        "code": {
+          "perplexite": 2.138,
+          "bpb": 0.3084,
+          "delta_bpb": 0.0033,
+          "nb_tokens_evalues": 8199,
+          "delta_ppl_pct": 0.83
+        },
+        "fr": {
+          "perplexite": 9.6166,
+          "bpb": 0.8387,
+          "delta_bpb": 0.0076,
+          "nb_tokens_evalues": 2702,
+          "delta_ppl_pct": 2.06
+        },
+        "en": {
+          "perplexite": 28.5036,
+          "bpb": 0.8839,
+          "delta_bpb": 0.0072,
+          "nb_tokens_evalues": 1454,
+          "delta_ppl_pct": 2.78
+        },
+        "darija_arabizi": {
+          "perplexite": 92.7733,
+          "bpb": 2.3377,
+          "delta_bpb": 0.0063,
+          "nb_tokens_evalues": 2159,
+          "delta_ppl_pct": 1.23
+        },
+        "darija_ar": {
+          "perplexite": 74.9507,
+          "bpb": 1.3604,
+          "delta_bpb": 0.006,
+          "nb_tokens_evalues": 1976,
+          "delta_ppl_pct": 1.92
+        }
+      },
+      "score_val": 3.977,
+      "score_test": 3.207,
+      "pass_at_1": {
+        "temperature": 0.0,
+        "max_new_tokens": 512,
+        "global": {
+          "n": 40,
+          "reussies": 18,
+          "taux": 0.45,
+          "taux_pct": 45.0,
+          "erreur_type": 0.0787,
+          "erreur_type_pct": 7.87,
+          "ic_wilson_95": [
+            0.3071,
+            0.6017
+          ],
+          "ic_wilson_95_pct": [
+            30.71,
+            60.17
+          ]
+        },
+        "par_langue": {
+          "darija_ar": {
+            "n": 10,
+            "reussies": 5,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1581,
+            "erreur_type_pct": 15.81,
+            "ic_wilson_95": [
+              0.2366,
+              0.7634
+            ],
+            "ic_wilson_95_pct": [
+              23.66,
+              76.34
+            ]
+          },
+          "darija_arabizi": {
+            "n": 10,
+            "reussies": 6,
+            "taux": 0.6,
+            "taux_pct": 60.0,
+            "erreur_type": 0.1549,
+            "erreur_type_pct": 15.49,
+            "ic_wilson_95": [
+              0.3127,
+              0.8318
+            ],
+            "ic_wilson_95_pct": [
+              31.27,
+              83.18
+            ]
+          },
+          "en": {
+            "n": 10,
+            "reussies": 4,
+            "taux": 0.4,
+            "taux_pct": 40.0,
+            "erreur_type": 0.1549,
+            "erreur_type_pct": 15.49,
+            "ic_wilson_95": [
+              0.1682,
+              0.6873
+            ],
+            "ic_wilson_95_pct": [
+              16.82,
+              68.73
+            ]
+          },
+          "fr": {
+            "n": 10,
+            "reussies": 3,
+            "taux": 0.3,
+            "taux_pct": 30.0,
+            "erreur_type": 0.1449,
+            "erreur_type_pct": 14.49,
+            "ic_wilson_95": [
+              0.1078,
+              0.6032
+            ],
+            "ic_wilson_95_pct": [
+              10.78,
+              60.32
+            ]
+          }
+        },
+        "par_difficulte": {
+          "difficile": {
+            "n": 8,
+            "reussies": 2,
+            "taux": 0.25,
+            "taux_pct": 25.0,
+            "erreur_type": 0.1531,
+            "erreur_type_pct": 15.31,
+            "ic_wilson_95": [
+              0.0715,
+              0.5907
+            ],
+            "ic_wilson_95_pct": [
+              7.15,
+              59.07
+            ]
+          },
+          "facile": {
+            "n": 12,
+            "reussies": 6,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1443,
+            "erreur_type_pct": 14.43,
+            "ic_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "ic_wilson_95_pct": [
+              25.38,
+              74.62
+            ]
+          },
+          "moyen": {
+            "n": 20,
+            "reussies": 10,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1118,
+            "erreur_type_pct": 11.18,
+            "ic_wilson_95": [
+              0.2993,
+              0.7007
+            ],
+            "ic_wilson_95_pct": [
+              29.93,
+              70.07
+            ]
+          }
+        },
+        "par_domaine": {
+          "erp_facturation": {
+            "n": 9,
+            "reussies": 5,
+            "taux": 0.5556,
+            "taux_pct": 55.56,
+            "erreur_type": 0.1656,
+            "erreur_type_pct": 16.56,
+            "ic_wilson_95": [
+              0.2667,
+              0.8112
+            ],
+            "ic_wilson_95_pct": [
+              26.67,
+              81.12
+            ]
+          },
+          "erp_tickets": {
+            "n": 8,
+            "reussies": 5,
+            "taux": 0.625,
+            "taux_pct": 62.5,
+            "erreur_type": 0.1712,
+            "erreur_type_pct": 17.12,
+            "ic_wilson_95": [
+              0.3057,
+              0.8632
+            ],
+            "ic_wilson_95_pct": [
+              30.57,
+              86.32
+            ]
+          },
+          "parsing_validation": {
+            "n": 7,
+            "reussies": 3,
+            "taux": 0.4286,
+            "taux_pct": 42.86,
+            "erreur_type": 0.187,
+            "erreur_type_pct": 18.7,
+            "ic_wilson_95": [
+              0.1582,
+              0.7495
+            ],
+            "ic_wilson_95_pct": [
+              15.82,
+              74.95
+            ]
+          },
+          "securite_hygiene": {
+            "n": 5,
+            "reussies": 3,
+            "taux": 0.6,
+            "taux_pct": 60.0,
+            "erreur_type": 0.2191,
+            "erreur_type_pct": 21.91,
+            "ic_wilson_95": [
+              0.2307,
+              0.8824
+            ],
+            "ic_wilson_95_pct": [
+              23.07,
+              88.24
+            ]
+          },
+          "structures_algo": {
+            "n": 11,
+            "reussies": 2,
+            "taux": 0.1818,
+            "taux_pct": 18.18,
+            "erreur_type": 0.1163,
+            "erreur_type_pct": 11.63,
+            "ic_wilson_95": [
+              0.0514,
+              0.477
+            ],
+            "ic_wilson_95_pct": [
+              5.14,
+              47.7
+            ]
+          }
+        },
+        "typologie_erreurs": {
+          "OK": 18,
+          "AssertionError": 11,
+          "RuntimeTypeValueError": 9,
+          "AutreErreur": 1,
+          "NameOrImportError": 1
+        },
+        "taux_syntaxe_valide_pct": 100.0,
+        "vitesse_generation": {
+          "total_tokens_generes": 6899,
+          "temps_generation_sec": 296.44,
+          "tokens_par_sec": 23.27,
+          "sec_par_tache": 7.41
+        },
+        "temps_total_sec": 298.97,
+        "details": [
+          {
+            "task_id": "PASS1-FR-001",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.01,
+            "duree_gen_sec": 7.779,
+            "tokens_generes": 179,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-002",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.86,
+            "duree_gen_sec": 3.362,
+            "tokens_generes": 78,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmps5pj7hl8.py\", line 10, in <module>\n    assert normaliser_slug_doc(\"Procédure d'Avoir — Client #12 !\") == 'procedure-d-avoir-client-12'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-003",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.17,
+            "duree_gen_sec": 3.856,
+            "tokens_generes": 89,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjx6nysjk.py\", line 10, in <module>\n    assert masquer_email_log('x@corp.ma') == '***@corp.ma'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-004",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.46,
+            "duree_gen_sec": 4.069,
+            "tokens_generes": 94,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-005",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 65.24,
+            "duree_gen_sec": 7.105,
+            "tokens_generes": 163,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpluhm67oy.py\", line 19, in <module>\n    assert prochain_jour_ouvre('2026-07-10', 2, ['2026-07-13']) == '2026-07-15'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-006",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.76,
+            "duree_gen_sec": 5.886,
+            "tokens_generes": 137,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpoxz7jczd.py\", line 26, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-007",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.91,
+            "duree_gen_sec": 11.755,
+            "tokens_generes": 271,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp1d9oq4jz.py\", line 31, in <module>\n    assert a == {'F1': '100.00', 'F2': '50.00'} and r == '0.00'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-008",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.83,
+            "duree_gen_sec": 10.006,
+            "tokens_generes": 229,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-009",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.43,
+            "duree_gen_sec": 11.249,
+            "tokens_generes": 263,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpf81y8mfu.py\", line 32, in <module>\n    assert ordonner_dag({'deploy': ['test', 'build'], 'test': ['build'], 'lint': []}) == ['build', 'lint', 'test', 'deploy']\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpf81y8mfu.py\", line 11, in ordonner_dag\n    degres[prerequis_tache] += 1\n    ~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'build'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-FR-010",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.22,
+            "duree_gen_sec": 11.087,
+            "tokens_generes": 257,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp46y0jysy.py\", line 26, in <module>\n    assert minutes_ouvrables_sla('2026-07-10T17:30:00', '2026-07-13T09:45:00', []) == 75\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-011",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.01,
+            "duree_gen_sec": 11.75,
+            "tokens_generes": 271,
+            "erreur": "ce\n    amount = Decimal(raw)\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/tmpyh1qz2jr.py\", line 16, in <module>\n    print(parse_moroccan_price('2.400,75 DHS'))  # Output: '2400.75'\n          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpyh1qz2jr.py\", line 11, in parse_moroccan_price\n    raise ValueError(\"Unparseable string\")\nValueError: Unparseable string",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-012",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 68.42,
+            "duree_gen_sec": 3.999,
+            "tokens_generes": 93,
+            "erreur": "temsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/re/_parser.py\", line 841, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 1",
+            "type_erreur": "AutreErreur"
+          },
+          {
+            "task_id": "PASS1-EN-013",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.93,
+            "duree_gen_sec": 4.848,
+            "tokens_generes": 113,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpxzsrbhjn.py\", line 19, in <module>\n    assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3, 4]}) == {'a.b': 1, 'a.c.d': 2, 'e': [3, 4]}\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpxzsrbhjn.py\", line 15, in flatten_dict\n    _flatten(data)\n    ~~~~~~~~^^^^^^\nTypeError: flatten_dict.<locals>._flatten() missing 1 required positional argument: 'parent_key'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-014",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.01,
+            "duree_gen_sec": 4.986,
+            "tokens_generes": 115,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-015",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.47,
+            "duree_gen_sec": 11.009,
+            "tokens_generes": 256,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpc68buu7x.py\", line 21, in <module>\n    sorted_versions = sort_semver(['1.10.0', '1.2.0-rc.1', '1.2.0'])\n  File \"/tmp/tmpc68buu7x.py\", line 18, in sort_semver\n    return sorted(parsed_versions, key=lambda x: (x[0], x[1], x[2], x[3]))\nTypeError: '<' not supported between instances of 'NoneType' and 'str'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-016",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.39,
+            "duree_gen_sec": 8.509,
+            "tokens_generes": 199,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-017",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.26,
+            "duree_gen_sec": 4.631,
+            "tokens_generes": 108,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-018",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.72,
+            "duree_gen_sec": 5.16,
+            "tokens_generes": 121,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-019",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.86,
+            "duree_gen_sec": 11.49,
+            "tokens_generes": 268,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjja0xrxn.py\", line 48, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-020",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.75,
+            "duree_gen_sec": 7.349,
+            "tokens_generes": 169,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpz3awgozh.py\", line 29, in <module>\n    assert simulate_token_bucket(2.0, 0.5, []) == []\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/tmpz3awgozh.py\", line 8, in simulate_token_bucket\n    last_ts = requests[0][0]\n              ~~~~~~~~^^^\nIndexError: list index out of range",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-021",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.95,
+            "duree_gen_sec": 7.192,
+            "tokens_generes": 168,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-022",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.46,
+            "duree_gen_sec": 3.356,
+            "tokens_generes": 78,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpqytsxw72.py\", line 10, in <module>\n    assert nettoyer_telephone_maroc('06 12-34-56-78') == '+212612345678'\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpqytsxw72.py\", line 6, in nettoyer_telephone_maroc\n    raise ValueError(\"Format de numéro invalide\")\nValueError: Format de numéro invalide",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-023",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.99,
+            "duree_gen_sec": 2.506,
+            "tokens_generes": 58,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-024",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.38,
+            "duree_gen_sec": 7.669,
+            "tokens_generes": 180,
+            "erreur": "ule>\n    assert valider_equilibre_journal([('3421', '1200.00', '0.00'), ('7111', '0.00', '1000.00'), ('4455', '0.00', '200.00')]) == (True, '1200.00')\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpb7xwclwq.py\", line 9, in valider_equilibre_journal\n    raise ValueError(\"Debit et Credit ne peuvent pas être simultanément non vides.\")\nValueError: Debit et Credit ne peuvent pas être simultanément non vides.",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-025",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.99,
+            "duree_gen_sec": 6.808,
+            "tokens_generes": 157,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-026",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.96,
+            "duree_gen_sec": 10.354,
+            "tokens_generes": 241,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp9xkzvcns.py\", line 19, in <module>\n    assert calculer_cotisations_paie('5000.00') == {'cnss': '224.00', 'amo': '113.00', 'total_retenues': '337.00'}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-DAR-027",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.69,
+            "duree_gen_sec": 8.882,
+            "tokens_generes": 208,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-028",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.59,
+            "duree_gen_sec": 7.813,
+            "tokens_generes": 184,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-029",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.35,
+            "duree_gen_sec": 8.562,
+            "tokens_generes": 201,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-030",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.24,
+            "duree_gen_sec": 8.643,
+            "tokens_generes": 204,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpzn2q7p8n.py\", line 30, in <module>\n    assert regrouper_composantes_dsu([('C3', 'C1'), ('C2', 'C3'), ('C5', 'C4')]) == [['C1', 'C2', 'C3'], ['C4', 'C5']]\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpzn2q7p8n.py\", line 23, in regrouper_composantes_dsu\n    comps = defaultdict(list)\n            ^^^^^^^^^^^\nNameError: name 'defaultdict' is not defined",
+            "type_erreur": "NameOrImportError"
+          },
+          {
+            "task_id": "PASS1-AR-031",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.47,
+            "duree_gen_sec": 7.072,
+            "tokens_generes": 164,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-032",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.28,
+            "duree_gen_sec": 2.155,
+            "tokens_generes": 51,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-033",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.9,
+            "duree_gen_sec": 5.828,
+            "tokens_generes": 136,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-034",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.45,
+            "duree_gen_sec": 6.814,
+            "tokens_generes": 159,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpfhqb17vs.py\", line 24, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-035",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.21,
+            "duree_gen_sec": 7.029,
+            "tokens_generes": 166,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-036",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.72,
+            "duree_gen_sec": 8.374,
+            "tokens_generes": 198,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpww1lygp_.py\", line 22, in <module>\n    assert verifier_conflit_conges(ex, '2026-08-05', '2026-08-07', 2) == (False, ['E1', 'E2'])\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpww1lygp_.py\", line 14, in verifier_conflit_conges\n    if not (d_fin < debut or d_deb > fin):\n            ^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'datetime.datetime' and 'str'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-037",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.08,
+            "duree_gen_sec": 7.491,
+            "tokens_generes": 175,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp6ksg8zee.py\", line 31, in <module>\n    assert parser_ini_simple(txt) == {'DEFAULT': {'env': 'prod'}, 'vllm': {'port': '8000', 'quant': 'gptq'}}\n           ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/tmp/tmp6ksg8zee.py\", line 25, in parser_ini_simple\n    sections[current_section][key] = value\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'DEFAULT'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-038",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.87,
+            "duree_gen_sec": 7.88,
+            "tokens_generes": 185,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpnen98lnr.py\", line 20, in <module>\n    assert detecter_anomalies_zscore([10, 11, 9, 10, 11, 9, 50, 10], 5, 2.0) == [6]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-039",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.36,
+            "duree_gen_sec": 5.886,
+            "tokens_generes": 137,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-040",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.79,
+            "duree_gen_sec": 16.244,
+            "tokens_generes": 376,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpng2j3uyz.py\", line 46, in <module>\n    assert simuler_disjoncteur(2, 10.0, ev) == ['ECHEC', 'ECHEC', 'REJETE', 'ECHEC', 'REJETE', 'OK']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          }
+        ]
+      },
+      "comparaison_pass1_vs_16bits": {
+        "nb_taches_communes": 40,
+        "tous_deux_ok": 15,
+        "tous_deux_ko": 20,
+        "a_seul_ok": 2,
+        "b_seul_ok": 3,
+        "delta_b_moins_a_pct": 2.5,
+        "mcnemar_p_value": 1.0,
+        "significatif_5pct": false,
+        "taux_accord_exact_pct": 87.5,
+        "regressions_task_ids": [
+          "PASS1-AR-038",
+          "PASS1-DAR-030"
+        ],
+        "gains_task_ids": [
+          "PASS1-AR-039",
+          "PASS1-DAR-028",
+          "PASS1-EN-017"
+        ],
+        "delta_par_langue_pct": {
+          "darija_ar": 0.0,
+          "darija_arabizi": 0.0,
+          "en": 10.0,
+          "fr": 0.0
+        },
+        "non_regression_ok": true
+      },
+      "sanity_generation": {
+        "ok": true,
+        "temps_gen_sanity_sec": 6.18,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\nmontant_ht = float(input(\"Entrez le montant HT : \"))\ntaux = float(input(\"Entrez le taux de TVA (en décimal)",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En fait, le problème avec les nombres à virgule flottante est qu'ils ne sont pas représentés exactement. Par exemple, 0.1 n'est pas représenté exactement comme 0.1 mais comme",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Lgoula mawjouda 3la koulchi alwadha. Lgroup_size=128, ma9dini fiha 128 ta3rafa. Lgroup_size=-1",
+            "coherent": true
+          }
+        ]
+      },
+      "admissible_val": false,
+      "admissible_test": true,
+      "non_regression_pass1_ok": true
+    },
+    {
+      "exp_id": "E2",
+      "config_id": "gptq_b4_da1_sym1_c192_gs32",
+      "drive_folder_name": "E2_gptq_b4_da1_sym1_c192_gs32",
+      "drive_model_dir": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies/E2_gptq_b4_da1_sym1_c192_gs32",
+      "role": "E2_gagnant_sym_da1",
+      "bits": 4,
+      "desc_act": true,
+      "sym": true,
+      "n_calibration": 192,
+      "group_size": 32,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "horodatage_utc": "2026-12-26T13:17:55.332076+00:00",
+      "backend_eval": "gptqmodel",
+      "temps_quantif_sec": 644.39,
+      "temps_eval_val_sec": 20.68,
+      "temps_eval_test_sec": 32.23,
+      "temps_eval_pass1_sec": 301.09,
+      "temps_total_sec": 1031.91,
+      "pic_vram_quantif_go": 6.827,
+      "vram_allouee_eval_go": 5.86,
+      "vram_pic_eval_go": 9.847,
+      "taille_disque_go": 5.958,
+      "ratio_compression_disque": 2.56,
+      "ppl_val": 8.0242,
+      "delta_ppl_val_pct": 2.1,
+      "bpb_val": 0.767,
+      "delta_bpb_val": 0.0076,
+      "par_categorie_val": {
+        "code": {
+          "perplexite": 2.1267,
+          "bpb": 0.2994,
+          "delta_bpb": 0.0025,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.63
+        },
+        "fr": {
+          "perplexite": 10.2699,
+          "bpb": 0.8644,
+          "delta_bpb": 0.0042,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.14
+        },
+        "en": {
+          "perplexite": 32.8006,
+          "bpb": 0.9094,
+          "delta_bpb": 0.0042,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 1.6
+        },
+        "darija_arabizi": {
+          "perplexite": 127.3657,
+          "bpb": 2.3616,
+          "delta_bpb": 0.0094,
+          "nb_tokens_evalues": 1565,
+          "delta_ppl_pct": 1.95
+        },
+        "darija_ar": {
+          "perplexite": 101.9895,
+          "bpb": 1.3945,
+          "delta_bpb": 0.0073,
+          "nb_tokens_evalues": 1463,
+          "delta_ppl_pct": 2.45
+        }
+      },
+      "ppl_test": 8.2428,
+      "delta_ppl_test_pct": 1.44,
+      "bpb_test": 0.8003,
+      "delta_bpb_test": 0.0054,
+      "par_categorie_test": {
+        "code": {
+          "perplexite": 2.1325,
+          "bpb": 0.3074,
+          "delta_bpb": 0.0023,
+          "nb_tokens_evalues": 8199,
+          "delta_ppl_pct": 0.57
+        },
+        "fr": {
+          "perplexite": 9.5875,
+          "bpb": 0.8375,
+          "delta_bpb": 0.0064,
+          "nb_tokens_evalues": 2702,
+          "delta_ppl_pct": 1.75
+        },
+        "en": {
+          "perplexite": 29.301,
+          "bpb": 0.8912,
+          "delta_bpb": 0.0145,
+          "nb_tokens_evalues": 1454,
+          "delta_ppl_pct": 5.66
+        },
+        "darija_arabizi": {
+          "perplexite": 93.5115,
+          "bpb": 2.3418,
+          "delta_bpb": 0.0104,
+          "nb_tokens_evalues": 2159,
+          "delta_ppl_pct": 2.03
+        },
+        "darija_ar": {
+          "perplexite": 74.275,
+          "bpb": 1.3576,
+          "delta_bpb": 0.0032,
+          "nb_tokens_evalues": 1976,
+          "delta_ppl_pct": 1.0
+        }
+      },
+      "score_val": 3.537,
+      "score_test": 2.877,
+      "pass_at_1": {
+        "temperature": 0.0,
+        "max_new_tokens": 512,
+        "global": {
+          "n": 40,
+          "reussies": 17,
+          "taux": 0.425,
+          "taux_pct": 42.5,
+          "erreur_type": 0.0782,
+          "erreur_type_pct": 7.82,
+          "ic_wilson_95": [
+            0.2851,
+            0.578
+          ],
+          "ic_wilson_95_pct": [
+            28.51,
+            57.8
+          ]
+        },
+        "par_langue": {
+          "darija_ar": {
+            "n": 10,
+            "reussies": 5,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1581,
+            "erreur_type_pct": 15.81,
+            "ic_wilson_95": [
+              0.2366,
+              0.7634
+            ],
+            "ic_wilson_95_pct": [
+              23.66,
+              76.34
+            ]
+          },
+          "darija_arabizi": {
+            "n": 10,
+            "reussies": 7,
+            "taux": 0.7,
+            "taux_pct": 70.0,
+            "erreur_type": 0.1449,
+            "erreur_type_pct": 14.49,
+            "ic_wilson_95": [
+              0.3968,
+              0.8922
+            ],
+            "ic_wilson_95_pct": [
+              39.68,
+              89.22
+            ]
+          },
+          "en": {
+            "n": 10,
+            "reussies": 3,
+            "taux": 0.3,
+            "taux_pct": 30.0,
+            "erreur_type": 0.1449,
+            "erreur_type_pct": 14.49,
+            "ic_wilson_95": [
+              0.1078,
+              0.6032
+            ],
+            "ic_wilson_95_pct": [
+              10.78,
+              60.32
+            ]
+          },
+          "fr": {
+            "n": 10,
+            "reussies": 2,
+            "taux": 0.2,
+            "taux_pct": 20.0,
+            "erreur_type": 0.1265,
+            "erreur_type_pct": 12.65,
+            "ic_wilson_95": [
+              0.0567,
+              0.5098
+            ],
+            "ic_wilson_95_pct": [
+              5.67,
+              50.98
+            ]
+          }
+        },
+        "par_difficulte": {
+          "difficile": {
+            "n": 8,
+            "reussies": 2,
+            "taux": 0.25,
+            "taux_pct": 25.0,
+            "erreur_type": 0.1531,
+            "erreur_type_pct": 15.31,
+            "ic_wilson_95": [
+              0.0715,
+              0.5907
+            ],
+            "ic_wilson_95_pct": [
+              7.15,
+              59.07
+            ]
+          },
+          "facile": {
+            "n": 12,
+            "reussies": 6,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1443,
+            "erreur_type_pct": 14.43,
+            "ic_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "ic_wilson_95_pct": [
+              25.38,
+              74.62
+            ]
+          },
+          "moyen": {
+            "n": 20,
+            "reussies": 9,
+            "taux": 0.45,
+            "taux_pct": 45.0,
+            "erreur_type": 0.1112,
+            "erreur_type_pct": 11.12,
+            "ic_wilson_95": [
+              0.2582,
+              0.6579
+            ],
+            "ic_wilson_95_pct": [
+              25.82,
+              65.79
+            ]
+          }
+        },
+        "par_domaine": {
+          "erp_facturation": {
+            "n": 9,
+            "reussies": 6,
+            "taux": 0.6667,
+            "taux_pct": 66.67,
+            "erreur_type": 0.1571,
+            "erreur_type_pct": 15.71,
+            "ic_wilson_95": [
+              0.3542,
+              0.8794
+            ],
+            "ic_wilson_95_pct": [
+              35.42,
+              87.94
+            ]
+          },
+          "erp_tickets": {
+            "n": 8,
+            "reussies": 5,
+            "taux": 0.625,
+            "taux_pct": 62.5,
+            "erreur_type": 0.1712,
+            "erreur_type_pct": 17.12,
+            "ic_wilson_95": [
+              0.3057,
+              0.8632
+            ],
+            "ic_wilson_95_pct": [
+              30.57,
+              86.32
+            ]
+          },
+          "parsing_validation": {
+            "n": 7,
+            "reussies": 1,
+            "taux": 0.1429,
+            "taux_pct": 14.29,
+            "erreur_type": 0.1323,
+            "erreur_type_pct": 13.23,
+            "ic_wilson_95": [
+              0.0257,
+              0.5131
+            ],
+            "ic_wilson_95_pct": [
+              2.57,
+              51.31
+            ]
+          },
+          "securite_hygiene": {
+            "n": 5,
+            "reussies": 1,
+            "taux": 0.2,
+            "taux_pct": 20.0,
+            "erreur_type": 0.1789,
+            "erreur_type_pct": 17.89,
+            "ic_wilson_95": [
+              0.0362,
+              0.6245
+            ],
+            "ic_wilson_95_pct": [
+              3.62,
+              62.45
+            ]
+          },
+          "structures_algo": {
+            "n": 11,
+            "reussies": 4,
+            "taux": 0.3636,
+            "taux_pct": 36.36,
+            "erreur_type": 0.145,
+            "erreur_type_pct": 14.5,
+            "ic_wilson_95": [
+              0.1517,
+              0.6462
+            ],
+            "ic_wilson_95_pct": [
+              15.17,
+              64.62
+            ]
+          }
+        },
+        "typologie_erreurs": {
+          "OK": 17,
+          "NameOrImportError": 2,
+          "AssertionError": 12,
+          "RuntimeTypeValueError": 8,
+          "AutreErreur": 1
+        },
+        "taux_syntaxe_valide_pct": 100.0,
+        "vitesse_generation": {
+          "total_tokens_generes": 6718,
+          "temps_generation_sec": 298.59,
+          "tokens_par_sec": 22.5,
+          "sec_par_tache": 7.46
+        },
+        "temps_total_sec": 301.09,
+        "details": [
+          {
+            "task_id": "PASS1-FR-001",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.01,
+            "duree_gen_sec": 7.801,
+            "tokens_generes": 173,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-002",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.58,
+            "duree_gen_sec": 3.065,
+            "tokens_generes": 69,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpuohwx15m.py\", line 8, in <module>\n    assert normaliser_slug_doc(\"Procédure d'Avoir — Client #12 !\") == 'procedure-d-avoir-client-12'\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpuohwx15m.py\", line 5, in normaliser_slug_doc\n    return '-'.join(filter(None, re.split(r'\\W+', norm))).strip('-')\n                                 ^^\nNameError: name 're' is not defined. Did you forget to import 're'?",
+            "type_erreur": "NameOrImportError"
+          },
+          {
+            "task_id": "PASS1-FR-003",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.57,
+            "duree_gen_sec": 4.448,
+            "tokens_generes": 100,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp786qclq2.py\", line 14, in <module>\n    assert masquer_email_log('  dev@sub.domain.com ') == 'd***@sub.domain.com'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-004",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.31,
+            "duree_gen_sec": 4.738,
+            "tokens_generes": 99,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-005",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.0,
+            "duree_gen_sec": 7.306,
+            "tokens_generes": 163,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpqct_b585.py\", line 19, in <module>\n    assert prochain_jour_ouvre('2026-07-10', 2, ['2026-07-13']) == '2026-07-15'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-006",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.24,
+            "duree_gen_sec": 5.247,
+            "tokens_generes": 117,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpk9noot_q.py\", line 24, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-007",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.06,
+            "duree_gen_sec": 11.249,
+            "tokens_generes": 250,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpv9wox4yl.py\", line 30, in <module>\n    assert a2 == {'F1': '100.00', 'F3': '100.00'} and r2 == '50.50'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-008",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.14,
+            "duree_gen_sec": 12.105,
+            "tokens_generes": 273,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpiqcsrn3i.py\", line 31, in <module>\n    assert detecter_ruptures_json(old, new) == ['REQUIS_AJOUTE:pays', 'SUPPRIME:note', 'TYPE_CHANGE:age:integer->string']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-009",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.25,
+            "duree_gen_sec": 11.516,
+            "tokens_generes": 262,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpf7b66b7y.py\", line 32, in <module>\n    assert ordonner_dag({'deploy': ['test', 'build'], 'test': ['build'], 'lint': []}) == ['build', 'lint', 'test', 'deploy']\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpf7b66b7y.py\", line 26, in ordonner_dag\n    if len(resultat) != len(degrees):\n                            ^^^^^^^\nNameError: name 'degrees' is not defined. Did you mean: 'degres'?",
+            "type_erreur": "NameOrImportError"
+          },
+          {
+            "task_id": "PASS1-FR-010",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.38,
+            "duree_gen_sec": 9.108,
+            "tokens_generes": 208,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpm2ixzufv.py\", line 21, in <module>\n    assert minutes_ouvrables_sla('2026-07-10T17:30:00', '2026-07-13T09:45:00', []) == 75\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-011",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.16,
+            "duree_gen_sec": 4.946,
+            "tokens_generes": 113,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmph2x_nkph.py\", line 16, in <module>\n    assert parse_moroccan_price('1 250,50 MAD') == '1250.50'\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmph2x_nkph.py\", line 6, in parse_moroccan_price\n    raise ValueError(\"Invalid currency\")\nValueError: Invalid currency",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-012",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.8,
+            "duree_gen_sec": 4.445,
+            "tokens_generes": 102,
+            "erreur": "temsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/re/_parser.py\", line 841, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 1",
+            "type_erreur": "AutreErreur"
+          },
+          {
+            "task_id": "PASS1-EN-013",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.86,
+            "duree_gen_sec": 5.039,
+            "tokens_generes": 114,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpta675tat.py\", line 19, in <module>\n    assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3, 4]}) == {'a.b': 1, 'a.c.d': 2, 'e': [3, 4]}\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpta675tat.py\", line 15, in flatten_dict\n    _flatten(data)\n    ~~~~~~~~^^^^^^\nTypeError: flatten_dict.<locals>._flatten() missing 1 required positional argument: 'parent_key'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-014",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.85,
+            "duree_gen_sec": 5.147,
+            "tokens_generes": 115,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-015",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.65,
+            "duree_gen_sec": 13.165,
+            "tokens_generes": 298,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjzae0eqo.py\", line 31, in <module>\n    assert sort_semver(['1.10.0', '1.2.0', '1.2.0-alpha.1', '1.2.0-rc.1', '0.9.5']) == [\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpjzae0eqo.py\", line 26, in sort_semver\n    sorted_versions = sorted(parsed_versions, key=lambda x: (x[0], x[1], x[2]), cmp=compare_versions)\nTypeError: sort() got an unexpected keyword argument 'cmp'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-016",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.41,
+            "duree_gen_sec": 9.225,
+            "tokens_generes": 209,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-017",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.19,
+            "duree_gen_sec": 4.199,
+            "tokens_generes": 95,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpvrb5ufxb.py\", line 14, in <module>\n    assert render_safe_template('Hello {{ name }}, due {{amount}} MAD', {'name': 'Omar', 'amount': 450}) == 'Hello Omar, due 450 MAD'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-018",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.81,
+            "duree_gen_sec": 5.338,
+            "tokens_generes": 121,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-019",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.94,
+            "duree_gen_sec": 11.894,
+            "tokens_generes": 268,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjjhs03zd.py\", line 49, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-020",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.02,
+            "duree_gen_sec": 7.652,
+            "tokens_generes": 171,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmplj6xpbwo.py\", line 29, in <module>\n    assert simulate_token_bucket(2.0, 0.5, []) == []\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/tmplj6xpbwo.py\", line 9, in simulate_token_bucket\n    last_ts = requests[0][0]\n              ~~~~~~~~^^^\nIndexError: list index out of range",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-021",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.53,
+            "duree_gen_sec": 7.203,
+            "tokens_generes": 163,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-022",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.29,
+            "duree_gen_sec": 3.483,
+            "tokens_generes": 78,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpb503w4r2.py\", line 10, in <module>\n    assert nettoyer_telephone_maroc('06 12-34-56-78') == '+212612345678'\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpb503w4r2.py\", line 6, in nettoyer_telephone_maroc\n    raise ValueError(\"Format de numéro invalide\")\nValueError: Format de numéro invalide",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-023",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.54,
+            "duree_gen_sec": 2.607,
+            "tokens_generes": 59,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-024",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.74,
+            "duree_gen_sec": 7.986,
+            "tokens_generes": 181,
+            "erreur": "ule>\n    assert valider_equilibre_journal([('3421', '1200.00', '0.00'), ('7111', '0.00', '1000.00'), ('4455', '0.00', '200.00')]) == (True, '1200.00')\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp2de3iqsw.py\", line 9, in valider_equilibre_journal\n    raise ValueError(\"Debit et Credit ne peuvent pas être tous les deux non vides.\")\nValueError: Debit et Credit ne peuvent pas être tous les deux non vides.",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-025",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.84,
+            "duree_gen_sec": 7.094,
+            "tokens_generes": 161,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-026",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.36,
+            "duree_gen_sec": 9.218,
+            "tokens_generes": 209,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-027",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.23,
+            "duree_gen_sec": 8.844,
+            "tokens_generes": 199,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-028",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.28,
+            "duree_gen_sec": 8.662,
+            "tokens_generes": 193,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpwhuzy65i.py\", line 23, in <module>\n    assert 'MySecret99' not in t1 and '[SECRET_MASQUE]' in t1 and n1 == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-DAR-029",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.3,
+            "duree_gen_sec": 8.279,
+            "tokens_generes": 185,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-030",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.73,
+            "duree_gen_sec": 10.02,
+            "tokens_generes": 227,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-031",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.91,
+            "duree_gen_sec": 7.69,
+            "tokens_generes": 176,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-032",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.89,
+            "duree_gen_sec": 2.251,
+            "tokens_generes": 51,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-033",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.72,
+            "duree_gen_sec": 5.947,
+            "tokens_generes": 134,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-034",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.48,
+            "duree_gen_sec": 7.106,
+            "tokens_generes": 161,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmprs4dipf3.py\", line 24, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-035",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.53,
+            "duree_gen_sec": 6.963,
+            "tokens_generes": 158,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-036",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 64.3,
+            "duree_gen_sec": 9.858,
+            "tokens_generes": 221,
+            "erreur": "last):\n  File \"/tmp/tmpnb343h5u.py\", line 22, in <module>\n    assert verifier_conflit_conges(ex, '2026-08-05', '2026-08-07', 2) == (False, ['E1', 'E2'])\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpnb343h5u.py\", line 12, in verifier_conflit_conges\n    debut, fin = datetime.strptime(debut, '%Y-%m-%d'), datetime.strptime(fin, '%Y-%m-%d')\n                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nTypeError: strptime() argument 1 must be str, not datetime.datetime",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-037",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.27,
+            "duree_gen_sec": 8.069,
+            "tokens_generes": 181,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpvf_lkjpv.py\", line 31, in <module>\n    assert parser_ini_simple(txt) == {'DEFAULT': {'env': 'prod'}, 'vllm': {'port': '8000', 'quant': 'gptq'}}\n           ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/tmp/tmpvf_lkjpv.py\", line 25, in parser_ini_simple\n    sections[current_section][key] = value\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'DEFAULT'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-038",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.56,
+            "duree_gen_sec": 7.85,
+            "tokens_generes": 176,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-039",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.78,
+            "duree_gen_sec": 7.269,
+            "tokens_generes": 161,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpcng6rvkh.py\", line 25, in <module>\n    assert verifier_chaine_audit([e1, e2], 'sec') == []\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-040",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.59,
+            "duree_gen_sec": 14.554,
+            "tokens_generes": 324,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpgkb5l58r.py\", line 42, in <module>\n    assert simuler_disjoncteur(2, 10.0, ev) == ['ECHEC', 'ECHEC', 'REJETE', 'ECHEC', 'REJETE', 'OK']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          }
+        ]
+      },
+      "comparaison_pass1_vs_16bits": {
+        "nb_taches_communes": 40,
+        "tous_deux_ok": 16,
+        "tous_deux_ko": 22,
+        "a_seul_ok": 1,
+        "b_seul_ok": 1,
+        "delta_b_moins_a_pct": 0.0,
+        "mcnemar_p_value": 1.0,
+        "significatif_5pct": false,
+        "taux_accord_exact_pct": 95.0,
+        "regressions_task_ids": [
+          "PASS1-FR-008"
+        ],
+        "gains_task_ids": [
+          "PASS1-DAR-026"
+        ],
+        "delta_par_langue_pct": {
+          "darija_ar": 0.0,
+          "darija_arabizi": 10.0,
+          "en": 0.0,
+          "fr": -10.0
+        },
+        "non_regression_ok": true
+      },
+      "sanity_generation": {
+        "ok": true,
+        "temps_gen_sanity_sec": 6.3,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En Python, il est préférable d'utiliser le type Decimal pour effectuer des opérations arithmétiques sur les nombres réels plutôt que le type float. C'est parce que le type float est représent",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Lfarq bin group_size=128 w group_size=-1 f GPTQ? \n- Group_size=128: 3la mawdoukh 7wayjib liya t9deri",
+            "coherent": true
+          }
+        ]
+      },
+      "admissible_val": false,
+      "admissible_test": true,
+      "non_regression_pass1_ok": true
+    },
+    {
+      "exp_id": "E3",
+      "config_id": "gptq_b4_da0_sym0_c192_gs64",
+      "drive_folder_name": "E3_gptq_b4_da0_sym0_c192_gs64",
+      "drive_model_dir": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies/E3_gptq_b4_da0_sym0_c192_gs64",
+      "role": "E3_gagnant_leger_asym",
+      "bits": 4,
+      "desc_act": false,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 64,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "horodatage_utc": "2026-12-26T13:35:08.359151+00:00",
+      "backend_eval": "gptqmodel",
+      "temps_quantif_sec": 614.49,
+      "temps_eval_val_sec": 19.83,
+      "temps_eval_test_sec": 30.8,
+      "temps_eval_pass1_sec": 311.93,
+      "temps_total_sec": 1010.62,
+      "pic_vram_quantif_go": 6.827,
+      "vram_allouee_eval_go": 5.698,
+      "vram_pic_eval_go": 9.685,
+      "taille_disque_go": 5.703,
+      "ratio_compression_disque": 2.67,
+      "ppl_val": 7.994,
+      "delta_ppl_val_pct": 1.71,
+      "bpb_val": 0.7656,
+      "delta_bpb_val": 0.0062,
+      "par_categorie_val": {
+        "code": {
+          "perplexite": 2.1279,
+          "bpb": 0.2996,
+          "delta_bpb": 0.0027,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.69
+        },
+        "fr": {
+          "perplexite": 10.2786,
+          "bpb": 0.8648,
+          "delta_bpb": 0.0046,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 1.23
+        },
+        "en": {
+          "perplexite": 32.8331,
+          "bpb": 0.9096,
+          "delta_bpb": 0.0044,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 1.7
+        },
+        "darija_arabizi": {
+          "perplexite": 126.2565,
+          "bpb": 2.3574,
+          "delta_bpb": 0.0052,
+          "nb_tokens_evalues": 1565,
+          "delta_ppl_pct": 1.06
+        },
+        "darija_ar": {
+          "perplexite": 99.7944,
+          "bpb": 1.3879,
+          "delta_bpb": 0.0007,
+          "nb_tokens_evalues": 1463,
+          "delta_ppl_pct": 0.25
+        }
+      },
+      "ppl_test": 8.232,
+      "delta_ppl_test_pct": 1.31,
+      "bpb_test": 0.7998,
+      "delta_bpb_test": 0.0049,
+      "par_categorie_test": {
+        "code": {
+          "perplexite": 2.1373,
+          "bpb": 0.3083,
+          "delta_bpb": 0.0032,
+          "nb_tokens_evalues": 8199,
+          "delta_ppl_pct": 0.79
+        },
+        "fr": {
+          "perplexite": 9.544,
+          "bpb": 0.8358,
+          "delta_bpb": 0.0047,
+          "nb_tokens_evalues": 2702,
+          "delta_ppl_pct": 1.29
+        },
+        "en": {
+          "perplexite": 28.6283,
+          "bpb": 0.8851,
+          "delta_bpb": 0.0084,
+          "nb_tokens_evalues": 1454,
+          "delta_ppl_pct": 3.23
+        },
+        "darija_arabizi": {
+          "perplexite": 92.1247,
+          "bpb": 2.3341,
+          "delta_bpb": 0.0027,
+          "nb_tokens_evalues": 2159,
+          "delta_ppl_pct": 0.52
+        },
+        "darija_ar": {
+          "perplexite": 74.9338,
+          "bpb": 1.3603,
+          "delta_bpb": 0.0059,
+          "nb_tokens_evalues": 1976,
+          "delta_ppl_pct": 1.9
+        }
+      },
+      "score_val": 2.7645,
+      "score_test": 2.3645,
+      "pass_at_1": {
+        "temperature": 0.0,
+        "max_new_tokens": 512,
+        "global": {
+          "n": 40,
+          "reussies": 20,
+          "taux": 0.5,
+          "taux_pct": 50.0,
+          "erreur_type": 0.0791,
+          "erreur_type_pct": 7.91,
+          "ic_wilson_95": [
+            0.352,
+            0.648
+          ],
+          "ic_wilson_95_pct": [
+            35.2,
+            64.8
+          ]
+        },
+        "par_langue": {
+          "darija_ar": {
+            "n": 10,
+            "reussies": 5,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1581,
+            "erreur_type_pct": 15.81,
+            "ic_wilson_95": [
+              0.2366,
+              0.7634
+            ],
+            "ic_wilson_95_pct": [
+              23.66,
+              76.34
+            ]
+          },
+          "darija_arabizi": {
+            "n": 10,
+            "reussies": 8,
+            "taux": 0.8,
+            "taux_pct": 80.0,
+            "erreur_type": 0.1265,
+            "erreur_type_pct": 12.65,
+            "ic_wilson_95": [
+              0.4902,
+              0.9433
+            ],
+            "ic_wilson_95_pct": [
+              49.02,
+              94.33
+            ]
+          },
+          "en": {
+            "n": 10,
+            "reussies": 3,
+            "taux": 0.3,
+            "taux_pct": 30.0,
+            "erreur_type": 0.1449,
+            "erreur_type_pct": 14.49,
+            "ic_wilson_95": [
+              0.1078,
+              0.6032
+            ],
+            "ic_wilson_95_pct": [
+              10.78,
+              60.32
+            ]
+          },
+          "fr": {
+            "n": 10,
+            "reussies": 4,
+            "taux": 0.4,
+            "taux_pct": 40.0,
+            "erreur_type": 0.1549,
+            "erreur_type_pct": 15.49,
+            "ic_wilson_95": [
+              0.1682,
+              0.6873
+            ],
+            "ic_wilson_95_pct": [
+              16.82,
+              68.73
+            ]
+          }
+        },
+        "par_difficulte": {
+          "difficile": {
+            "n": 8,
+            "reussies": 3,
+            "taux": 0.375,
+            "taux_pct": 37.5,
+            "erreur_type": 0.1712,
+            "erreur_type_pct": 17.12,
+            "ic_wilson_95": [
+              0.1368,
+              0.6943
+            ],
+            "ic_wilson_95_pct": [
+              13.68,
+              69.43
+            ]
+          },
+          "facile": {
+            "n": 12,
+            "reussies": 6,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1443,
+            "erreur_type_pct": 14.43,
+            "ic_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "ic_wilson_95_pct": [
+              25.38,
+              74.62
+            ]
+          },
+          "moyen": {
+            "n": 20,
+            "reussies": 11,
+            "taux": 0.55,
+            "taux_pct": 55.0,
+            "erreur_type": 0.1112,
+            "erreur_type_pct": 11.12,
+            "ic_wilson_95": [
+              0.3421,
+              0.7418
+            ],
+            "ic_wilson_95_pct": [
+              34.21,
+              74.18
+            ]
+          }
+        },
+        "par_domaine": {
+          "erp_facturation": {
+            "n": 9,
+            "reussies": 5,
+            "taux": 0.5556,
+            "taux_pct": 55.56,
+            "erreur_type": 0.1656,
+            "erreur_type_pct": 16.56,
+            "ic_wilson_95": [
+              0.2667,
+              0.8112
+            ],
+            "ic_wilson_95_pct": [
+              26.67,
+              81.12
+            ]
+          },
+          "erp_tickets": {
+            "n": 8,
+            "reussies": 4,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1768,
+            "erreur_type_pct": 17.68,
+            "ic_wilson_95": [
+              0.2152,
+              0.7848
+            ],
+            "ic_wilson_95_pct": [
+              21.52,
+              78.48
+            ]
+          },
+          "parsing_validation": {
+            "n": 7,
+            "reussies": 3,
+            "taux": 0.4286,
+            "taux_pct": 42.86,
+            "erreur_type": 0.187,
+            "erreur_type_pct": 18.7,
+            "ic_wilson_95": [
+              0.1582,
+              0.7495
+            ],
+            "ic_wilson_95_pct": [
+              15.82,
+              74.95
+            ]
+          },
+          "securite_hygiene": {
+            "n": 5,
+            "reussies": 2,
+            "taux": 0.4,
+            "taux_pct": 40.0,
+            "erreur_type": 0.2191,
+            "erreur_type_pct": 21.91,
+            "ic_wilson_95": [
+              0.1176,
+              0.7693
+            ],
+            "ic_wilson_95_pct": [
+              11.76,
+              76.93
+            ]
+          },
+          "structures_algo": {
+            "n": 11,
+            "reussies": 6,
+            "taux": 0.5455,
+            "taux_pct": 54.55,
+            "erreur_type": 0.1501,
+            "erreur_type_pct": 15.01,
+            "ic_wilson_95": [
+              0.2801,
+              0.7873
+            ],
+            "ic_wilson_95_pct": [
+              28.01,
+              78.73
+            ]
+          }
+        },
+        "typologie_erreurs": {
+          "OK": 20,
+          "NameOrImportError": 1,
+          "AssertionError": 11,
+          "RuntimeTypeValueError": 7,
+          "AutreErreur": 1
+        },
+        "taux_syntaxe_valide_pct": 100.0,
+        "vitesse_generation": {
+          "total_tokens_generes": 7109,
+          "temps_generation_sec": 309.42,
+          "tokens_par_sec": 22.98,
+          "sec_par_tache": 7.74
+        },
+        "temps_total_sec": 311.93,
+        "details": [
+          {
+            "task_id": "PASS1-FR-001",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 77.76,
+            "duree_gen_sec": 7.96,
+            "tokens_generes": 175,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-002",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.61,
+            "duree_gen_sec": 3.584,
+            "tokens_generes": 69,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpomnh9clc.py\", line 8, in <module>\n    assert normaliser_slug_doc(\"Procédure d'Avoir — Client #12 !\") == 'procedure-d-avoir-client-12'\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpomnh9clc.py\", line 5, in normaliser_slug_doc\n    return '-'.join(filter(None, re.split(r'[^\\w]+', normale))).strip('-')\n                                 ^^\nNameError: name 're' is not defined. Did you forget to import 're'?",
+            "type_erreur": "NameOrImportError"
+          },
+          {
+            "task_id": "PASS1-FR-003",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.31,
+            "duree_gen_sec": 5.27,
+            "tokens_generes": 98,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpb8nhz7v6.py\", line 14, in <module>\n    assert masquer_email_log('  dev@sub.domain.com ') == 'd***@sub.domain.com'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-004",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.41,
+            "duree_gen_sec": 4.251,
+            "tokens_generes": 90,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-005",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.08,
+            "duree_gen_sec": 7.495,
+            "tokens_generes": 171,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpiit2km8m.py\", line 19, in <module>\n    assert prochain_jour_ouvre('2026-07-10', 2, ['2026-07-13']) == '2026-07-15'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-006",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.28,
+            "duree_gen_sec": 8.715,
+            "tokens_generes": 200,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-007",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.84,
+            "duree_gen_sec": 11.211,
+            "tokens_generes": 257,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpv9g_e06x.py\", line 33, in <module>\n    assert a2 == {'F1': '100.00', 'F3': '100.00'} and r2 == '50.50'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-008",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.3,
+            "duree_gen_sec": 10.527,
+            "tokens_generes": 244,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-009",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.01,
+            "duree_gen_sec": 13.423,
+            "tokens_generes": 313,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpy52txs1e.py\", line 33, in <module>\n    assert ordonner_dag({'deploy': ['test', 'build'], 'test': ['build'], 'lint': []}) == ['build', 'lint', 'test', 'deploy']\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpy52txs1e.py\", line 8, in ordonner_dag\n    degres_entrants[prereq] += 1\n    ~~~~~~~~~~~~~~~^^^^^^^^\nKeyError: 'build'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-FR-010",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.84,
+            "duree_gen_sec": 9.013,
+            "tokens_generes": 211,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpghv5rbg6.py\", line 21, in <module>\n    assert minutes_ouvrables_sla('2026-07-10T17:30:00', '2026-07-13T09:45:00', []) == 75\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-011",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.2,
+            "duree_gen_sec": 13.511,
+            "tokens_generes": 316,
+            "erreur": " amount = Decimal(raw)\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/tmp8cac6cnf.py\", line 25, in <module>\n    print(parse_moroccan_price('2.400,75 DHS'))  # Output: '2400.75'\n          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp8cac6cnf.py\", line 20, in parse_moroccan_price\n    raise ValueError(\"Invalid number format\")\nValueError: Invalid number format",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-012",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.9,
+            "duree_gen_sec": 4.003,
+            "tokens_generes": 93,
+            "erreur": "temsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/re/_parser.py\", line 841, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 1",
+            "type_erreur": "AutreErreur"
+          },
+          {
+            "task_id": "PASS1-EN-013",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 58.55,
+            "duree_gen_sec": 4.91,
+            "tokens_generes": 113,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpwt96xfio.py\", line 19, in <module>\n    assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3, 4]}) == {'a.b': 1, 'a.c.d': 2, 'e': [3, 4]}\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpwt96xfio.py\", line 15, in flatten_dict\n    _flatten(data)\n    ~~~~~~~~^^^^^^\nTypeError: flatten_dict.<locals>._flatten() missing 1 required positional argument: 'parent_key'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-014",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 61.26,
+            "duree_gen_sec": 4.992,
+            "tokens_generes": 115,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-015",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.46,
+            "duree_gen_sec": 5.977,
+            "tokens_generes": 138,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpa40ce_82.py\", line 19, in <module>\n    assert sort_semver(['1.10.0', '1.2.0', '1.2.0-alpha.1', '1.2.0-rc.1', '0.9.5']) == [\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '0.9.5', '1.2.0-alpha.1', '1.2.0-rc.1', '1.2.0', '1.10.0'\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ]\n    ^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-016",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 58.82,
+            "duree_gen_sec": 6.857,
+            "tokens_generes": 158,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmprbhxd2vd.py\", line 18, in <module>\n    assert 0.90 < lo < 0.93 and hi == 1.0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-017",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.31,
+            "duree_gen_sec": 4.782,
+            "tokens_generes": 111,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-018",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.12,
+            "duree_gen_sec": 5.29,
+            "tokens_generes": 122,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpyc3piw1i.py\", line 18, in <module>\n    assert check_rbac_access(['viewer'], ['RABAT'], 'invoice:approve', 'RABAT') is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-019",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.55,
+            "duree_gen_sec": 11.307,
+            "tokens_generes": 264,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpik_cohyu.py\", line 48, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-020",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.89,
+            "duree_gen_sec": 7.874,
+            "tokens_generes": 182,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-021",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.24,
+            "duree_gen_sec": 6.991,
+            "tokens_generes": 160,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-022",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 58.78,
+            "duree_gen_sec": 3.558,
+            "tokens_generes": 81,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmphayq8sxl.py\", line 10, in <module>\n    assert nettoyer_telephone_maroc('06 12-34-56-78') == '+212612345678'\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmphayq8sxl.py\", line 6, in nettoyer_telephone_maroc\n    raise ValueError(\"Format de numéro invalide\")\nValueError: Format de numéro invalide",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-023",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.07,
+            "duree_gen_sec": 2.877,
+            "tokens_generes": 66,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-024",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.51,
+            "duree_gen_sec": 8.472,
+            "tokens_generes": 195,
+            "erreur": ".py\", line 23, in <module>\n    assert valider_equilibre_journal([('3421', '1200.00', '0.00'), ('7111', '0.00', '1000.00'), ('4455', '0.00', '200.00')]) == (True, '1200.00')\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpfl2b976n.py\", line 9, in valider_equilibre_journal\n    raise ValueError(\"Ecriture invalide : debit et credit non exclusifs\")\nValueError: Ecriture invalide : debit et credit non exclusifs",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-025",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.87,
+            "duree_gen_sec": 6.728,
+            "tokens_generes": 156,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-026",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.09,
+            "duree_gen_sec": 8.999,
+            "tokens_generes": 209,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-027",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.92,
+            "duree_gen_sec": 8.498,
+            "tokens_generes": 196,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-028",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.23,
+            "duree_gen_sec": 8.509,
+            "tokens_generes": 199,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-029",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.98,
+            "duree_gen_sec": 8.679,
+            "tokens_generes": 201,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-030",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.28,
+            "duree_gen_sec": 10.41,
+            "tokens_generes": 241,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-031",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.58,
+            "duree_gen_sec": 7.118,
+            "tokens_generes": 164,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-032",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 54.75,
+            "duree_gen_sec": 2.232,
+            "tokens_generes": 51,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-033",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.44,
+            "duree_gen_sec": 5.91,
+            "tokens_generes": 136,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-034",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.05,
+            "duree_gen_sec": 6.806,
+            "tokens_generes": 159,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmplwipdcbw.py\", line 23, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-035",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.06,
+            "duree_gen_sec": 7.148,
+            "tokens_generes": 165,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-036",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 65.79,
+            "duree_gen_sec": 9.61,
+            "tokens_generes": 221,
+            "erreur": "last):\n  File \"/tmp/tmphoa5a7jb.py\", line 22, in <module>\n    assert verifier_conflit_conges(ex, '2026-08-05', '2026-08-07', 2) == (False, ['E1', 'E2'])\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmphoa5a7jb.py\", line 12, in verifier_conflit_conges\n    debut, fin = datetime.strptime(debut, \"%Y-%m-%d\"), datetime.strptime(fin, \"%Y-%m-%d\")\n                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nTypeError: strptime() argument 1 must be str, not datetime.datetime",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-037",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.41,
+            "duree_gen_sec": 7.463,
+            "tokens_generes": 173,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp50_wh3s_.py\", line 29, in <module>\n    assert parser_ini_simple(txt) == {'DEFAULT': {'env': 'prod'}, 'vllm': {'port': '8000', 'quant': 'gptq'}}\n           ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/tmp/tmp50_wh3s_.py\", line 21, in parser_ini_simple\n    sections[current_section][key.strip()] = value.strip()\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'DEFAULT'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-038",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.68,
+            "duree_gen_sec": 7.416,
+            "tokens_generes": 173,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-039",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.02,
+            "duree_gen_sec": 9.508,
+            "tokens_generes": 219,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpzr9zhow0.py\", line 31, in <module>\n    assert verifier_chaine_audit([e1, e2], 'sec') == []\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-040",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.35,
+            "duree_gen_sec": 21.538,
+            "tokens_generes": 504,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmptai3c3iw.py\", line 57, in <module>\n    assert simuler_disjoncteur(2, 10.0, ev) == ['ECHEC', 'ECHEC', 'REJETE', 'ECHEC', 'REJETE', 'OK']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          }
+        ]
+      },
+      "comparaison_pass1_vs_16bits": {
+        "nb_taches_communes": 40,
+        "tous_deux_ok": 15,
+        "tous_deux_ko": 18,
+        "a_seul_ok": 2,
+        "b_seul_ok": 5,
+        "delta_b_moins_a_pct": 7.5,
+        "mcnemar_p_value": 0.453125,
+        "significatif_5pct": false,
+        "taux_accord_exact_pct": 82.5,
+        "regressions_task_ids": [
+          "PASS1-EN-016",
+          "PASS1-EN-018"
+        ],
+        "gains_task_ids": [
+          "PASS1-DAR-026",
+          "PASS1-DAR-028",
+          "PASS1-EN-017",
+          "PASS1-EN-020",
+          "PASS1-FR-006"
+        ],
+        "delta_par_langue_pct": {
+          "darija_ar": 0.0,
+          "darija_arabizi": 20.0,
+          "en": 0.0,
+          "fr": 10.0
+        },
+        "non_regression_ok": true
+      },
+      "sanity_generation": {
+        "ok": true,
+        "temps_gen_sanity_sec": 6.21,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\ndef calculer_montant_ttc(montant_ht: float, taux: float = 0.20) -> float:\n    \"\"\"Calcule le",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "1. Précision : Les chiffres décimaux sont plus précis que les chiffres flottants, ce qui est essentiel pour les opérations financières où la moindre erreur peut avoir des conséquences",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Lgroup_size=128, t3awel 7wayjib liya l9tikhaa. Lgroup_size=-1, t3awel 7jibli l9tikhaa li ghadi",
+            "coherent": true
+          }
+        ]
+      },
+      "admissible_val": true,
+      "admissible_test": true,
+      "non_regression_pass1_ok": true
+    },
+    {
+      "exp_id": "E4",
+      "config_id": "gptq_b4_da1_sym0_c192_gs32",
+      "drive_folder_name": "E4_gptq_b4_da1_sym0_c192_gs32",
+      "drive_model_dir": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies/E4_gptq_b4_da1_sym0_c192_gs32",
+      "role": "E4_gagnant_qualite_asym",
+      "bits": 4,
+      "desc_act": true,
+      "sym": false,
+      "n_calibration": 192,
+      "group_size": 32,
+      "compatible_vllm": true,
+      "compatible_marlin": false,
+      "notes_compatibilite": [
+        "desc_act=True ralentit vLLM et peut poser probleme avec certains kernels.",
+        "sym=False desactive l'acceleration Marlin dans vLLM."
+      ],
+      "statut": "termine",
+      "erreur": null,
+      "horodatage_utc": "2026-12-26T13:52:00.071030+00:00",
+      "backend_eval": "gptqmodel",
+      "temps_quantif_sec": 663.87,
+      "temps_eval_val_sec": 28.61,
+      "temps_eval_test_sec": 41.68,
+      "temps_eval_pass1_sec": 673.3,
+      "temps_total_sec": 1477.5,
+      "pic_vram_quantif_go": 6.827,
+      "vram_allouee_eval_go": 5.958,
+      "vram_pic_eval_go": 9.945,
+      "taille_disque_go": 5.958,
+      "ratio_compression_disque": 2.56,
+      "ppl_val": 7.9712,
+      "delta_ppl_val_pct": 1.42,
+      "bpb_val": 0.7646,
+      "delta_bpb_val": 0.0052,
+      "par_categorie_val": {
+        "code": {
+          "perplexite": 2.1195,
+          "bpb": 0.298,
+          "delta_bpb": 0.0011,
+          "nb_tokens_evalues": 5716,
+          "delta_ppl_pct": 0.29
+        },
+        "fr": {
+          "perplexite": 10.4905,
+          "bpb": 0.8723,
+          "delta_bpb": 0.0121,
+          "nb_tokens_evalues": 1846,
+          "delta_ppl_pct": 3.31
+        },
+        "en": {
+          "perplexite": 32.5714,
+          "bpb": 0.9075,
+          "delta_bpb": 0.0023,
+          "nb_tokens_evalues": 1159,
+          "delta_ppl_pct": 0.89
+        },
+        "darija_arabizi": {
+          "perplexite": 127.8722,
+          "bpb": 2.3636,
+          "delta_bpb": 0.0114,
+          "nb_tokens_evalues": 1565,
+          "delta_ppl_pct": 2.35
+        },
+        "darija_ar": {
+          "perplexite": 101.5417,
+          "bpb": 1.3932,
+          "delta_bpb": 0.006,
+          "nb_tokens_evalues": 1463,
+          "delta_ppl_pct": 2.0
+        }
+      },
+      "ppl_test": 8.2057,
+      "delta_ppl_test_pct": 0.98,
+      "bpb_test": 0.7986,
+      "delta_bpb_test": 0.0037,
+      "par_categorie_test": {
+        "code": {
+          "perplexite": 2.1335,
+          "bpb": 0.3076,
+          "delta_bpb": 0.0025,
+          "nb_tokens_evalues": 8199,
+          "delta_ppl_pct": 0.61
+        },
+        "fr": {
+          "perplexite": 9.6498,
+          "bpb": 0.8399,
+          "delta_bpb": 0.0088,
+          "nb_tokens_evalues": 2702,
+          "delta_ppl_pct": 2.41
+        },
+        "en": {
+          "perplexite": 28.3156,
+          "bpb": 0.8822,
+          "delta_bpb": 0.0055,
+          "nb_tokens_evalues": 1454,
+          "delta_ppl_pct": 2.1
+        },
+        "darija_arabizi": {
+          "perplexite": 93.0513,
+          "bpb": 2.3393,
+          "delta_bpb": 0.0079,
+          "nb_tokens_evalues": 2159,
+          "delta_ppl_pct": 1.53
+        },
+        "darija_ar": {
+          "perplexite": 74.0796,
+          "bpb": 1.3567,
+          "delta_bpb": 0.0023,
+          "nb_tokens_evalues": 1976,
+          "delta_ppl_pct": 0.74
+        }
+      },
+      "score_val": 2.857,
+      "score_test": 2.417,
+      "pass_at_1": {
+        "temperature": 0.0,
+        "max_new_tokens": 512,
+        "global": {
+          "n": 40,
+          "reussies": 19,
+          "taux": 0.475,
+          "taux_pct": 47.5,
+          "erreur_type": 0.079,
+          "erreur_type_pct": 7.9,
+          "ic_wilson_95": [
+            0.3294,
+            0.625
+          ],
+          "ic_wilson_95_pct": [
+            32.94,
+            62.5
+          ]
+        },
+        "par_langue": {
+          "darija_ar": {
+            "n": 10,
+            "reussies": 6,
+            "taux": 0.6,
+            "taux_pct": 60.0,
+            "erreur_type": 0.1549,
+            "erreur_type_pct": 15.49,
+            "ic_wilson_95": [
+              0.3127,
+              0.8318
+            ],
+            "ic_wilson_95_pct": [
+              31.27,
+              83.18
+            ]
+          },
+          "darija_arabizi": {
+            "n": 10,
+            "reussies": 8,
+            "taux": 0.8,
+            "taux_pct": 80.0,
+            "erreur_type": 0.1265,
+            "erreur_type_pct": 12.65,
+            "ic_wilson_95": [
+              0.4902,
+              0.9433
+            ],
+            "ic_wilson_95_pct": [
+              49.02,
+              94.33
+            ]
+          },
+          "en": {
+            "n": 10,
+            "reussies": 3,
+            "taux": 0.3,
+            "taux_pct": 30.0,
+            "erreur_type": 0.1449,
+            "erreur_type_pct": 14.49,
+            "ic_wilson_95": [
+              0.1078,
+              0.6032
+            ],
+            "ic_wilson_95_pct": [
+              10.78,
+              60.32
+            ]
+          },
+          "fr": {
+            "n": 10,
+            "reussies": 2,
+            "taux": 0.2,
+            "taux_pct": 20.0,
+            "erreur_type": 0.1265,
+            "erreur_type_pct": 12.65,
+            "ic_wilson_95": [
+              0.0567,
+              0.5098
+            ],
+            "ic_wilson_95_pct": [
+              5.67,
+              50.98
+            ]
+          }
+        },
+        "par_difficulte": {
+          "difficile": {
+            "n": 8,
+            "reussies": 3,
+            "taux": 0.375,
+            "taux_pct": 37.5,
+            "erreur_type": 0.1712,
+            "erreur_type_pct": 17.12,
+            "ic_wilson_95": [
+              0.1368,
+              0.6943
+            ],
+            "ic_wilson_95_pct": [
+              13.68,
+              69.43
+            ]
+          },
+          "facile": {
+            "n": 12,
+            "reussies": 6,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1443,
+            "erreur_type_pct": 14.43,
+            "ic_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "ic_wilson_95_pct": [
+              25.38,
+              74.62
+            ]
+          },
+          "moyen": {
+            "n": 20,
+            "reussies": 10,
+            "taux": 0.5,
+            "taux_pct": 50.0,
+            "erreur_type": 0.1118,
+            "erreur_type_pct": 11.18,
+            "ic_wilson_95": [
+              0.2993,
+              0.7007
+            ],
+            "ic_wilson_95_pct": [
+              29.93,
+              70.07
+            ]
+          }
+        },
+        "par_domaine": {
+          "erp_facturation": {
+            "n": 9,
+            "reussies": 6,
+            "taux": 0.6667,
+            "taux_pct": 66.67,
+            "erreur_type": 0.1571,
+            "erreur_type_pct": 15.71,
+            "ic_wilson_95": [
+              0.3542,
+              0.8794
+            ],
+            "ic_wilson_95_pct": [
+              35.42,
+              87.94
+            ]
+          },
+          "erp_tickets": {
+            "n": 8,
+            "reussies": 5,
+            "taux": 0.625,
+            "taux_pct": 62.5,
+            "erreur_type": 0.1712,
+            "erreur_type_pct": 17.12,
+            "ic_wilson_95": [
+              0.3057,
+              0.8632
+            ],
+            "ic_wilson_95_pct": [
+              30.57,
+              86.32
+            ]
+          },
+          "parsing_validation": {
+            "n": 7,
+            "reussies": 1,
+            "taux": 0.1429,
+            "taux_pct": 14.29,
+            "erreur_type": 0.1323,
+            "erreur_type_pct": 13.23,
+            "ic_wilson_95": [
+              0.0257,
+              0.5131
+            ],
+            "ic_wilson_95_pct": [
+              2.57,
+              51.31
+            ]
+          },
+          "securite_hygiene": {
+            "n": 5,
+            "reussies": 3,
+            "taux": 0.6,
+            "taux_pct": 60.0,
+            "erreur_type": 0.2191,
+            "erreur_type_pct": 21.91,
+            "ic_wilson_95": [
+              0.2307,
+              0.8824
+            ],
+            "ic_wilson_95_pct": [
+              23.07,
+              88.24
+            ]
+          },
+          "structures_algo": {
+            "n": 11,
+            "reussies": 4,
+            "taux": 0.3636,
+            "taux_pct": 36.36,
+            "erreur_type": 0.145,
+            "erreur_type_pct": 14.5,
+            "ic_wilson_95": [
+              0.1517,
+              0.6462
+            ],
+            "ic_wilson_95_pct": [
+              15.17,
+              64.62
+            ]
+          }
+        },
+        "typologie_erreurs": {
+          "OK": 19,
+          "AssertionError": 13,
+          "RuntimeTypeValueError": 7,
+          "AutreErreur": 1
+        },
+        "taux_syntaxe_valide_pct": 100.0,
+        "vitesse_generation": {
+          "total_tokens_generes": 6889,
+          "temps_generation_sec": 670.78,
+          "tokens_par_sec": 10.27,
+          "sec_par_tache": 16.77
+        },
+        "temps_total_sec": 673.3,
+        "details": [
+          {
+            "task_id": "PASS1-FR-001",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 57.95,
+            "duree_gen_sec": 17.967,
+            "tokens_generes": 169,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-002",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.71,
+            "duree_gen_sec": 7.413,
+            "tokens_generes": 76,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpjn2kyvr3.py\", line 10, in <module>\n    assert normaliser_slug_doc(\"Procédure d'Avoir — Client #12 !\") == 'procedure-d-avoir-client-12'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-003",
+            "langue_prompt": "fr",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 58.47,
+            "duree_gen_sec": 8.721,
+            "tokens_generes": 89,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpf14n8clj.py\", line 10, in <module>\n    assert masquer_email_log('x@corp.ma') == '***@corp.ma'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-004",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.42,
+            "duree_gen_sec": 8.92,
+            "tokens_generes": 91,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-FR-005",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.07,
+            "duree_gen_sec": 15.904,
+            "tokens_generes": 163,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpi814ckeg.py\", line 19, in <module>\n    assert prochain_jour_ouvre('2026-07-10', 2, ['2026-07-13']) == '2026-07-15'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-006",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.2,
+            "duree_gen_sec": 14.086,
+            "tokens_generes": 145,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp_dx4xchh.py\", line 27, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-007",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 65.53,
+            "duree_gen_sec": 25.24,
+            "tokens_generes": 261,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpynhc1_d5.py\", line 34, in <module>\n    assert a2 == {'F1': '100.00', 'F3': '100.00'} and r2 == '50.50'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-008",
+            "langue_prompt": "fr",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.71,
+            "duree_gen_sec": 21.617,
+            "tokens_generes": 223,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpqb26euqn.py\", line 25, in <module>\n    assert detecter_ruptures_json(old, new) == ['REQUIS_AJOUTE:pays', 'SUPPRIME:note', 'TYPE_CHANGE:age:integer->string']\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/tmp/tmpqb26euqn.py\", line 16, in detecter_ruptures_json\n    defi_nouvelle = nouveau['properties'][champ]\n                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^\nKeyError: 'note'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-FR-009",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.96,
+            "duree_gen_sec": 37.548,
+            "tokens_generes": 387,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp1mj7e798.py\", line 37, in <module>\n    assert ordonner_dag({'deploy': ['test', 'build'], 'test': ['build'], 'lint': []}) == ['build', 'lint', 'test', 'deploy']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-FR-010",
+            "langue_prompt": "fr",
+            "difficulte": "difficile",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 63.53,
+            "duree_gen_sec": 21.285,
+            "tokens_generes": 219,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpra0y8y2z.py\", line 23, in <module>\n    assert minutes_ouvrables_sla('2026-07-10T17:30:00', '2026-07-13T09:45:00', []) == 75\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-011",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 62.15,
+            "duree_gen_sec": 15.357,
+            "tokens_generes": 158,
+            "erreur": "_price\n    amount = Decimal(amount)\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/tmpfu_f5l4x.py\", line 25, in <module>\n    assert parse_moroccan_price('2.400,75 DHS') == '2400.75'\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpfu_f5l4x.py\", line 20, in parse_moroccan_price\n    raise ValueError(\"Unparseable string\")\nValueError: Unparseable string",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-012",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "securite_hygiene",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.07,
+            "duree_gen_sec": 9.347,
+            "tokens_generes": 96,
+            "erreur": "temsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/re/_parser.py\", line 841, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 1",
+            "type_erreur": "AutreErreur"
+          },
+          {
+            "task_id": "PASS1-EN-013",
+            "langue_prompt": "en",
+            "difficulte": "facile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.12,
+            "duree_gen_sec": 11.091,
+            "tokens_generes": 114,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpyfrqlyy9.py\", line 19, in <module>\n    assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3, 4]}) == {'a.b': 1, 'a.c.d': 2, 'e': [3, 4]}\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpyfrqlyy9.py\", line 15, in flatten_dict\n    _flatten(data)\n    ~~~~~~~~^^^^^^\nTypeError: flatten_dict.<locals>._flatten() missing 1 required positional argument: 'parent_key'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-EN-014",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.29,
+            "duree_gen_sec": 11.208,
+            "tokens_generes": 115,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-015",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 58.76,
+            "duree_gen_sec": 11.577,
+            "tokens_generes": 119,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpn5nj0vky.py\", line 17, in <module>\n    assert sort_semver(['1.10.0', '1.2.0', '1.2.0-alpha.1', '1.2.0-rc.1', '0.9.5']) == [\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '0.9.5', '1.2.0-alpha.1', '1.2.0-rc.1', '1.2.0', '1.10.0'\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ]\n    ^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-016",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.81,
+            "duree_gen_sec": 23.874,
+            "tokens_generes": 246,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-017",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.56,
+            "duree_gen_sec": 9.252,
+            "tokens_generes": 95,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpwytqe40x.py\", line 13, in <module>\n    assert render_safe_template('Hello {{ name }}, due {{amount}} MAD', {'name': 'Omar', 'amount': 450}) == 'Hello Omar, due 450 MAD'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-018",
+            "langue_prompt": "en",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.11,
+            "duree_gen_sec": 11.778,
+            "tokens_generes": 121,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-EN-019",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.86,
+            "duree_gen_sec": 24.532,
+            "tokens_generes": 253,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpku8dlid7.py\", line 46, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-EN-020",
+            "langue_prompt": "en",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.7,
+            "duree_gen_sec": 16.609,
+            "tokens_generes": 171,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpnd_6w7e1.py\", line 29, in <module>\n    assert simulate_token_bucket(2.0, 0.5, []) == []\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/tmp/tmpnd_6w7e1.py\", line 8, in simulate_token_bucket\n    last_ts = requests[0][0]\n              ~~~~~~~~^^^\nIndexError: list index out of range",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-021",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.98,
+            "duree_gen_sec": 16.03,
+            "tokens_generes": 165,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-022",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.76,
+            "duree_gen_sec": 7.81,
+            "tokens_generes": 80,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpukdyfur_.py\", line 10, in <module>\n    assert nettoyer_telephone_maroc('06 12-34-56-78') == '+212612345678'\n           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpukdyfur_.py\", line 6, in nettoyer_telephone_maroc\n    raise ValueError(\"Format de numéro invalide\")\nValueError: Format de numéro invalide",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-DAR-023",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.89,
+            "duree_gen_sec": 6.451,
+            "tokens_generes": 66,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-024",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 61.77,
+            "duree_gen_sec": 19.608,
+            "tokens_generes": 202,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpkfq40vp9.py\", line 29, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-DAR-025",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.52,
+            "duree_gen_sec": 16.808,
+            "tokens_generes": 173,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-026",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 58.06,
+            "duree_gen_sec": 21.63,
+            "tokens_generes": 223,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-027",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.6,
+            "duree_gen_sec": 19.299,
+            "tokens_generes": 199,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-028",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "moyen",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.31,
+            "duree_gen_sec": 15.053,
+            "tokens_generes": 155,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-029",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.91,
+            "duree_gen_sec": 19.493,
+            "tokens_generes": 201,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-DAR-030",
+            "langue_prompt": "darija_arabizi",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.04,
+            "duree_gen_sec": 21.725,
+            "tokens_generes": 224,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-031",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_facturation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.87,
+            "duree_gen_sec": 15.931,
+            "tokens_generes": 164,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-032",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "parsing_validation",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 55.33,
+            "duree_gen_sec": 4.985,
+            "tokens_generes": 51,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-033",
+            "langue_prompt": "darija_ar",
+            "difficulte": "facile",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 61.1,
+            "duree_gen_sec": 13.026,
+            "tokens_generes": 134,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-034",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_facturation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 60.95,
+            "duree_gen_sec": 16.222,
+            "tokens_generes": 167,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp3qgbi4ga.py\", line 23, in <module>\n    assert False\n           ^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          },
+          {
+            "task_id": "PASS1-AR-035",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 60.38,
+            "duree_gen_sec": 15.537,
+            "tokens_generes": 160,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-036",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "erp_tickets",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 65.92,
+            "duree_gen_sec": 21.64,
+            "tokens_generes": 223,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmptndk9sfm.py\", line 24, in <module>\n    assert verifier_conflit_conges(ex, '2026-08-05', '2026-08-07', 2) == (False, ['E1', 'E2'])\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmptndk9sfm.py\", line 13, in verifier_conflit_conges\n    debut = datetime.strptime(debut, \"%Y-%m-%d\")\nTypeError: strptime() argument 1 must be str, not datetime.datetime",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-037",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "parsing_validation",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.81,
+            "duree_gen_sec": 14.475,
+            "tokens_generes": 149,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmp1m41oayd.py\", line 25, in <module>\n    assert parser_ini_simple(txt) == {'DEFAULT': {'env': 'prod'}, 'vllm': {'port': '8000', 'quant': 'gptq'}}\n           ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/tmp/tmp1m41oayd.py\", line 19, in parser_ini_simple\n    sections[current_section][key.strip()] = value.strip()\n    ~~~~~~~~^^^^^^^^^^^^^^^^^\nKeyError: 'DEFAULT'",
+            "type_erreur": "RuntimeTypeValueError"
+          },
+          {
+            "task_id": "PASS1-AR-038",
+            "langue_prompt": "darija_ar",
+            "difficulte": "moyen",
+            "domaine": "structures_algo",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 56.12,
+            "duree_gen_sec": 17.291,
+            "tokens_generes": 178,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-039",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "securite_hygiene",
+            "passed": true,
+            "timeout": false,
+            "duree_exec_ms": 59.33,
+            "duree_gen_sec": 19.027,
+            "tokens_generes": 196,
+            "erreur": null,
+            "type_erreur": "OK"
+          },
+          {
+            "task_id": "PASS1-AR-040",
+            "langue_prompt": "darija_ar",
+            "difficulte": "difficile",
+            "domaine": "structures_algo",
+            "passed": false,
+            "timeout": false,
+            "duree_exec_ms": 59.88,
+            "duree_gen_sec": 45.416,
+            "tokens_generes": 468,
+            "erreur": "Traceback (most recent call last):\n  File \"/tmp/tmpagma242r.py\", line 55, in <module>\n    assert simuler_disjoncteur(2, 10.0, ev) == ['ECHEC', 'ECHEC', 'REJETE', 'ECHEC', 'REJETE', 'OK']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+            "type_erreur": "AssertionError"
+          }
+        ]
+      },
+      "comparaison_pass1_vs_16bits": {
+        "nb_taches_communes": 40,
+        "tous_deux_ok": 16,
+        "tous_deux_ko": 20,
+        "a_seul_ok": 1,
+        "b_seul_ok": 3,
+        "delta_b_moins_a_pct": 5.0,
+        "mcnemar_p_value": 0.625,
+        "significatif_5pct": false,
+        "taux_accord_exact_pct": 90.0,
+        "regressions_task_ids": [
+          "PASS1-FR-008"
+        ],
+        "gains_task_ids": [
+          "PASS1-AR-039",
+          "PASS1-DAR-026",
+          "PASS1-DAR-028"
+        ],
+        "delta_par_langue_pct": {
+          "darija_ar": 10.0,
+          "darija_arabizi": 20.0,
+          "en": 0.0,
+          "fr": -10.0
+        },
+        "non_regression_ok": true
+      },
+      "sanity_generation": {
+        "ok": true,
+        "temps_gen_sanity_sec": 22.13,
+        "exemples": [
+          {
+            "id": "python",
+            "langue": "code",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "return round(montant_ht * taux, 2)\n\n\nmontant_ht = float(input(\"Entrez le montant HT : \"))\ntaux = float(input(\"Entrez le taux de TVA (en pourcentage)",
+            "coherent": true
+          },
+          {
+            "id": "fr",
+            "langue": "fr",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "En utilisant Decimal, on évite les erreurs d'arrondi qui peuvent survenir avec le type float. Cela est crucial dans des applications financières où l'exactitude est essentielle. En effet,",
+            "coherent": true
+          },
+          {
+            "id": "darija",
+            "langue": "darija",
+            "nb_tokens_generes": 48,
+            "extrait_reponse": "Lgroup_size=128, t3awel 7wayjib liya l9tikha. Lgroup_size=-1, t3awel 7jibli l9tikha li ghadi nkh",
+            "coherent": true
+          }
+        ]
+      },
+      "admissible_val": true,
+      "admissible_test": true,
+      "non_regression_pass1_ok": true
+    }
+  ],
+  "synthese_decision": {
+    "mode_recommandation": "marlin_prioritaire",
+    "decision_finale_par_equipe": true,
+    "tous_les_4_modeles_conserves_sur_drive": true,
+    "config_recommandee_exp_id": "E3",
+    "config_recommandee_id": "gptq_b4_da0_sym0_c192_gs64",
+    "config_recommandee_drive_path": "/content/drive/MyDrive/B2_Quantification_Finale_Moteur_Darija/modeles_quantifies/E3_gptq_b4_da0_sym0_c192_gs64",
+    "motif_recommandation": "Meilleur score compromis sur Validation : score_val=2.7645 (Delta PPL Val=+1.71%, Test=+1.31%, pass@1=50.00%, Disque=5.703 Go).",
+    "meilleur_score_val_config_id": "gptq_b4_da0_sym0_c192_gs64",
+    "meilleur_marlin_config_id": null,
+    "meilleur_pass1_config_id": "gptq_b4_da0_sym0_c192_gs64"
+  },
+  "derniere_mise_a_jour_utc": "2026-12-26T14:16:42.179759+00:00"
+}

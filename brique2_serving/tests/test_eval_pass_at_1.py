@@ -8,6 +8,7 @@ from pathlib import Path
 from brique2_serving.eval_pass_at_1 import (
     calculer_stats_proportion,
     charger_taches_pass_at_1,
+    comparer_bruit_cours,
     comparer_pass_at_1_mcnemar,
     estimateur_pass_at_k,
     evaluer_solutions_pass_at_1,
@@ -63,3 +64,26 @@ def test_stats_wilson_pass_at_k_et_mcnemar(tmp_path: Path) -> None:
     mc = comparer_pass_at_1_mcnemar(eval_ok, eval_ko)
     assert mc["a_seul_ok"] == 8 and mc["b_seul_ok"] == 0
     assert mc["significatif_5pct"] is True
+
+
+def test_bruit_cours_sigma_et_regle_2sigma() -> None:
+    # Verification exacte sur l'exemple du cours GenAI S3 slide 16 (p = 8/9, n = 9 -> sigma = 0.105)
+    st_s3 = calculer_stats_proportion(8, 9)
+    assert abs(st_s3["sigma"] - 0.1048) < 0.001
+
+    # Exemple GenAI S1 slide 22 : HumanEval (n=164, 53.7% vs 61.6% -> ~1.5 sigma_ecart, dans le bruit)
+    cmp_he = comparer_bruit_cours(0.537, 164, 0.616, 164)
+    assert 5.3 <= cmp_he["sigma_ecart_pct"] <= 5.5
+    assert 1.4 <= cmp_he["ratio_sigma"] <= 1.5
+    assert cmp_he["au_dela_du_bruit"] is False
+    assert cmp_he["verdict_cours"] == "dans_le_bruit"
+
+    # Exemple reel E1 (45.0%) vs GT 16b (42.5%) sur n=40 -> 0.23 sigma_ecart (dans le bruit)
+    cmp_e1 = comparer_bruit_cours(17 / 40, 40, 18 / 40, 40)
+    assert abs(cmp_e1["sigma_ecart_pct"] - 11.09) < 0.05
+    assert cmp_e1["au_dela_du_bruit"] is False
+
+    # Cas significatif (>= 2 sigma_ecart) : 40% vs 80% sur n=40
+    cmp_sig = comparer_bruit_cours(0.40, 40, 0.80, 40)
+    assert cmp_sig["au_dela_du_bruit"] is True
+    assert cmp_sig["verdict_cours"] == "gain_significatif"

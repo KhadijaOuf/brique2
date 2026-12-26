@@ -1,0 +1,5 @@
+ILIACODE - ARBITRAGE FINAL vLLM L4 v2 (2026-12-26T18:51:45.955558+00:00)
+--------------------------------------------------------------------------------------------------------
+GT_16bits  | KV_reel=83968 tok | B30=381.19 tok/s (P95=13.872s) | pass@1+LoRA=37.5% (±7.65) | pass@5+LoRA=65.0% | guided=6/6
+E1_marlin  | KV_reel=245760 tok | B30=970.46 tok/s (P95=5.806s) | pass@1+LoRA=35.0% (±7.54) | pass@5+LoRA=60.0% | guided=6/6
+E3_asym    | INCOMPATIBLE vLLM (vLLM 0.36.0 ValidationError: Unsupported quantization config: bits=4, sym=False (constat verifie en run v1))
