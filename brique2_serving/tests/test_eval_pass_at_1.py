@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from brique2_serving.eval_pass_at_1 import (
     calculer_stats_proportion,
     charger_taches_pass_at_1,

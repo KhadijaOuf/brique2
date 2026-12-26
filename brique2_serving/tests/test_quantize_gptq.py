@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import sys
+from types import SimpleNamespace
 from typing import Any, Dict
+
+import pytest
 
 from brique2_serving.compare_perplexity import comparer_resultats, generer_rapport_markdown
 from brique2_serving.quantize_gptq import (
+    creer_config_gptq,
+    detecter_environnement_gpu,
     estimer_taille_modele_go,
+    libelle_group_size,
     selectionner_group_size_optimal,
     verifier_compatibilite_vllm,
 )
@@ -61,3 +68,52 @@ def test_comparaison_perplexite_et_selection_group_size_optimal() -> None:
     rapport_md = generer_rapport_markdown(comp)
     assert "FP16 (Reference)" in rapport_md
     assert "toute la ligne (-1)" in rapport_md
+
+
+def test_libelle_group_size_et_detecter_environnement_gpu() -> None:
+    """Verifie le formatage lisible des group_size et la structure de detecter_environnement_gpu()."""
+    assert "toute_la_ligne" in libelle_group_size(-1)
+    assert libelle_group_size(128) == "128 poids"
+    assert libelle_group_size(32) == "32 poids"
+
+    env = detecter_environnement_gpu()
+    assert {"cuda_available", "nb_gpus", "gpus", "vram_totale_go", "supports_bf16", "supports_marlin", "recommended_dtype"}.issubset(env.keys())
+    assert isinstance(env["nb_gpus"], int)
+
+
+def test_matrice_compatibilite_vllm_marlin_et_creer_config(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verifie la matrice Marlin/vLLM et les validations strictes de creer_config_gptq()."""
+    for gs in (-1, 32, 64, 128):
+        c = verifier_compatibilite_vllm(group_size=gs, bits=4, desc_act=False, sym=True)
+        assert c["compatible_vllm"] is True and c["compatible_marlin"] is True
+
+    # gs=256, desc_act=True ou sym=False desactivent Marlin tout en restant compatibles vLLM
+    assert verifier_compatibilite_vllm(group_size=256, bits=4, desc_act=False, sym=True)["compatible_marlin"] is False
+    assert verifier_compatibilite_vllm(group_size=32, bits=4, desc_act=True, sym=True)["compatible_marlin"] is False
+    assert verifier_compatibilite_vllm(group_size=32, bits=4, desc_act=False, sym=False)["compatible_marlin"] is False
+
+    # Validations strictes de creer_config_gptq
+    with pytest.raises(ValueError, match="bits=4"):
+        creer_config_gptq(bits=8, group_size=128)
+    with pytest.raises(ValueError, match="multiple de 16"):
+        creer_config_gptq(bits=4, group_size=10)
+
+    # Creation via module gptqmodel simule (fonctionne sur toute machine CPU sans GPU)
+    fake_gptqmodel = SimpleNamespace(QuantizeConfig=lambda **kw: dict(kw))
+    monkeypatch.setitem(sys.modules, "gptqmodel", fake_gptqmodel)
+    cfg = creer_config_gptq(bits=4, group_size=32, desc_act=False, sym=True)
+    assert cfg["bits"] == 4 and cfg["group_size"] == 32 and cfg["sym"] is True
+
+
+def test_selectionner_group_size_optimal_cas_limites() -> None:
+    """Verifie le rejet d'une liste vide et le repli propre quand aucun candidat ne respecte les seuils."""
+    with pytest.raises(ValueError):
+        selectionner_group_size_optimal([])
+
+    hors_seuils = [
+        {"group_size": 128, "delta_ppl_pct": 5.5, "taille_disque_go": 5.57, "bits": 4, "desc_act": False, "sym": True},
+        {"group_size": 32, "delta_ppl_pct": 3.2, "taille_disque_go": 5.95, "bits": 4, "desc_act": False, "sym": True},
+    ]
+    decision = selectionner_group_size_optimal(hors_seuils, max_ppl_degradation_pct=2.0, max_vram_go=6.5)
+    assert decision["respecte_seuils"] is False
+    assert decision["group_size_optimal"] == 32

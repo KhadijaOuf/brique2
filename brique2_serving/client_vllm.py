@@ -48,7 +48,8 @@ class VLLMRequestError(RuntimeError):
 
 def charger_reglages(reglages_path: Optional[Union[str, Path]] = None) -> Dict[str, Dict[str, Any]]:
     """Charge `brique1_nlp/reglages.json` et complete les cles manquantes par defaut."""
-    chemin = Path(reglages_path) if reglages_path else shared_config.REGLAGES_PATH
+    default_reglages = getattr(shared_config, "REGLAGES_PATH", Path(__file__).resolve().parent.parent / "brique1_nlp" / "reglages.json")
+    chemin = Path(reglages_path) if reglages_path else Path(default_reglages)
     reglages: Dict[str, Dict[str, Any]] = {k: dict(v) for k, v in REGLAGES_DEFAUT.items()}
 
     if chemin.exists():
@@ -207,8 +208,8 @@ def demander(
     - `str` si `stream=False` (texte genere complet),
     - `Iterator[str]` si `stream=True` (morceaux de texte en direct pour Brique 6).
     """
-    base_url = url_vllm if url_vllm is not None else shared_config.URL_COLAB_VLLM
-    cle = api_key if api_key is not None else shared_config.CLE_ILIACODE
+    base_url = url_vllm if url_vllm is not None else getattr(shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1")
+    cle = api_key if api_key is not None else getattr(shared_config, "CLE_ILIACODE", "")
     endpoint = _normaliser_url_chat(base_url)
 
     payload = formulaire(
@@ -264,8 +265,8 @@ def verifier_sante_vllm(
     timeout: float = 10.0,
 ) -> Dict[str, Any]:
     """Interroge `/v1/models` avec la cle `CLE_ILIACODE` pour verifier que vLLM est joignable."""
-    base_url = (url_vllm if url_vllm is not None else shared_config.URL_COLAB_VLLM).rstrip("/")
-    cle = api_key if api_key is not None else shared_config.CLE_ILIACODE
+    base_url = (url_vllm if url_vllm is not None else getattr(shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1")).rstrip("/")
+    cle = api_key if api_key is not None else getattr(shared_config, "CLE_ILIACODE", "")
     models_url = f"{base_url}/models" if base_url.endswith("/v1") else f"{base_url}/v1/models"
 
     with httpx.Client(timeout=timeout) as http_client:
@@ -282,7 +283,7 @@ def verifier_refus_sans_cle(
     timeout: float = 10.0,
 ) -> bool:
     """Verifie qu'un appel sans cle `CLE_ILIACODE` est bien rejete avec HTTP 401."""
-    base_url = (url_vllm if url_vllm is not None else shared_config.URL_COLAB_VLLM).rstrip("/")
+    base_url = (url_vllm if url_vllm is not None else getattr(shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1")).rstrip("/")
     models_url = f"{base_url}/models" if base_url.endswith("/v1") else f"{base_url}/v1/models"
 
     with httpx.Client(timeout=timeout) as http_client:
