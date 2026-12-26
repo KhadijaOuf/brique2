@@ -175,6 +175,8 @@ def test_coherence_config_finale_client_et_resultats_l4() -> None:
     choix_txt = (b2_dir / "choix_moteur.md").read_text(encoding="utf-8")
     assert "[À compléter" not in choix_txt
     assert "ADOPTÉ" in choix_txt
+    assert "+1,77 %" in choix_txt
+    assert "8,2695" in choix_txt
 
     lv_txt = (b2_dir / "launch_vllm.ipynb").read_text(encoding="utf-8")
     assert "gptq_marlin" in lv_txt

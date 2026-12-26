@@ -14,6 +14,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import math
+import os
 import statistics
 import time
 from pathlib import Path
@@ -95,7 +97,7 @@ def _agreger_lot(resultats: Sequence[Dict[str, Any]], duree_murale_sec: float) -
 
     debit_total = round(total_tokens / duree_murale_sec, 2) if duree_murale_sec > 0 else 0.0
     p95_latence = (
-        round(sorted(latences)[max(0, int(0.95 * len(latences)) - 1)], 3) if latences else None
+        round(sorted(latences)[min(len(latences) - 1, max(0, math.ceil(0.95 * len(latences)) - 1))], 3) if latences else None
     )
 
     return {
@@ -130,7 +132,7 @@ async def executer_benchmark_async(
 
     base_url = (url_vllm if url_vllm is not None else getattr(shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1")).rstrip("/")
     endpoint = f"{base_url}/chat/completions" if base_url.endswith("/v1") else f"{base_url}/v1/chat/completions"
-    cle = api_key if api_key is not None else getattr(shared_config, "CLE_ILIACODE", "")
+    cle = api_key if api_key is not None else (getattr(shared_config, "CLE_ILIACODE", "") or os.getenv("CLE_ILIACODE", ""))
     headers = {"Content-Type": "application/json"}
     if cle:
         headers["Authorization"] = f"Bearer {cle}"
@@ -248,6 +250,7 @@ def _cli() -> None:
     parser.add_argument("--etiquette", default="GPTQ_INT4")
     parser.add_argument("--model", default=None)
     parser.add_argument("--url", default=None)
+    parser.add_argument("--api-key", default=None, help="Cle Bearer vLLM (defaut: CLE_ILIACODE)")
     parser.add_argument("--output-json", default=None)
     args = parser.parse_args()
 
@@ -259,6 +262,7 @@ def _cli() -> None:
         etiquette=args.etiquette,
         model=args.model,
         url_vllm=args.url,
+        api_key=args.api_key,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
     if args.output_json:
