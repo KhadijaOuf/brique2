@@ -12,6 +12,10 @@ import pytest
 
 from brique2_serving.smoke_test_gptq import (
     calculer_projections_kaggle,
+    charger_etat_experiences,
+    empreinte_parametres_config,
+    identifiant_config,
+    mesurer_disque_libre_go,
     construire_grille_configs,
     executer_grille_incrementale,
     generer_rapport_smoke_markdown,
@@ -261,3 +265,28 @@ def test_notebook_smoke_test_valide_et_syntaxe_python_ok() -> None:
                 ligne for ligne in "".join(cell["source"]).splitlines() if not ligne.lstrip().startswith("!")
             )
             ast.parse(code_sans_magics)
+
+
+def test_identifiant_empreinte_disque_et_chargement_etat(tmp_path: Path) -> None:
+    """Verifie identifiant_config, empreinte_parametres_config, mesurer_disque_libre_go et charger_etat_experiences."""
+    assert identifiant_config(False, True, 192, -1) == "gptq_b4_da0_sym1_c192_gsrow"
+    assert identifiant_config(True, False, 192, 32) == "gptq_b4_da1_sym0_c192_gs32"
+
+    cfg_a = {"bits": 4, "desc_act": False, "sym": True, "n_calibration": 192, "group_size": 32}
+    cfg_b = {"bits": 4, "desc_act": True, "sym": True, "n_calibration": 192, "group_size": 32}
+    fp1 = empreinte_parametres_config(cfg_a, model_in="moteur_darija", seed=42)
+    fp2 = empreinte_parametres_config(cfg_a, model_in="moteur_darija", seed=42)
+    fp3 = empreinte_parametres_config(cfg_b, model_in="moteur_darija", seed=42)
+    assert fp1 == fp2 and fp1 != fp3
+
+    disque = mesurer_disque_libre_go(tmp_path)
+    assert disque["total_go"] > 0 and disque["libre_go"] >= 0
+
+    assert charger_etat_experiences(tmp_path / "inexistant.json") is None
+    corrompu = tmp_path / "corrompu.json"
+    corrompu.write_text("{json invalide", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        charger_etat_experiences(corrompu)
+    valide = tmp_path / "ok.json"
+    valide.write_text(json.dumps({"run_id": "smoke_ok", "configurations": []}), encoding="utf-8")
+    assert charger_etat_experiences(valide)["run_id"] == "smoke_ok"

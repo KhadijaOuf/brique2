@@ -128,9 +128,9 @@ async def executer_benchmark_async(
     if not prompts:
         raise ValueError("Fournissez au moins un prompt dans `prompts` pour lancer le benchmark.")
 
-    base_url = (url_vllm if url_vllm is not None else shared_config.URL_COLAB_VLLM).rstrip("/")
+    base_url = (url_vllm if url_vllm is not None else getattr(shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1")).rstrip("/")
     endpoint = f"{base_url}/chat/completions" if base_url.endswith("/v1") else f"{base_url}/v1/chat/completions"
-    cle = api_key if api_key is not None else shared_config.CLE_ILIACODE
+    cle = api_key if api_key is not None else getattr(shared_config, "CLE_ILIACODE", "")
     headers = {"Content-Type": "application/json"}
     if cle:
         headers["Authorization"] = f"Bearer {cle}"
