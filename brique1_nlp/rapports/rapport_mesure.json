@@ -1,56 +1,56 @@
 {
   "avant": {
     "francais": {
-      "fertilite": 1.5441176470588236,
-      "perplexite_mot": 619.221244674742,
-      "bits_par_caractere": 1.5558877273481355
+      "fertilite": 1.5441,
+      "perplexite_mot": 616.9,
+      "bits_par_caractere": 1.555
     },
     "darija_arabe": {
-      "fertilite": 2.3959731543624163,
-      "perplexite_mot": 55046730.82620245,
-      "bits_par_caractere": 4.444789882813725
+      "fertilite": 2.396,
+      "perplexite_mot": 54539102.0,
+      "bits_par_caractere": 4.4425
     },
     "darija_arabizi": {
-      "fertilite": 2.301492537313433,
-      "perplexite_mot": 124766543.72510755,
-      "bits_par_caractere": 4.475762405108293
+      "fertilite": 2.3015,
+      "perplexite_mot": 123061562.44,
+      "bits_par_caractere": 4.4725
     },
     "anglais": {
-      "fertilite": 1.156010230179028,
-      "perplexite_mot": 303.0572877401407,
-      "bits_par_caractere": 1.5210890371824228
+      "fertilite": 1.156,
+      "perplexite_mot": 306.17,
+      "bits_par_caractere": 1.5238
     },
     "code_python": {
-      "fertilite": 2.475609756097561,
-      "perplexite_mot": 345.9014954267544,
-      "bits_par_caractere": 1.0238428277342215
+      "fertilite": 2.4756,
+      "perplexite_mot": 343.89,
+      "bits_par_caractere": 1.0228
     }
   },
   "apres": {
     "francais": {
-      "fertilite": 1.5441176470588236,
-      "perplexite_mot": 295.07304814231696,
-      "bits_par_caractere": 1.37648468884614
+      "fertilite": 1.5441,
+      "perplexite_mot": 455.45,
+      "bits_par_caractere": 1.4815
     },
     "darija_arabe": {
-      "fertilite": 2.140939597315436,
-      "perplexite_mot": 1014930.1669496689,
-      "bits_par_caractere": 3.448943626597238
+      "fertilite": 2.1409,
+      "perplexite_mot": 3203216.91,
+      "bits_par_caractere": 3.7356
     },
     "darija_arabizi": {
-      "fertilite": 2.1432835820895524,
-      "perplexite_mot": 563145.4070651069,
-      "bits_par_caractere": 3.1791130478500476
+      "fertilite": 2.1433,
+      "perplexite_mot": 3138052.57,
+      "bits_par_caractere": 3.5915
     },
     "anglais": {
-      "fertilite": 1.156010230179028,
-      "perplexite_mot": 126.61569178388022,
-      "bits_par_caractere": 1.2887523120715376
+      "fertilite": 1.156,
+      "perplexite_mot": 202.91,
+      "bits_par_caractere": 1.4143
     },
     "code_python": {
-      "fertilite": 2.475609756097561,
-      "perplexite_mot": 150.97154894306598,
-      "bits_par_caractere": 0.8786482554193282
+      "fertilite": 2.4756,
+      "perplexite_mot": 266.04,
+      "bits_par_caractere": 0.9779
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "fonction": {
-    "temperature": 0.0,
+    "temperature": 0.2,
     "top_p": 0.95,
     "max_tokens": 512
   },
@@ -15,7 +15,7 @@
     "max_tokens": 512
   },
   "agent_outil": {
-    "temperature": 0.1,
+    "temperature": 0.0,
     "top_p": 0.95,
     "max_tokens": 256
   }

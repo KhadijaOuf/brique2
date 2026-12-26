@@ -1,5 +1,11 @@
 {
+  "timestamp": "2026-12-25 20:23:15",
   "model_base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "lr_lora": 3e-05,
+  "lr_emb": 0.0002,
+  "darija_train_max": 6500,
+  "replay_sft_repeat": 2,
+  "replay_code_repeat": 2,
   "vocab_avant": 151665,
   "vocab_apres": 152064,
   "nb_nouveaux_tokens": 399,
@@ -15,38 +21,38 @@
     "francais": 1.579,
     "code_python": 3.326
   },
-  "perplexite_fr_code_avant": 16.2212,
-  "perplexite_fr_code_apres": 12.4022,
-  "variation_perplexite_pct": -23.54,
+  "perplexite_fr_code_avant": 16.1793,
+  "perplexite_fr_code_apres": 12.813,
+  "variation_perplexite_pct": -20.81,
   "perplexite_darija_avant": {
     "darija_arabe": {
       "n_textes": 100,
-      "ppl_par_mot": 1622455.95,
+      "ppl_par_mot": 1622222.37,
       "bits_par_caractere": 4.09,
-      "ppl_par_token": 780.47,
+      "ppl_par_token": 780.42,
       "tokens_par_mot": 2.147
     },
     "darija_arabizi": {
       "n_textes": 100,
-      "ppl_par_mot": 190542.32,
+      "ppl_par_mot": 190596.38,
       "bits_par_caractere": 2.917,
-      "ppl_par_token": 318.08,
+      "ppl_par_token": 318.12,
       "tokens_par_mot": 2.11
     }
   },
   "perplexite_darija_apres": {
     "darija_arabe": {
       "n_textes": 100,
-      "ppl_par_mot": 7961.42,
-      "bits_par_caractere": 2.569,
-      "ppl_par_token": 191.3,
+      "ppl_par_mot": 39966.91,
+      "bits_par_caractere": 3.031,
+      "ppl_par_token": 491.54,
       "tokens_par_mot": 1.71
     },
     "darija_arabizi": {
       "n_textes": 100,
-      "ppl_par_mot": 43563.49,
-      "bits_par_caractere": 2.563,
-      "ppl_par_token": 202.57,
+      "ppl_par_mot": 29643.36,
+      "bits_par_caractere": 2.47,
+      "ppl_par_token": 167.28,
       "tokens_par_mot": 2.011
     }
   }

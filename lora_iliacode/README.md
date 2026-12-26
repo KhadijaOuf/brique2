@@ -1,9 +1,9 @@
 ---
-base_model: /content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija
+base_model: wessal22/iliacode-moteur-darija
 library_name: peft
 pipeline_tag: text-generation
 tags:
-- base_model:adapter:/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija
+- base_model:adapter:wessal22/iliacode-moteur-darija
 - lora
 - transformers
 ---

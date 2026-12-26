@@ -3,10 +3,11 @@
   "environnement": "kaggle",
   "modele": {
     "model_in_jour1": "Qwen/Qwen2.5-Coder-7B-Instruct",
-    "model_in_swap_b1": "votre-user/iliacode-moteur-darija",
-    "model_in_actif": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "model_in_swap_b1": "wessal22/iliacode-moteur-darija",
+    "model_in_actif": "wessal22/iliacode-moteur-darija",
     "model_out_dir": "/kaggle/working/moteur_darija_gptq",
-    "lora_iliacode_path": "/kaggle/input/iliacode-lora/lora_iliacode",
+    "lora_iliacode_hf": "wessal22/iliacode-lora-iliacode",
+    "lora_iliacode_path": "./lora_iliacode",
     "lora_module_name": "iliacode",
     "use_lora": false
   },
