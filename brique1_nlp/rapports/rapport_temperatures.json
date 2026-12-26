@@ -2,22 +2,22 @@
   "details": {
     "fonction": {
       "0.0": 0.8,
-      "0.2": 0.7,
-      "0.5": 0.667
+      "0.2": 0.833,
+      "0.5": 0.8
     },
     "tests": {
-      "0.2": 0.778,
-      "0.6": 0.667,
+      "0.2": 1.0,
+      "0.6": 0.889,
       "0.8": 0.556
     },
     "agent_outil": {
-      "0.0": 1.0,
-      "0.1": 1.0,
-      "0.3": 1.0
+      "0.0": 0.5,
+      "0.1": 0.333,
+      "0.3": 0.417
     },
     "explication": {
-      "0.2": 0.575,
-      "0.7": 0.509
+      "0.2": 0.851,
+      "0.7": 0.799
     }
   },
   "comparaisons_explication": [
@@ -25,55 +25,55 @@
       "lang": "fr",
       "temperature": 0.2,
       "prompt": "Explique clairement cette fonction en citant `utils/math.py:1-5` :\n```python\ndef clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n```",
-      "reponse": "La fonction `clamp` prend trois valeurs et renvoie la valeur centrale. Elle utilise `min` pour ne pas dépasser `hi`, puis `max` pour ne pas tomber sous `lo`."
+      "reponse": "La fonction `clamp` prend trois arguments : `x`, `lo` et `hi`. Elle retourne la valeur de `x` si elle est comprise entre `lo` et `hi`, sinon elle retourne `lo` ou `hi` selon le cas. C'est une façon de restreindre une valeur à un intervalle donné."
     },
     {
       "lang": "darija",
       "temperature": 0.2,
       "prompt": "3afak chre7 liya b darija w b wadou7 had l fonction (`cache.py:1-4`) :\n```python\ndef get_or_set(d, k, fn):\n    if k not in d: d[k] = fn()\n    return d[k]\n```",
-      "reponse": "## Chra7\n\n`get_or_set` kat9der 3la `d` kaytchaw7 `k` w katfadhel `fn()` li kaynha."
+      "reponse": "Chokrank ma3la 3akchik l fonction `get_or_set` b 3alha mawjouda li kayt9ir fiha. Llajd ma3la 3akchik l fonction `set_if_not_exists` b 3alha mawjouda li kayt9ir fiha. \n\nLlajd ma3la 3akchik l fonction `update_cache` b 3alha mawjouda li kayt9ir fiha."
     },
     {
       "lang": "fr",
       "temperature": 0.2,
       "prompt": "Pourquoi utiliser `with open(...)` plutôt que `open()` seul ? Cite `io_helpers.py:10-14`.",
-      "reponse": "`with open(...)` assure le fermetement automatique du fichier, même si une exception se lève. C'est défini dans `io_helpers.py:10-14`, où `contextlib.closing(open(...))` est utilisé pour implémenter la classe contexte."
+      "reponse": "`with open(...)` est préférable car il gère automatiquement la fermeture du fichier, même si une erreur se produit. C'est plus sûr et évite les fuites de ressources. Consultez le code source pour voir comment cela est implémenté : `io_helpers.py:10-14`."
     },
     {
       "lang": "darija",
       "temperature": 0.2,
       "prompt": "wach t9der tchre7 l far9 bin `is` w `==` f python b darija ? 3ti exemple sghir.",
-      "reponse": "## L-9er\n\n`is` kayt5awel id, walakin `==` kayt5awel value.\n\n```python\na = [1]\nb = a\nc = [1]\n\nprint(a is b)  # True\nprint(a == c)  # True\n```\n\n**Note :** `is not` kayt5awel `!=`."
+      "reponse": "L Python, `==` t9der tchre7 l far9 bin `=` w `is`. \n\n- `==` t9der tchre7 l far9 li ghadi 3awdha (mawjouda) 2la l value.\n- `=` t9der tchre7 l far9 li ghadi 3awdha 2la l reference (l address).\n\nExemple:\n\n```python\n# Exemple 1:\na = [1, 2, 3]\nb = [1, 2, 3]\n\nprint(a == b)  # True, mawjouda 2la l value\nprint(a is b)  # False, 3awdha 2la l reference\n\n# Exemple 2:\nc = a\nprint(c == a)  # True, mawjouda 2la l value\nprint(c is a)  # True, 3awdha 2la l reference\n\n# Exemple 3:\nx = None\ny = None\n\nprint(x == y)  # True, mawjouda 2la l value\nprint(x is y)  # True, 3awdha 2la l reference\n```\n\nDahet l 3la l `None`, `True`, `False`, wa l list, dict, tuple, string, int, float, etc."
     },
     {
       "lang": "fr",
       "temperature": 0.7,
       "prompt": "Explique clairement cette fonction en citant `utils/math.py:1-5` :\n```python\ndef clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n```",
-      "reponse": "La fonction `clamp` retourne `x` entre `lo` et `hi`. D'abord `min(x, hi)` limite à `hi`, puis `max(lo, ...)` garanti qu'il est au moins `lo`."
+      "reponse": "La fonction `clamp` prend trois arguments : `x`, `lo` et `hi`. Elle retourne la valeur de `x` entre les limites `lo` (min) et `hi` (max). Si `x` est inférieur à `lo`, elle retourne `lo` ; si `x` est supérieur à `hi`, elle retourne `hi`. Sinon, elle retourne `x` telle quelle."
     },
     {
       "lang": "darija",
       "temperature": 0.7,
       "prompt": "3afak chre7 liya b darija w b wadou7 had l fonction (`cache.py:1-4`) :\n```python\ndef get_or_set(d, k, fn):\n    if k not in d: d[k] = fn()\n    return d[k]\n```",
-      "reponse": "## L9ya\n\n`get_or_set` kat5der kaytchek 7ssen `k` f `d` 7la 7ssen `fn()` 7alha."
+      "reponse": "L function `get_or_set` ma3ch 3awdha mta3i fiha 2 functions ta9bli:\n\n1. **Check if key exists**: Ana check li kayt7a3li kay7do el key f dictionary `d`.\n2. **Set value using function**: Ana tset3ti kay7do el key f dict ana tkhadiha el result mta3i fiha ll function `fn`.\n\nWach 3ayet 3awda:\n- **Key exists** (kayt7a3li): Ana t7ot lel result mta3i fiha.\n- **Key doesn't exist** (makhiti): Ana t7ot lel result mta3i fiha ana tkhadiha el result mta3i fiha ll function `fn`.\n\nWach 3awda ana t7ot li kay7do el value f dict ana tkhadiha el result mta3i fiha ll function `fn`."
     },
     {
       "lang": "fr",
       "temperature": 0.7,
       "prompt": "Pourquoi utiliser `with open(...)` plutôt que `open()` seul ? Cite `io_helpers.py:10-14`.",
-      "reponse": "`with open()` assure le fichier est fermé même si une exception est levée. Dans `io_helpers.py`, `read_json` ouvre un fichier, lit son contenu sous forme de dictionnaire, puis ferme automatiquement."
+      "reponse": "`with open(...)` est préférable car il gère automatiquement la fermeture du fichier, même si une exception survient. On le voit en pratique dans le code de `io_helpers.py`, où on utilise `with open(self.path, 'w') as f:` pour écrire dans un fichier. Cela assure que le fichier sera fermé correctement après l'écriture, quels que soient les résultats de la suite des opérations."
     },
     {
       "lang": "darija",
       "temperature": 0.7,
       "prompt": "wach t9der tchre7 l far9 bin `is` w `==` f python b darija ? 3ti exemple sghir.",
-      "reponse": "## Chrafa\n\n- **`is`** : katgadaw n7khlaq object kayt8er.\n- **`==`** : katgadaw ma n7khlaq object kaykhanache.\n\n## Exemple\n\n```python\na = [1, 2]\nb = a\nc = [1, 2]\n\nprint(a is b)  # True\nprint(c is a)  # False\nprint(c == a)  # True\n```\n\n- `a is b` : katgada bina a wa b.\n- `c is a` : katgada bina c wa a (ma kay7khle7e).\n- `c == a` : katgada menha bina c wa a."
+      "reponse": "T9der tchre7 l far9 bin `is` w `==` f Python:\n\n1. `is`: Ana tcheck kana la variable ila ana menha ila ana menha, mawjoudi f hadchiha.\n\nExemple: \n```python\na = [1, 2, 3]\nb = a\n\nprint(a is b)  # True\n```\n\n2. `==`: Ana tcheck kana la value ila ana menha ila ana menha, ma3doula fchiha.\n\nExemple:\n```python\na = [1, 2, 3]\nb = [1, 2, 3]\n\nprint(a == b)  # True\n```\n\n3. `is not`: Ana tcheck kana la variable ila ana menha ila ana menha, ma3doula fchiha.\n\nExemple:\n```python\na = [1, 2, 3]\nb = a\n\nprint(a is not b)  # False\n```\n\n4. `!=`: Ana tcheck kana la value ila ana menha ila ana menha, ma3doula fchiha.\n\nExemple:\n```python\na = [1, 2, 3]\nb = [1, 2, 3]\n\nprint(a != b)  # False\n```\n\n5. Comparing strings:\n\nExemple:\n```python\nstr1 = \"Hello\"\nstr2 = \"Hello\"\n\nprint(str1 is str2)  # True (because of string interning)\n\nstr3 = \"Hi\"\nstr4 = \"Hi\"\n\nprint(str3 is str4)  # True (because of string interning)\n\nstr5 = \"H\" + \"i\"\nstr6 = \"Hi\"\n\nprint(str5 is str6)  # True (because of string interning)\n```\n\nIn summary, use `is` for identity comparison (same object), and `==` for equality comparison (same content)."
     }
   ],
   "decisions": {
     "fonction": {
       "defaut_guide": 0.2,
-      "choisi": 0.0
+      "choisi": 0.2
     },
     "tests": {
       "defaut_guide": 0.6,
@@ -81,7 +81,7 @@
     },
     "agent_outil": {
       "defaut_guide": 0.1,
-      "choisi": 0.1
+      "choisi": 0.0
     },
     "explication": {
       "defaut_guide": 0.7,

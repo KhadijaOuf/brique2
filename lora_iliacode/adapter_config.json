@@ -4,7 +4,7 @@
   "arrow_config": null,
   "astra_config": null,
   "auto_mapping": null,
-  "base_model_name_or_path": "/content/drive/MyDrive/B1_9270c4e_bc650cecf18e/moteur_darija",
+  "base_model_name_or_path": "/content/moteur_darija",
   "bias": "none",
   "corda_config": null,
   "ensure_weight_tying": false,

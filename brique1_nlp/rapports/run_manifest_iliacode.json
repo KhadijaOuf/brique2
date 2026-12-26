@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-25 20:38:19",
+  "base_model": "/content/moteur_darija",
+  "lr": 5e-05,
+  "epochs": 3,
+  "best_checkpoint": "/content/tmp_lora_iliacode/checkpoint-150",
+  "best_eval_loss": 1.4033067226409912,
+  "adapter_size_mo": 9.65,
+  "drive_dir": "/content/drive/MyDrive/iliacode/lora_iliacode"
+}

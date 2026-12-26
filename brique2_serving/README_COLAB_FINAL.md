@@ -12,9 +12,9 @@ Ce pack contient **tout le nécessaire** pour exécuter sur Google Colab la quan
 
 ## Mode d'emploi rapide sur Google Colab (5 étapes)
 
-1. **Vérifier le raccourci du modèle B1 dans votre Google Drive (une seule fois)** :
-   - Ouvrir le lien Google Drive transmis par la Brique 1 (`B1_9270c4e_bc650cecf18e`).
-   - Cliquer sur le nom du dossier en haut → **Organiser → Ajouter un raccourci** → choisir **Mon Drive**.
+1. **Source du modèle final B1 (`moteur_darija/`, validé `ADOPTE = true`)** :
+   - **Automatique (sans rien configurer)** : le notebook détecte le raccourci Google Drive `Mon Drive / iliacode / moteur_darija`, et **s'il n'est pas trouvé**, il télécharge automatiquement le modèle officiel public depuis Hugging Face (`wessal22/iliacode-moteur-darija`) dans `/content/moteur_darija_hf` !
+   - *(Optionnel pour accélérer le démarrage : ouvrir le lien Drive final B1 `iliacode` → Organiser → Ajouter un raccourci → Mon Drive.)*
 
 2. **Déposer ce pack v2 dans Google Drive (ou Colab)** :
    - Uploader `pack_colab_final_moteur_darija.zip` à la racine de **Mon Drive** (ou dans `/content` de Colab).

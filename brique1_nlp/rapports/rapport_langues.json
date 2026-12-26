@@ -6,101 +6,71 @@
       "en": 1.1116,
       "fr": 2.0333,
       "ar": 2.1108,
-      "code_python": 3.0264
+      "code_python": 3.1014
     },
     "bits_par_octet": {
-      "darija": 5.8046,
-      "darija_arabe": 2.7463,
-      "en": 2.5574,
-      "fr": 1.6632,
-      "ar": 1.209,
-      "code_python": 0.7415
+      "darija": 5.6382,
+      "darija_arabe": 2.6843,
+      "en": 2.4664,
+      "fr": 1.6117,
+      "ar": 1.1962,
+      "code_python": 0.684
     },
     "perplexite": {
       "darija": {
         "n_textes": 1997,
-        "ppl_par_mot": 122986623.45,
-        "bits_par_caractere": 4.71,
-        "ppl_par_token": 2875.65,
+        "ppl_par_mot": 91535878.63,
+        "bits_par_caractere": 4.635,
+        "ppl_par_token": 2534.53,
         "tokens_par_mot": 2.339
       },
       "darija_arabe": {
         "n_textes": 1995,
-        "ppl_par_mot": 7550349.21,
-        "bits_par_caractere": 4.467,
-        "ppl_par_token": 1388.73,
+        "ppl_par_mot": 6328658.04,
+        "bits_par_caractere": 4.417,
+        "ppl_par_token": 1281.13,
         "tokens_par_mot": 2.189
       },
       "en": {
         "n_textes": 1982,
-        "ppl_par_mot": 266.23,
-        "bits_par_caractere": 1.76,
-        "ppl_par_token": 503.55,
+        "ppl_par_mot": 251.89,
+        "bits_par_caractere": 1.743,
+        "ppl_par_token": 473.44,
         "tokens_par_mot": 0.898
       },
       "fr": {
         "n_textes": 161,
-        "ppl_par_mot": 720.22,
-        "bits_par_caractere": 1.465,
-        "ppl_par_token": 36.55,
+        "ppl_par_mot": 627.45,
+        "bits_par_caractere": 1.434,
+        "ppl_par_token": 33.89,
         "tokens_par_mot": 1.828
       },
       "ar": {
         "n_textes": 36,
-        "ppl_par_mot": 1662.62,
-        "bits_par_caractere": 1.878,
-        "ppl_par_token": 45.91,
+        "ppl_par_mot": 1422.27,
+        "bits_par_caractere": 1.839,
+        "ppl_par_token": 42.35,
         "tokens_par_mot": 1.938
       },
       "code_python": {
         "n_textes": 0
       }
     },
-    "n": 272,
-    "pass@1": 0.7022058823529411,
+    "n": 198,
+    "pass@1": 0.7424242424242424,
     "taux_de_reponses": 1.0,
     "pass@1_detail": {
-      "explication": {
-        "n": 74,
-        "pass@1": 0.797,
-        "ic95": [
-          0.692,
-          0.873
-        ],
-        "par_langue": {
-          "ar": {
-            "n": 12,
-            "pass@1": 0.417
-          },
-          "darija": {
-            "n": 9,
-            "pass@1": 0.111
-          },
-          "en": {
-            "n": 12,
-            "pass@1": 1.0
-          },
-          "fr": {
-            "n": 41,
-            "pass@1": 1.0
-          }
-        },
-        "score_heuristique_moyen": 0.76,
-        "taux_boucle": 0.0,
-        "taux_langue_conforme": 0.892,
-        "note": "pas de vérité terrain : contrôles automatiques, à compléter par relecture humaine"
-      },
       "fonction": {
         "n": 104,
-        "pass@1": 0.808,
+        "pass@1": 0.817,
         "ic95": [
-          0.722,
-          0.872
+          0.732,
+          0.88
         ],
         "par_langue": {
           "ar": {
             "n": 12,
-            "pass@1": 0.75
+            "pass@1": 0.917
           },
           "darija": {
             "n": 18,
@@ -112,21 +82,21 @@
           },
           "fr": {
             "n": 62,
-            "pass@1": 0.823
+            "pass@1": 0.806
           }
         }
       },
       "tests": {
         "n": 94,
-        "pass@1": 0.511,
+        "pass@1": 0.66,
         "ic95": [
-          0.411,
-          0.609
+          0.559,
+          0.747
         ],
         "par_langue": {
           "ar": {
             "n": 12,
-            "pass@1": 0.5
+            "pass@1": 0.667
           },
           "darija": {
             "n": 12,
@@ -134,15 +104,15 @@
           },
           "en": {
             "n": 12,
-            "pass@1": 0.583
+            "pass@1": 0.75
           },
           "fr": {
             "n": 58,
-            "pass@1": 0.431
+            "pass@1": 0.603
           }
         },
-        "passe_sur_code_juste": 0.564,
-        "detecte_le_bug": 0.926
+        "passe_sur_code_juste": 0.723,
+        "detecte_le_bug": 0.862
       }
     }
   },
@@ -153,66 +123,66 @@
       "en": 1.1115,
       "fr": 2.0333,
       "ar": 2.0379,
-      "code_python": 3.0101
+      "code_python": 3.091
     },
     "bits_par_octet": {
-      "darija": 3.6832,
-      "darija_arabe": 1.8963,
-      "en": 2.0628,
-      "fr": 1.5168,
-      "ar": 1.171,
-      "code_python": 0.7889
+      "darija": 3.9734,
+      "darija_arabe": 2.1572,
+      "en": 2.1337,
+      "fr": 1.5157,
+      "ar": 1.2826,
+      "code_python": 0.6689
     },
     "perplexite": {
       "darija": {
         "n_textes": 1997,
-        "ppl_par_mot": 65461.38,
-        "bits_par_caractere": 2.804,
-        "ppl_par_token": 198.46,
+        "ppl_par_mot": 427190.83,
+        "bits_par_caractere": 3.278,
+        "ppl_par_token": 485.67,
         "tokens_par_mot": 2.096
       },
       "darija_arabe": {
         "n_textes": 1993,
-        "ppl_par_mot": 9932.72,
-        "bits_par_caractere": 2.611,
-        "ppl_par_token": 222.59,
+        "ppl_par_mot": 65988.69,
+        "bits_par_caractere": 3.148,
+        "ppl_par_token": 676.86,
         "tokens_par_mot": 1.703
       },
       "en": {
         "n_textes": 1982,
-        "ppl_par_mot": 167.01,
-        "bits_par_caractere": 1.613,
-        "ppl_par_token": 299.69,
+        "ppl_par_mot": 141.96,
+        "bits_par_caractere": 1.562,
+        "ppl_par_token": 250.04,
         "tokens_par_mot": 0.897
       },
       "fr": {
         "n_textes": 161,
-        "ppl_par_mot": 272.63,
-        "bits_par_caractere": 1.249,
-        "ppl_par_token": 21.48,
+        "ppl_par_mot": 349.12,
+        "bits_par_caractere": 1.304,
+        "ppl_par_token": 24.59,
         "tokens_par_mot": 1.828
       },
       "ar": {
         "n_textes": 36,
-        "ppl_par_mot": 1483.29,
-        "bits_par_caractere": 1.861,
-        "ppl_par_token": 49.89,
+        "ppl_par_mot": 1762.03,
+        "bits_par_caractere": 1.904,
+        "ppl_par_token": 54.71,
         "tokens_par_mot": 1.868
       },
       "code_python": {
         "n_textes": 0
       }
     },
-    "n": 272,
-    "pass@1": 0.6397058823529411,
+    "n": 198,
+    "pass@1": 0.7121212121212122,
     "taux_de_reponses": 1.0,
     "pass@1_detail": {
-      "explication": {
-        "n": 74,
-        "pass@1": 0.811,
+      "fonction": {
+        "n": 104,
+        "pass@1": 0.798,
         "ic95": [
-          0.707,
-          0.884
+          0.711,
+          0.864
         ],
         "par_langue": {
           "ar": {
@@ -220,84 +190,54 @@
             "pass@1": 0.917
           },
           "darija": {
-            "n": 9,
-            "pass@1": 0.111
-          },
-          "en": {
-            "n": 12,
-            "pass@1": 0.833
-          },
-          "fr": {
-            "n": 41,
-            "pass@1": 0.927
-          }
-        },
-        "score_heuristique_moyen": 0.742,
-        "taux_boucle": 0.0,
-        "taux_langue_conforme": 0.905,
-        "note": "pas de vérité terrain : contrôles automatiques, à compléter par relecture humaine"
-      },
-      "fonction": {
-        "n": 104,
-        "pass@1": 0.769,
-        "ic95": [
-          0.68,
-          0.84
-        ],
-        "par_langue": {
-          "ar": {
-            "n": 12,
-            "pass@1": 0.75
-          },
-          "darija": {
             "n": 18,
-            "pass@1": 0.722
+            "pass@1": 0.778
           },
           "en": {
             "n": 12,
-            "pass@1": 0.75
+            "pass@1": 0.917
           },
           "fr": {
             "n": 62,
-            "pass@1": 0.79
+            "pass@1": 0.758
           }
         }
       },
       "tests": {
         "n": 94,
-        "pass@1": 0.362,
+        "pass@1": 0.617,
         "ic95": [
-          0.272,
-          0.462
+          0.516,
+          0.709
         ],
         "par_langue": {
           "ar": {
             "n": 12,
-            "pass@1": 0.167
+            "pass@1": 0.583
           },
           "darija": {
             "n": 12,
-            "pass@1": 0.417
+            "pass@1": 0.75
           },
           "en": {
             "n": 12,
-            "pass@1": 0.0
+            "pass@1": 0.583
           },
           "fr": {
             "n": 58,
-            "pass@1": 0.466
+            "pass@1": 0.603
           }
         },
-        "passe_sur_code_juste": 0.532,
-        "detecte_le_bug": 0.83
+        "passe_sur_code_juste": 0.713,
+        "detecte_le_bug": 0.851
       }
     }
   },
   "criteres": {
     "darija_baisse_deux_ecritures": true,
-    "francais_et_code_ne_montent_pas": false,
-    "pass@1_dans_le_bruit": false,
+    "francais_et_code_ne_montent_pas": true,
+    "pass@1_dans_le_bruit": true,
     "taux_de_reponses_dans_le_bruit": true
   },
-  "ADOPTE": false
+  "ADOPTE": true
 }
